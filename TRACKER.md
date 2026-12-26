@@ -26,6 +26,7 @@ Possible rough edges to look for:
 
 ## Still to verify on the device
 
+- Every zombie type shows in the preview while picking seeds (they stand still now; the idle animation was removed).
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.
 - A chosen camera Size persists into the next level.
 - Almanac Gold, Iron and Tower filters list plants.
