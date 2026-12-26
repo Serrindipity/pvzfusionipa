@@ -26,7 +26,6 @@ Possible rough edges to look for:
 
 ## Still to verify on the device
 
-- Fusion challenges 2 and 3 (levels 8, 9, 11, 12, 20, 21, 23, 24) appear, start and can be won. Challenge 1 alone still unlocks the plant.
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.
 - A chosen camera Size persists into the next level.
 - Almanac Gold, Iron and Tower filters list plants.
