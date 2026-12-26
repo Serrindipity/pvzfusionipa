@@ -727,6 +727,8 @@ public partial class CreatePlant : MonoBehaviour
 
 	private bool Lim(int theSeedType)
 	{
+		// The challenge menu has one level per recipe (7, 10, 19, 22); the old follow-up
+		// levels (8-9, 11-12, 20-21, 23-24) have no buttons, so they must not be required.
 		switch (theSeedType)
 		{
 		case 1005:
@@ -738,7 +740,7 @@ public partial class CreatePlant : MonoBehaviour
 					return false;
 				}
 			}
-			if (!GameAPP.clgLevelCompleted[7] || !GameAPP.clgLevelCompleted[8] || !GameAPP.clgLevelCompleted[9])
+			if (!GameAPP.clgLevelCompleted[7])
 			{
 				return true;
 			}
@@ -752,7 +754,7 @@ public partial class CreatePlant : MonoBehaviour
 					return false;
 				}
 			}
-			if (!GameAPP.clgLevelCompleted[10] || !GameAPP.clgLevelCompleted[11] || !GameAPP.clgLevelCompleted[12])
+			if (!GameAPP.clgLevelCompleted[10])
 			{
 				return true;
 			}
@@ -766,7 +768,7 @@ public partial class CreatePlant : MonoBehaviour
 					return false;
 				}
 			}
-			if (!GameAPP.clgLevelCompleted[19] || !GameAPP.clgLevelCompleted[20] || !GameAPP.clgLevelCompleted[21])
+			if (!GameAPP.clgLevelCompleted[19])
 			{
 				return true;
 			}
@@ -780,7 +782,7 @@ public partial class CreatePlant : MonoBehaviour
 					return false;
 				}
 			}
-			if (!GameAPP.clgLevelCompleted[22] || !GameAPP.clgLevelCompleted[23] || !GameAPP.clgLevelCompleted[24])
+			if (!GameAPP.clgLevelCompleted[22])
 			{
 				return true;
 			}
