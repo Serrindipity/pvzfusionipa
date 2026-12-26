@@ -1,6 +1,6 @@
 # Issue tracker (iPhone 15, English 4.2 build)
 
-"Fixed in code" means changed in the source but not yet built or tried on a device.
+"Fixed in code" means built and installed (93653795d, 2026-12-26) but not yet confirmed on the device.
 
 | # | Issue | Status | Cause |
 |---|-------|--------|-------|
