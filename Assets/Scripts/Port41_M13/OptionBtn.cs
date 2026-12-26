@@ -152,7 +152,8 @@ public class OptionBtn : UIBtn, IPointerClickHandler, IPointerUpHandler
     private void AdjustHudScale()
     {
         float current = InGameUIMgr.EffectiveHudScale;
-        float next = current < 0.92f ? 1.0f : (current < 1.07f ? 1.15f : (current < 1.22f ? 1.30f : 0.85f));
+        // The next step up from the current size; the 110% default goes to 115%, not past it.
+        float next = current < 0.92f ? 1.0f : (current < 1.12f ? 1.15f : (current < 1.22f ? 1.30f : 0.85f));
         if (GameAPP.config != null) GameAPP.config.hudScale = next;
         int pct = Mathf.RoundToInt(next * 100f);
         SetChildZeroText($"{pct}%");

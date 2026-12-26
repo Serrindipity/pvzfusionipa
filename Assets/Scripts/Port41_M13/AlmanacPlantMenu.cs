@@ -128,8 +128,8 @@ public class AlmanacPlantMenu : AlmanacSecondMenu
     public void LookColorFul() => ShowPlants(type => InCategory(type, PlantCategory.SpecialCardPlants));
     public void LookFirst() => ShowPlants(_ => true);
     public void LookFly() => ShowPlants(type => InCategory(type, PlantCategory.FlyingPlants));
-    public void LookGold() => ShowPlants(type => MatchesName(type, "金"));
-    public void LookIron() => ShowPlants(type => MatchesName(type, "铁"));
+    public void LookGold() => ShowPlants(type => SourceNameContains(type, "金"));
+    public void LookIron() => ShowPlants(type => SourceNameContains(type, "铁"));
     public void LookMagnet() => ShowPlants(type => InCategory(type, PlantCategory.MagnetPlants));
     public void LookMix()
     {
@@ -165,7 +165,7 @@ public class AlmanacPlantMenu : AlmanacSecondMenu
     public void LookNut() => ShowPlants(TypeMgr.IsNut);
     public void LookRed() => ShowPlants(type => InCategory(type, PlantCategory.RedPlant));
     public void LookSuper() => ShowPlants(type => Lawnf.IsSuperPlant((int)type));
-    public void LookTower() => ShowPlants(type => MatchesName(type, "塔防"));
+    public void LookTower() => ShowPlants(type => SourceNameContains(type, "塔防"));
     public void LookTravelUlti(bool isStrongUltimate)
     {
         var types = new HashSet<PlantType>(TravelHelper.GetAllUltimatePlantTypes(isStrongUltimate, true));
@@ -267,6 +267,11 @@ public class AlmanacPlantMenu : AlmanacSecondMenu
     private static bool InCategory(PlantType type, PlantCategory category) =>
         TypeConfiguration.HasPlantCategory((int)type, category);
 
+    // These categories are defined by characters in the original names, which translation removes.
+    private static bool SourceNameContains(PlantType type, string word) =>
+        AlmanacMgr.GetSourcePlantName((int)type).Contains(word);
+
+    // Player search: matches the name as displayed.
     private static bool MatchesName(PlantType type, string search) =>
         AlmanacMgr.GetPlantName((int)type).IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0;
 }

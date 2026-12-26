@@ -1,0 +1,38 @@
+# Issue tracker (iPhone 15, English 4.2 build)
+
+"Fixed in code" means changed in the source but not yet built or tried on a device.
+
+| # | Issue | Status | Cause |
+|---|-------|--------|-------|
+| 1 | Challenge fusions (Chompzilla and others) never unlock | Fixed in code | `Lim()` required levels the challenge menu does not offer |
+| 2 | Black bars; game does not fill the screen | Fixed in code | A 16:9 frame inside the safe area, with nothing drawn around it |
+| 3a | Camera "Size" setting has no effect in a level | Fixed in code | `InitCamPos()` reset the camera to the default size at level start |
+| 3b | "GUI Size" seems to do nothing | Step fixed; else needs details | From the 110% default it skipped 115%. Otherwise no fault found. It only scales the seed bar and tools in a level, so nothing changes in the menu |
+| 4 | Almanac Gold, Iron and Tower filters show the wrong plants | Fixed in code | They searched translated names for Chinese characters |
+| 4b | Other Almanac buttons | Needs details | Which buttons fail has not been identified |
+
+## How the screen is filled
+
+The game keeps its 16:9 frame, now using the full screen height, so nothing is stretched or cropped.
+`LetterboxBackdrop` draws the rest of the lawn beside it in levels, and the dimmed menu artwork in menus.
+Buttons and touch stay inside the frame, clear of the Dynamic Island.
+
+Possible rough edges to look for:
+
+- Black slivers at the sides if the camera pans past the artwork, or with a large camera Size.
+- Pause and pop-up dimming covers only the frame, not the sides.
+- The scenery is drawn twice, which may cost frame rate in crowded levels.
+- Editor tests that expect the frame to sit above the home indicator have not been run or updated.
+
+## Still to verify on the device
+
+- Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.
+- A chosen camera Size persists into the next level.
+- Almanac Gold, Iron and Tower filters list plants.
+- No bars in a level or in the menus; zombies walk in from the right edge.
+
+## Checked, no fault found
+
+- Every challenge level that unlocks a plant has a button in a menu.
+- No button in the game's menu prefabs points at a missing method.
+- Every visible settings toggle is read by the game.

@@ -98,7 +98,7 @@ public partial class CreateZombie : MonoBehaviour
 		bool wideEntrance = defaultEntrance && BoardViewportController.CanPan(view);
 		if (defaultEntrance && view != null && view.orthographic && !wideEntrance)
 		{
-			float visibleRight = view.ViewportToWorldPoint(new Vector3(1f, 0.5f, view.nearClipPlane)).x;
+			float visibleRight = IOSDisplayAdapter.VisibleWorldRight(view);
 			spawnX = Mathf.Min(spawnX, visibleRight - 0.4f);
 		}
 		float groundY = board.SceneLayout?.HeightAtX(row, spawnX)

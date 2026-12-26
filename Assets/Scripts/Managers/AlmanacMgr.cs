@@ -105,6 +105,12 @@ public class AlmanacMgr : MonoBehaviour
 		{
 			return true;
 		}
+		return TryGetSourcePlantInfo(seedType, out entry);
+	}
+
+	/// <summary>The game's own (Chinese) entry, ignoring localization.</summary>
+	private static bool TryGetSourcePlantInfo(int seedType, out PlantInfo entry)
+	{
 		mainEntries ??= LoadMainEntries();
 		if (mainEntries.TryGetValue(seedType, out entry))
 		{
@@ -135,6 +141,12 @@ public class AlmanacMgr : MonoBehaviour
 	{
 		return TryGetPlantInfo(seedType, out PlantInfo entry) && !string.IsNullOrEmpty(entry.name)
 			? entry.name : $"ID {seedType}";
+	}
+
+	/// <summary>Untranslated name, for rules that match the original wording. Never show it to the player.</summary>
+	public static string GetSourcePlantName(int seedType)
+	{
+		return TryGetSourcePlantInfo(seedType, out PlantInfo entry) ? entry.name ?? string.Empty : string.Empty;
 	}
 
 	public static string GetLatestPlantName(int seedType)

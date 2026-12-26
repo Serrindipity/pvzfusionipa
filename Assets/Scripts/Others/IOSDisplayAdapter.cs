@@ -156,9 +156,27 @@ public class IOSDisplayAdapter : MonoBehaviour
 			var bounds = DeviceSafeArea;
 			if (!UsesLetterbox) return bounds;
 			var size = ViewportSize;
-			var frame = ComputeViewport(bounds, size.x, size.y);
+			var frame = ComputeViewport(FrameBounds, size.x, size.y);
 			return new Rect(frame.x * size.x, frame.y * size.y, frame.width * size.x, frame.height * size.y);
 		}
+	}
+
+	// Like most landscape games, keep clear of the notch at the sides but use the whole height:
+	// the home indicator hides itself, and reserving its strip shrank the game on every side.
+	private static Rect FrameBounds
+	{
+		get
+		{
+			var safe = DeviceSafeArea;
+			return new Rect(safe.x, 0f, safe.width, ViewportSize.y);
+		}
+	}
+
+	/// <summary>World x at the right edge of the screen, including the scenery beside the 16:9 frame.</summary>
+	internal static float VisibleWorldRight(Camera view)
+	{
+		float unitsPerPixel = 2f * view.orthographicSize / view.pixelRect.height;
+		return view.transform.position.x + (ViewportSize.x - view.pixelRect.center.x) * unitsPerPixel;
 	}
 
 	public static Rect ComputeViewport(Rect safeArea, int width, int height)
@@ -313,7 +331,7 @@ public class IOSDisplayAdapter : MonoBehaviour
 
 		if (UsesLetterbox && view != null)
 		{
-			view.rect = ComputeViewport(DeviceSafeArea, lastWidth, lastHeight);
+			view.rect = ComputeViewport(FrameBounds, lastWidth, lastHeight);
 			view.aspect = TargetAspect;
 			if (view.orthographic &&
 				(!view.TryGetComponent<BoardViewportController>(out var tracked) || !tracked.IsTrackingLayout))
@@ -369,6 +387,7 @@ public class IOSDisplayAdapter : MonoBehaviour
 			clearCamera.cullingMask = 0;
 			clearCamera.eventMask = 0;
 			clearCamera.rect = FullViewport;
+			background.AddComponent<LetterboxBackdrop>();
 			clearCamera.allowHDR = false;
 			clearCamera.allowMSAA = false;
 			clearCamera.useOcclusionCulling = false;
