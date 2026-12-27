@@ -429,9 +429,6 @@ public partial class InitBoard : MonoBehaviour
 			preview.transform.position = ids[i] == 14 ? new Vector2(10f, -1.5f) : positions[i];
 			lineup.Add(preview);
 		}
-		// Lets a device log show which zombies should be standing in the preview.
-		Debug.Log($"[ZombieLineup] types {string.Join(",", ids)}; built {lineup.Count}: " + string.Join("; ", lineup.Select(unit =>
-			$"{unit.name} at {(Vector2)unit.transform.position}, {unit.GetComponentsInChildren<SpriteRenderer>().Count(r => r.enabled && r.sprite != null)} sprites")));
 		int baseLayer = 0;
 		foreach (var preview in lineup.OrderByDescending(unit => (unit.transform.Find("Shadow") ?? unit.transform).position.y))
 		{

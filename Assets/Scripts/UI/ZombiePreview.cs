@@ -39,7 +39,6 @@ public static class ZombiePreview
 	}
 
 	// Keep the multipart rig and sprite masks in the pre-wave lineup, in the prefab's authored pose.
-	// No Animator: on device, lineup copies given the zombie's controller did not show up.
 	public static GameObject CreateLineup(int id, Transform board)
 	{
 		var source = GameAPP.zombiePrefab[id];
@@ -59,12 +58,13 @@ public static class ZombiePreview
 		root.SetActive(false);
 		root.transform.SetParent(board, false);
 		root.transform.localScale = source.transform.localScale;
-		CopyVisualTree(source.transform, root);
+		bool legacyAnimation = Enum.IsDefined(typeof(InitZombieList.ZombietType), id) || id == 1;
+		CopyVisualTree(source.transform, root, legacyAnimation);
 		root.SetActive(true);
 		return root;
 	}
 
-	private static void CopyVisualTree(Transform source, GameObject target)
+	private static void CopyVisualTree(Transform source, GameObject target, bool legacyAnimation)
 	{
 		if (source.TryGetComponent<SpriteRenderer>(out var sprite)) CopySprite(sprite, target);
 		if (source.TryGetComponent<SpriteMask>(out var mask))
@@ -79,6 +79,16 @@ public static class ZombiePreview
 			copy.frontSortingOrder = mask.frontSortingOrder;
 			copy.enabled = mask.enabled;
 		}
+		if (legacyAnimation && source.TryGetComponent<Animator>(out var animator) && animator.runtimeAnimatorController != null)
+		{
+			var copy = target.AddComponent<Animator>();
+			copy.fireEvents = false;
+			// Without root motion the Animator puts the object back where it was when it bound,
+			// moving every lineup zombie to the middle of the lawn after the caller placed it.
+			copy.applyRootMotion = true;
+			copy.runtimeAnimatorController = animator.runtimeAnimatorController;
+			copy.enabled = animator.enabled;
+		}
 		foreach (Transform child in source)
 		{
 			var node = new GameObject(child.name);
@@ -87,7 +97,7 @@ public static class ZombiePreview
 			node.transform.localRotation = child.localRotation;
 			node.transform.localScale = child.localScale;
 			node.SetActive(child.gameObject.activeSelf);
-			CopyVisualTree(child, node);
+			CopyVisualTree(child, node, legacyAnimation);
 		}
 	}
 

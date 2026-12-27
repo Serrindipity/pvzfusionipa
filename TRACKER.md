@@ -27,7 +27,7 @@ Possible rough edges to look for:
 ## Still to verify on the device
 
 - Press and hold a plant in the Almanac to see its recipes (it was right-click only).
-- Every zombie type shows in the preview while picking seeds (they stand still now; the idle animation was removed).
+- Every zombie type shows, and sways, in the preview while picking seeds.
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.
 - A chosen camera Size persists into the next level.
 - Almanac Gold, Iron and Tower filters list plants.
@@ -37,7 +37,11 @@ Possible rough edges to look for:
 
 - The Exit button does nothing: iOS apps do not quit themselves.
 - The custom level and event editors still have right-click-only actions.
-- Why animated zombie previews are invisible is under investigation (`AnimProbe.cs` is temporary).
+
+## Zombie preview cause
+
+Lineup copies left the Animator's root motion off, so it moved each zombie back to the spot it was
+bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by logging positions.
 
 ## Checked, no fault found
 
