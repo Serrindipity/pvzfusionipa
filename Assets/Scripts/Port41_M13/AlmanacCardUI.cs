@@ -177,6 +177,9 @@ public virtual void OnPointerClick(PointerEventData eventData)
     }
                     public virtual void OnPointerDown(PointerEventData eventData)
     {
+        // A phone has no right button: press and hold does the alternate action.
+        if (onAlternateClick != null && isActiveAndEnabled && UIModalInput.CanReceive(this))
+            TouchLongPress.Begin(gameObject, eventData, () => onAlternateClick?.Invoke(this));
         if (!isActiveAndEnabled || !UIModalInput.CanReceive(this) || onAlternateClick != null
             || (eventData != null && eventData.button != PointerEventData.InputButton.Left)) return;
         GameAPP.PlaySound(19);

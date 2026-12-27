@@ -26,14 +26,23 @@ Possible rough edges to look for:
 
 ## Still to verify on the device
 
+- Press and hold a plant in the Almanac to see its recipes (it was right-click only).
 - Every zombie type shows in the preview while picking seeds (they stand still now; the idle animation was removed).
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.
 - A chosen camera Size persists into the next level.
 - Almanac Gold, Iron and Tower filters list plants.
 - No bars in a level or in the menus; zombies walk in from the right edge.
 
+## Known gaps
+
+- The Exit button does nothing: iOS apps do not quit themselves.
+- The custom level and event editors still have right-click-only actions.
+- Why animated zombie previews are invisible is under investigation (`AnimProbe.cs` is temporary).
+
 ## Checked, no fault found
 
+- Every literal `Resources.Load` path exists.
+- Games steered with W, A, S, D have on-screen keys or swipes; hammer types can be picked from cards.
 - Every challenge level that unlocks a plant has a button in a menu.
 - No button in the game's menu prefabs points at a missing method.
 - Every visible settings toggle is read by the game.
