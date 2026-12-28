@@ -20,7 +20,7 @@ public class ThreeSpikeBullet : Bullet
 	protected override void CheckZombie(GameObject zombie)
 	{
 		if (zombie == null || !zombie.TryGetComponent<Zombie>(out var target)
-			|| !BulletHitFilter.CanHitZombie(this, target) || !TryRecordDistinctHit(zombie))
+			|| !Accepts(target, BulletHitFilter.ZombieRefusal(this, target)) || !TryRecordDistinctHit(zombie))
 			return;
 
 		HitZombie(zombie);

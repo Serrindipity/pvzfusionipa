@@ -2,9 +2,9 @@ using UnityEngine;
 
 public partial class Bullet : MonoBehaviour
 {
-    public BulletStatus bulletStatus = BulletStatus.Default;
+    [System.NonSerialized] public BulletStatus bulletStatus = BulletStatus.Default;
     public bool TargetOnly { get; set; }
-    public Vector2 targetPosition;
+    [System.NonSerialized] public Vector2 targetPosition;
     public bool UmbrellaRedirected { get; set; }
     protected float flightTimer = 1f;
     protected float flightDuration = 1f;

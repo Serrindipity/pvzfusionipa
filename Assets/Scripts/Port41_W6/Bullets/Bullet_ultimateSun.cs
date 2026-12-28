@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Bullet_ultimateSun : Bullet_pierce
 {
-    public bool raised;
+    [System.NonSerialized] public bool raised;
 
     protected override void Awake()
     {

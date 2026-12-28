@@ -7,7 +7,7 @@ public class Bullet_silverCoin : Bullet
     protected override void CheckZombie(GameObject zombie)
     {
         if (hasHitTarget || zombie == null || !zombie.TryGetComponent<Zombie>(out var target)
-            || !BulletHitFilter.CanHitZombie(this, target))
+            || !Accepts(target, BulletHitFilter.ZombieRefusal(this, target)))
             return;
 
         hasHitTarget = true;

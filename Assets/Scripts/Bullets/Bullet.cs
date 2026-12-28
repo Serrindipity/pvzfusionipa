@@ -5,17 +5,17 @@ public partial class Bullet : MonoBehaviour
 {
 	public int theBulletType;
 
-	public int theMovingWay;
+	[System.NonSerialized] public int theMovingWay;
 
-	public bool isZombieBullet;
+	[System.NonSerialized] public bool isZombieBullet;
 
-	public int theBulletRow;
+	[System.NonSerialized] public int theBulletRow;
 
-	public GameObject zombie;
+	[System.NonSerialized] public GameObject zombie;
 
-	public GameObject torchWood;
+	[System.NonSerialized] public GameObject torchWood;
 
-	public float theExistTime;
+	[System.NonSerialized] public float theExistTime;
 
 	public int theBulletDamage = 20;
 
@@ -32,7 +32,7 @@ public partial class Bullet : MonoBehaviour
 		}
 	}
 
-	public bool hasHitTarget;
+	[System.NonSerialized] public bool hasHitTarget;
 
 	// A projectile fired with a two-dimensional aiming input already tests the target's actual collider.
 	public bool FreeAim { get; set; }
@@ -51,22 +51,22 @@ public partial class Bullet : MonoBehaviour
 	private bool countedOnBoard;
 	private Zombie measuredZombieImpact;
 
-	public Vector2 currentDireciton = new Vector2(1f, 0f);
-	public bool cold;
+	[System.NonSerialized] public Vector2 currentDireciton = new Vector2(1f, 0f);
+	[System.NonSerialized] public bool cold;
 
-	public bool isFromThreeTorch;
+	[System.NonSerialized] public bool isFromThreeTorch;
 
-	public int positionInList = -1;
+	[System.NonSerialized] public int positionInList = -1;
 
-	public int hitTimes;
+	[System.NonSerialized] public int hitTimes;
 
 	public readonly List<GameObject> Z = new List<GameObject>();
 
 	public readonly List<Zombie> zombieToFired = new List<Zombie>();
 
-	public int fireLevel;
+	[System.NonSerialized] public int fireLevel;
 
-	public int zombieBlockType;
+	[System.NonSerialized] public int zombieBlockType;
 
 	public GameObject shadow;
 
@@ -76,27 +76,27 @@ public partial class Bullet : MonoBehaviour
 
 	public int puffColor;
 
-	public Vector2 startPosition;
+	[System.NonSerialized] public Vector2 startPosition;
 
-	public bool isLand;
+	[System.NonSerialized] public bool isLand;
 
-	public bool isHot;
+	[System.NonSerialized] public bool isHot;
 
-	public float g = 2f;
+	[System.NonSerialized] public float g = 2f;
 
-	public GameObject parentPlant;
+	[System.NonSerialized] public GameObject parentPlant;
 
 	public MixData.PlantType fromType = (MixData.PlantType)(-1);
 
-	public float Vx;
+	[System.NonSerialized] public float Vx;
 
-	public float Vy;
+	[System.NonSerialized] public float Vy;
 
-	public float Y;
+	[System.NonSerialized] public float Y;
 
-	public float originY;
+	[System.NonSerialized] public float originY;
 
-	public bool firstLand;
+	[System.NonSerialized] public bool firstLand;
 
 	protected virtual void Awake()
 	{
@@ -606,12 +606,26 @@ public partial class Bullet : MonoBehaviour
 		}
 	}
 
+	/// <summary>What the last zombie this shot touched got: None for a hit.</summary>
+	public HitRefusal LastRefusal { get; private set; }
+
+	// A refused hit looks like nothing happening, so development builds say which rule refused it.
+	protected bool Accepts(Zombie target, HitRefusal refusal)
+	{
+		LastRefusal = refusal;
+		if (refusal == HitRefusal.None) return true;
+		if (Debug.isDebugBuild)
+			Debug.Log($"[Hit refused: {refusal}] {name} (type {theBulletType}, lane {theBulletRow}, move {theMovingWay})"
+				+ $" on {target.name} (lane {target.theZombieRow}, status {target.theStatus})");
+		return false;
+	}
+
 	protected virtual void CheckZombie(GameObject zombie)
 	{
 		if (zombie == null || !zombie.TryGetComponent<Zombie>(out var target))
 			return;
 
-		if (!BulletHitFilter.CanHit(this, target))
+		if (!Accepts(target, BulletHitFilter.Refusal(this, target)))
 			return;
 
 		HitResolvedZombie(target);

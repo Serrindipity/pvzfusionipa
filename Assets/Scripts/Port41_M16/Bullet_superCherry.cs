@@ -3,7 +3,7 @@ using UnityEngine;
 public class Bullet_superCherry : Bullet
 {
     public bool physicalCherry;
-    public int rogueStatus;
+    [System.NonSerialized] public int rogueStatus;
 
     private bool exploded;
 

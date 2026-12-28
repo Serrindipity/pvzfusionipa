@@ -1,6 +1,18 @@
 using System;
 using UnityEngine;
 
+/// <summary>Why a projectile did not hit what it touched.</summary>
+public enum HitRefusal
+{
+    None,
+    NotALiveEnemy,
+    OtherLane,
+    NotItsTarget,
+    OutOfReach,     // airborne, submerged, underground or vaulting, and this shot cannot reach that
+    Orbiting,
+    AlreadySpent
+}
+
 /// <summary>Target rules for projectiles with an explicit allegiance and flight policy.</summary>
 public static class BulletHitFilter
 {
@@ -16,10 +28,14 @@ public static class BulletHitFilter
     }
 
     internal static bool CanHit(Bullet bullet, Zombie target, BulletMoveWay? movement = null)
-        => MatchesMovement(bullet, target, movement ?? bullet.HitMoveWay, searching: false);
+        => Refusal(bullet, target, movement) == HitRefusal.None;
+
+    internal static HitRefusal Refusal(Bullet bullet, Zombie target, BulletMoveWay? movement = null)
+        => bullet == null ? HitRefusal.NotALiveEnemy
+            : MatchMovement(bullet, target, movement ?? bullet.HitMoveWay, searching: false);
 
     internal static bool CanSearch(Bullet bullet, Zombie target)
-        => MatchesMovement(bullet, target, bullet.HitMoveWay, searching: true);
+        => MatchMovement(bullet, target, bullet.HitMoveWay, searching: true) == HitRefusal.None;
 
     private static HitCondition Conditions(Bullet bullet, BulletMoveWay movement)
     {
@@ -47,19 +63,19 @@ public static class BulletHitFilter
         }
     }
 
-    private static bool MatchesMovement(Bullet bullet, Zombie target, BulletMoveWay movement, bool searching)
+    private static HitRefusal MatchMovement(Bullet bullet, Zombie target, BulletMoveWay movement, bool searching)
     {
         if (!IsOpposingLiveTarget(bullet, target) || (searching && target.beforeDying))
-            return false;
+            return HitRefusal.NotALiveEnemy;
 
         HitCondition conditions = Conditions(bullet, movement);
         if ((conditions & HitCondition.SameRow) != 0 && target.theZombieRow != bullet.theBulletRow
             && (searching || target is not ZombieBoss))
-            return false;
+            return HitRefusal.OtherLane;
         if (!searching && (conditions & HitCondition.TargetOnly) != 0 && target.gameObject != bullet.zombie)
-            return false;
+            return HitRefusal.NotItsTarget;
 
-        return (conditions & TargetCondition(target)) != 0;
+        return (conditions & TargetCondition(target)) != 0 ? HitRefusal.None : HitRefusal.OutOfReach;
     }
 
     private static HitCondition TargetCondition(Zombie target)
@@ -87,17 +103,24 @@ public static class BulletHitFilter
             && !target.IsAwaitingVisibleEntrance && bullet.isZombieBullet == target.isMindControlled;
 
     public static bool CanHitZombie(Bullet bullet, Zombie target, bool sameLane = true, bool allowAirborne = false)
+        => ZombieRefusal(bullet, target, sameLane, allowAirborne) == HitRefusal.None;
+
+    public static HitRefusal ZombieRefusal(Bullet bullet, Zombie target, bool sameLane = true, bool allowAirborne = false)
     {
-        if (!IsOpposingLiveTarget(bullet, target)
-            || (sameLane && bullet.theBulletRow != target.theZombieRow))
-            return false;
+        if (!IsOpposingLiveTarget(bullet, target))
+            return HitRefusal.NotALiveEnemy;
+        if (sameLane && bullet.theBulletRow != target.theZombieRow)
+            return HitRefusal.OtherLane;
 
         int status = target.theStatus;
-        if (status == 1 || status == 3 || status == 9 || (target.theZombieType == 17 && status == 7))
-            return false;
+        if (status == 1)
+            return HitRefusal.NotALiveEnemy;
+        if (status == 3 || status == 9 || (target.theZombieType == 17 && status == 7)
+            || (!allowAirborne && TypeMgr.IsAirborneZombie(target))
+            || (target is PolevaulterZombie jumper && jumper.polevaulterStatus == 1))
+            return HitRefusal.OutOfReach;
 
-        return (allowAirborne || !TypeMgr.IsAirborneZombie(target))
-            && (!(target is PolevaulterZombie jumper) || jumper.polevaulterStatus != 1);
+        return HitRefusal.None;
     }
 
     public static bool CanHitGroundZombie(Zombie target)

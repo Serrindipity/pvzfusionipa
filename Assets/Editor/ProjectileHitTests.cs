@@ -1,0 +1,98 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+/// <summary>Fires every registered projectile into a basic zombie and checks that it hurts.</summary>
+public class ProjectileHitTests
+{
+    // Projectiles that are not meant to hurt an ordinary ground zombie on contact, with the reason.
+    private static readonly Dictionary<int, string> Harmless = new Dictionary<int, string>
+    {
+    };
+
+    [UnityTest]
+    public IEnumerator EveryProjectileDamagesAZombieItTouches()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        yield return new EnterPlayMode();
+
+        // Unrelated errors from placeholder scene content are reported per projectile below.
+        LogAssert.ignoreFailingMessages = true;
+        var camera = new GameObject("Test camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+        camera.transform.position = new Vector3(2f, 0f, -10f);
+        camera.GetComponent<Camera>().orthographic = true;
+        camera.GetComponent<Camera>().orthographicSize = 10f;
+        typeof(GameAPP).GetMethod("LoadResources", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+        MixData.InitMixData();
+        Port41ContentBootstrap.ResetForTests();
+        Port41ContentBootstrap.ForceRegisterInEditorOrTests();
+        Port41Round2PrefabTests.ProtectFontCachesDuringBatchValidation();
+
+        var failures = new List<string>();
+        int tried = 0;
+        foreach (int id in GameAPP.bulletPrefab.GetRegisteredIds())
+        {
+            if (Harmless.ContainsKey(id) || GameAPP.bulletPrefab[id] == null) continue;
+            tried++;
+            var scene = new Port41Round8BattleFixture();
+            Zombie zombie = null;
+            Bullet shot = null;
+            float before = 0f;
+            string error = null;
+            try
+            {
+                zombie = scene.Spawn(0, 0, 3f);
+                zombie.enabled = false;
+                before = zombie.CurrentAllHealth;
+                var collider = zombie.GetComponent<Collider2D>();
+                Vector3 at = collider.bounds.center;
+                var made = CreateBullet.Instance.SetBullet(at.x, at.y, 0, id, (int)BulletMoveWay.MoveRight);
+                shot = made.GetComponent<Bullet>();
+                if (shot.theBulletDamage <= 0) shot.theBulletDamage = 20;
+                var touch = FindMethod(shot.GetType(), "OnTriggerEnter2D");
+                touch.Invoke(shot, new object[] { collider });
+            }
+            catch (Exception e)
+            {
+                error = (e is TargetInvocationException t ? t.InnerException : e)?.ToString();
+            }
+
+            // Some projectiles deal their damage a little after touching.
+            for (int frame = 0; frame < 30; frame++) yield return null;
+
+            if (zombie != null && zombie.CurrentAllHealth >= before)
+            {
+                string what = shot != null ? $"{shot.GetType().Name}, refusal {shot.LastRefusal}" : "gone";
+                failures.Add($"{id}: {GameAPP.bulletPrefab[id].name} ({what}){(error == null ? "" : " " + error.Split('\n')[0])}");
+            }
+            else if (zombie == null && error != null)
+                failures.Add($"{id}: {GameAPP.bulletPrefab[id].name} {error.Split('\n')[0]}");
+
+            if (shot != null) Object.Destroy(shot.gameObject);
+            scene.Dispose();
+            yield return null;
+        }
+
+        Debug.Log($"[Projectile check] tried {tried}, did no damage: {failures.Count}\n{string.Join("\n", failures)}");
+        yield return new ExitPlayMode();
+        Assert.That(tried, Is.GreaterThan(100), "The projectile registry did not load.");
+        Assert.That(failures, Is.Empty, string.Join("\n", failures));
+    }
+
+    private static MethodInfo FindMethod(Type type, string name)
+    {
+        for (; type != null; type = type.BaseType)
+        {
+            var method = type.GetMethod(name, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic
+                | BindingFlags.DeclaredOnly, null, new[] { typeof(Collider2D) }, null);
+            if (method != null) return method;
+        }
+        throw new MissingMethodException(name);
+    }
+}

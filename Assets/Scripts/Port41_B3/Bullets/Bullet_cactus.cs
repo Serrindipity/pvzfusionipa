@@ -12,7 +12,7 @@ public class Bullet_cactus : Bullet
         if (hasHitTarget || zombie == null || !zombie.TryGetComponent<Zombie>(out var target)) return;
 
         bool sameLane = isZombieBullet || (!FreeAim && theMovingWay != 2);
-        if (!BulletHitFilter.CanHitZombie(this, target, sameLane, allowAirborne: true)) return;
+        if (!Accepts(target, BulletHitFilter.ZombieRefusal(this, target, sameLane, allowAirborne: true))) return;
         if (!isZombieBullet && !IsFlying(target) && !BulletHitFilter.CanHitGroundZombie(target)) return;
 
         hasHitTarget = true;

@@ -6,11 +6,11 @@ public class Bullet_star : Bullet
     private float trackingSpeedMultiplier = 1f;
     internal bool WasCaptured { get; private set; }
     protected bool backwardShot;
-    public float accelerateTime;
+    [System.NonSerialized] public float accelerateTime;
     public float angularSpeed = 120f;
-    public float angle;
-    public bool movingToCircle;
-    public bool track;
+    [System.NonSerialized] public float angle;
+    [System.NonSerialized] public bool movingToCircle;
+    [System.NonSerialized] public bool track;
     private Transform star;
     private bool scaredyShot;
     protected bool IsLanternShot { get; private set; }
@@ -39,9 +39,6 @@ public class Bullet_star : Bullet
     {
         base.Awake();
         star = transform.Find("ProjectileStar");
-        // Every star prefab was saved mid-orbit, and an orbiting star cannot move or hit.
-        // Only CaptureBeforeBlover may put a star in orbit.
-        movingToCircle = false;
     }
 
     public void InheritBackwardShot(bool value)
@@ -168,16 +165,24 @@ public class Bullet_star : Bullet
 
     protected override void CheckZombie(GameObject zombie)
     {
-        if (hasHitTarget || movingToCircle || zombie == null || !zombie.TryGetComponent<Zombie>(out var target)
-            || !BulletHitFilter.CanHitZombie(this, target, sameLane: RequireSameLane, allowAirborne: AllowHitAir()))
-            return;
-        if (TargetOnly && target.gameObject != this.zombie)
-            return;
-        if (track && this.zombie != null && this.zombie.TryGetComponent<Zombie>(out var locked)
-            && locked.theHealth > 0f && !locked.beforeDying && target.gameObject != this.zombie)
+        if (zombie == null || !zombie.TryGetComponent<Zombie>(out var target) || !Accepts(target, StarRefusal(target)))
             return;
         hasHitTarget = true;
         HitZombie(zombie);
+    }
+
+    private HitRefusal StarRefusal(Zombie target)
+    {
+        if (hasHitTarget) return HitRefusal.AlreadySpent;
+        if (movingToCircle) return HitRefusal.Orbiting;
+        var refusal = BulletHitFilter.ZombieRefusal(this, target, RequireSameLane, AllowHitAir());
+        if (refusal != HitRefusal.None) return refusal;
+        if (TargetOnly && target.gameObject != zombie) return HitRefusal.NotItsTarget;
+        // A homing star keeps to the zombie it locked on to while that one can still be hit.
+        if (track && zombie != null && zombie.TryGetComponent<Zombie>(out var locked)
+            && locked.theHealth > 0f && !locked.beforeDying && target.gameObject != zombie)
+            return HitRefusal.NotItsTarget;
+        return HitRefusal.None;
     }
 
     protected virtual bool AllowHitAir()

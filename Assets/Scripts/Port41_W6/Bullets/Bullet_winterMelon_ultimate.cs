@@ -10,9 +10,9 @@ public class Bullet_winterMelon_ultimate : Bullet_cabbage
     }
 
     private static readonly ConditionalWeakTable<Zombie, FrostHitCounter> DirectHits = new();
-    public bool existBlackHole;
+    [System.NonSerialized] public bool existBlackHole;
     public GameObject holePrefab;
-    public BulletStatus theStatus;
+    [System.NonSerialized] public BulletStatus theStatus;
     private bool spawnedBlackHole;
     private int spawnFrame;
 
