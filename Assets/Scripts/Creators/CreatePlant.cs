@@ -231,6 +231,7 @@ public partial class CreatePlant : MonoBehaviour
 					effect.name = gameObject2.name;
 				}
 			}
+			GridLight.AttachTo(component);
 			if (glovePlant == null) adventure?.award?.FirstPlant(component);
 			EventManager.TriggerEvent(GameEvent.OnPlantCreate, component);
 			// As on PC: every plant put on the lawn (fusions included) is recorded as met, which is

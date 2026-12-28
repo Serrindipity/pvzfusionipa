@@ -6,10 +6,6 @@ public class Plantern : Plant
     protected Vector3 lightPos;
 
     private float _pulseTimer = 5f;
-    private GridSystem lightGrid;
-    private Vector2Int lightCell;
-    private BoardGrid lightCenter;
-
     private bool IsBasePlantern => thePlantType == (int)MixData.PlantType.Plantern;
 
     protected override void Start()
@@ -26,7 +22,7 @@ public class Plantern : Plant
         {
             GameAPP.PlaySound(85, 0.5f, 1f);
             GetLight();
-            RefreshBoardLight();
+            GridLight.AttachTo(this);
         }
     }
 
@@ -42,7 +38,6 @@ public class Plantern : Plant
             }
         }
         if (lanternLight != null) lanternLight.SetActive(true);
-        if (!IsBasePlantern && board != null) board.AddLightLevel(thePlantColumn, thePlantRow, 1);
         return lanternLight;
     }
 
@@ -53,7 +48,6 @@ public class Plantern : Plant
         {
             if (thePlantHealth > 0)
             {
-                RefreshBoardLight();
                 if (lanternLight != null)
                 {
                     lightPos = transform.position + Vector3.up * 0.5f;
@@ -87,62 +81,89 @@ public class Plantern : Plant
         }
     }
 
-    public override void Die(int reason = 0)
-    {
-        RemoveBoardLight();
-        base.Die(reason);
-    }
-
-    private void OnDisable()
-    {
-        RemoveBoardLight();
-    }
-
-    private void RefreshBoardLight()
-    {
-        GridSystem currentGrid = board != null ? board.gridSystem ?? board.EnsureGridSystem() : null;
-        Vector2Int cell = new Vector2Int(thePlantColumn, thePlantRow);
-        BoardGrid center = currentGrid?.GetGrid(cell.x, cell.y);
-        if (center == lightCenter) return;
-
-        RemoveBoardLight();
-        if (center == null) return;
-        lightGrid = currentGrid;
-        lightCell = cell;
-        lightCenter = center;
-        AdjustLight(1);
-    }
-
-    private void RemoveBoardLight()
-    {
-        if (lightCenter != null && lightGrid.GetGrid(lightCell.x, lightCell.y) == lightCenter)
-            AdjustLight(-1);
-        lightGrid = null;
-        lightCenter = null;
-    }
-
-    private void AdjustLight(int amount)
-    {
-        for (int column = lightCell.x - 1; column <= lightCell.x + 1; column++)
-        {
-            for (int row = lightCell.y - 1; row <= lightCell.y + 1; row++)
-            {
-                BoardGrid cell = lightGrid.GetGrid(column, row);
-                if (cell != null) cell.lightLevel += amount;
-            }
-        }
-    }
-
     public override void DieEventMustExecute(DieReason reason = DieReason.Default)
     {
-        if (IsBasePlantern)
-        {
-            RemoveBoardLight();
-            return;
-        }
+        if (IsBasePlantern) return;
         EventManager.RemoveOwner(this);
         EvolutionFogSystem.UnregisterLightPlant(this);
         if (board != null)
             AoeDamage.SmallBomb(transform.position, 2.0f, LayerMask.GetMask("Zombie"), thePlantRow, Port41ContentBootstrap.GetPlantAttackDamage(this, 300), thePlantType);
+    }
+}
+
+/// <summary>
+/// The light level a plant gives to the cells around it, which Lumos plants read with GetLightLevel.
+/// It follows the plant when moved and is taken back when the plant goes.
+/// </summary>
+public class GridLight : MonoBehaviour
+{
+    // Almanac ranges: cells either side of the plant, and the level given. Sea Lantern, Lumos Pumpkin
+    // and the Lumos umbrellas manage their own light.
+    private static readonly System.Collections.Generic.Dictionary<int, (int radius, int level)> Sources =
+        new System.Collections.Generic.Dictionary<int, (int, int)>
+        {
+            { (int)MixData.PlantType.Plantern, (1, 1) },
+            { 949, (1, 1) },    // Ultimate Plantern
+            { 982, (2, 3) },    // Gold three-line Plantern
+            { 1195, (0, 1) },   // Lumos Pot
+            { 1309, (1, 1) },   // Lumos Wall-nut
+            { 1338, (1, 1) },   // Ice Plantern
+            { 1341, (1, 1) },   // Doom Plantern
+            { 1379, (1, 3) },   // Three-line Plantern
+        };
+
+    private Plant plant;
+    private GridSystem grid;
+    private BoardGrid center;
+    private Vector2Int cell;
+    private (int radius, int level) light;
+
+    public static void AttachTo(Plant plant)
+    {
+        if (plant != null && Sources.ContainsKey((int)plant.thePlantType) && !plant.TryGetComponent<GridLight>(out _))
+            plant.gameObject.AddComponent<GridLight>().Refresh();
+    }
+
+    private void Update() => Refresh();
+
+    private void OnDisable() => Release();
+
+    private void Refresh()
+    {
+        if (plant == null && !TryGetComponent(out plant)) return;
+        var board = plant.board;
+        if (board == null || plant.thePlantHealth <= 0 || !Sources.TryGetValue((int)plant.thePlantType, out var wanted))
+        {
+            Release();
+            return;
+        }
+        var current = board.gridSystem ?? board.EnsureGridSystem();
+        var next = current?.GetGrid(plant.thePlantColumn, plant.thePlantRow);
+        if (next == center && wanted == light) return;
+
+        Release();
+        if (next == null) return;
+        grid = current;
+        center = next;
+        cell = new Vector2Int(plant.thePlantColumn, plant.thePlantRow);
+        light = wanted;
+        Add(light.level);
+    }
+
+    private void Release()
+    {
+        if (center != null && grid.GetGrid(cell.x, cell.y) == center) Add(-light.level);
+        center = null;
+        grid = null;
+    }
+
+    private void Add(int amount)
+    {
+        for (int column = cell.x - light.radius; column <= cell.x + light.radius; column++)
+            for (int row = cell.y - light.radius; row <= cell.y + light.radius; row++)
+            {
+                var tile = grid.GetGrid(column, row);
+                if (tile != null) tile.lightLevel += amount;
+            }
     }
 }
