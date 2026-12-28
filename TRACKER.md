@@ -42,6 +42,9 @@ Possible rough edges to look for:
 
 ## Known gaps
 
+- Cinder Cob Cannon (UltimateExplodeCannon): its animation asks for a second volley (`AnimSubShoot`) that no code provides.
+- The other super Gatling (`Ulti_bigGatling`): its ultimate-move animation events have no code.
+- Camo-shroom (ScaredyBlover): no code found for its camouflage ability.
 - The Exit button does nothing: iOS apps do not quit themselves.
 - The custom level and event editors still have right-click-only actions.
 
@@ -52,6 +55,8 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 
 ## Checked, no fault found
 
+- Every projectile a plant names is registered, has a bullet class, and that class's hit code applies damage (static check, not played).
+- Chrono Pea, the portal cabbage and the Evil Peashooter deal no damage by design.
 - Every literal `Resources.Load` path exists.
 - Games steered with W, A, S, D have on-screen keys or swipes; hammer types can be picked from cards.
 - Every challenge level that unlocks a plant has a button in a menu.
