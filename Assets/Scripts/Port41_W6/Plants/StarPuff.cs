@@ -21,8 +21,15 @@ public class StarPuff : StarFruit
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override int GetBulletType() => 30;
+    // Mini-stars: the ordinary star projectile, drawn smaller.
+    private const float MiniStarScale = 0.6f;
+
+    protected override int GetBulletType() => 39;
 
     protected override GameObject SetBullet(Vector3 origin, Vector2 direction, int bulletType, int damage)
-        => base.SetBullet(origin, direction, bulletType, Port41ContentBootstrap.GetPlantAttackDamage(this, 20));
+    {
+        var shot = base.SetBullet(origin, direction, bulletType, damage);
+        if (shot != null) shot.transform.localScale *= MiniStarScale;
+        return shot;
+    }
 }

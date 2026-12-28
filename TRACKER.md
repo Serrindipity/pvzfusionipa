@@ -11,6 +11,8 @@
 | 4 | Almanac Gold, Iron and Tower filters show the wrong plants | Fixed in code | They searched translated names for Chinese characters |
 | 4b | Other Almanac buttons | Needs details | Which buttons fail has not been identified |
 | 5 | Starfruit stars fly in skewed directions (none straight left or down) | Fixed in code | Aim was measured from the plant's feet to each muzzle instead of read from the muzzle's rotation. Affected the starfruit family; Star Puff had its own wrong directions |
+| 6 | Star Puff does no damage to zombies in other lanes | Fixed in code | It fired the Firekelp projectile, which only hits its own lane. It now fires small stars |
+| 7 | Angled and vertical shots from other plants pass through zombies in other lanes | Fixed in code | Only star projectiles ignored the lane; swords and other projectiles sent off-lane did not |
 
 ## How the screen is filled
 
@@ -28,7 +30,7 @@ Possible rough edges to look for:
 ## Still to verify on the device
 
 - Starfruit plants shoot up, down, left, up-right and down-right.
-- Star Puff's projectile: the code asks for bullet 30, which is registered as the Firekelp bullet. It may be the wrong one.
+- Star Puff's mini-stars flash and damage zombies above, below and behind it.
 - Press and hold a plant in the Almanac to see its recipes (it was right-click only).
 - Every zombie type shows, and sways, in the preview while picking seeds.
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.

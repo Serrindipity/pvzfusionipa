@@ -91,6 +91,8 @@ public static class Port41BulletHelper
             b.theMovingWay = -1;
         }
         Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
+        // A shot that leaves its lane must be able to hit what it meets in other lanes.
+        if (b != null && Mathf.Abs(dir.y) > 0.01f) b.FreeAim = true;
         Port41DirectionalBulletMover mover = go.GetComponent<Port41DirectionalBulletMover>();
         if (mover == null)
         {

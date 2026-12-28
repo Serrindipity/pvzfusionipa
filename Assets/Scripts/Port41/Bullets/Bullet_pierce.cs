@@ -28,7 +28,7 @@ public class Bullet_pierce : Bullet
         var movement = HitMoveWay;
         bool canHit = movement is BulletMoveWay.Track or BulletMoveWay.SmoothTrack or BulletMoveWay.Throw or BulletMoveWay.Free
             ? BulletHitFilter.CanHit(this, target, movement)
-            : BulletHitFilter.CanHitZombie(this, target, requireSameLane, allowAirborne);
+            : BulletHitFilter.CanHitZombie(this, target, requireSameLane && !FreeAim, allowAirborne);
         return canHit && PierceZombie(target);
     }
 
