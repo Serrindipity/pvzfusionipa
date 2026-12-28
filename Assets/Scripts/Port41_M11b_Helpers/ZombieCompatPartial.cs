@@ -449,6 +449,8 @@ public partial class Zombie
                 else if (GameAPP.difficulty == 5) dmg *= 0.4f;
             }
         }
+        // Travel buff 致命一击: a hit still above 1800 after reductions lands 1800 more.
+        if (dmg > 1800f && Lawnf.TravelAdvanced(1007)) dmg += 1800f;
         return (long)Mathf.Max(0f, dmg);
     }
 

@@ -1554,7 +1554,7 @@ public partial class Zombie : MonoBehaviour
 		{
 			TakeDamage(1, (int)(0.05f * (float)num));
 		}
-		if (grapTimes >= 30)
+		if (grapTimes >= 30 && !TypeMgr.IsBossZombie(theZombieType))
 		{
 			TakeDamage(1, num);
 		}

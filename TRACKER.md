@@ -80,3 +80,4 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Also: mind-controlled bites get their travel buff, and the lighting buff now carries to later boards.
 - Buttered zombies now show butter on their head (not yet seen on screen; size and position may need adjusting).
 - Challenge and survival seed bans and prices now follow the original's table (not yet played). Levels 15/17/39 offer all six present cards again; Seed Rain, Last Stand, Loon, Random Mix and the tower-defence levels ban cards. Shooting levels still use the port's own lists.
+- Also: the 1800 bonus-damage travel buff works, the Snow Pea talent freezes for 2 s, and kelp grabs can no longer kill a boss outright.

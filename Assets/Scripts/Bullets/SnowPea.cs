@@ -8,7 +8,7 @@ public class SnowPea : Pea
 		component.AddfreezeLevel(10);
 		if (AdvantureData.GetResult(17, 2) && Random.Range(0, 12) == 0)
 		{
-			component.SetFreeze(4f);
+			component.SetFreeze(2f);
 		}
 		int dmg = component.freezeSpeed == 0f ? theBulletDamage * 4 : theBulletDamage;
 		DamageType dmgType = theMovingWay == 7 ? DamageType.IceShieldless : DamageType.Ice;
