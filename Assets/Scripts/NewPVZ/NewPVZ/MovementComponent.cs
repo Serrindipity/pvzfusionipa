@@ -53,7 +53,7 @@ namespace NewPVZ
 
             Vector2 pos = rb.position;
             Entity.theColumn = grid.GetColumnFromX(pos.x);
-            Entity.theRow = grid.GetRowFromY(pos.x, pos.y);
+            Entity.theRow = grid.GetRowFromY(pos.y);
 
             if (Entity.theColumn < -1 || Entity.theColumn > grid.gridSize.x)
             {
