@@ -7,7 +7,7 @@ public class TorchMine : TorchWood
     private void OnTriggerEnter2D(Collider2D hit)
     {
         if (!hit.TryGetComponent<Bullet>(out var shot) || shot.isZombieBullet || shot.torchWood == gameObject ||
-            (shot.theBulletRow != thePlantRow && shot.theMovingWay != 5)) return;
+            (shot.theBulletRow != thePlantRow && shot.theMovingWay != (int)BulletMoveWay.Free)) return;
         int output;
         int bonus = 20;
         switch (shot.theBulletType)

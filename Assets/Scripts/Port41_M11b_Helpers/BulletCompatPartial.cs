@@ -24,7 +24,7 @@ public partial class Bullet : MonoBehaviour
         {
             var movement = (BulletMoveWay)theMovingWay;
             if (movement == configuredMoveWay) return movement;
-            if (theMovingWay == -1 && TryGetComponent<Port41LobbedBulletMover>(out _))
+            if (theMovingWay == (int)BulletMoveWay.External && TryGetComponent<Port41LobbedBulletMover>(out _))
                 return BulletMoveWay.Throw;
             // The original iOS project used 3 for short shots and 6 for homing shots.
             if (movement == BulletMoveWay.Track && isShort)

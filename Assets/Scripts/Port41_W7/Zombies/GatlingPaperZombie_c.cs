@@ -14,7 +14,7 @@ public class GatlingPaperZombie_c : GatlingPaperZombie_b
 
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, shoot_gun, new Vector3(-0.5f, 0.4f, 0f));
         var spawned = CreateBullet.Instance.SetBullet(position.x, position.y, theZombieRow,
-            (int)CreateBullet.BulletType.SuperCherry, 0);
+            (int)CreateBullet.BulletType.SuperCherry, (int)BulletMoveWay.MoveRight);
         if (spawned == null || !spawned.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.isZombieBullet = !isMindControlled;
         bullet.Damage = 1800;

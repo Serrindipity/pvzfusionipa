@@ -9,7 +9,7 @@ public class Bullet_ultimateStar_lunar : Bullet_ultimateStar
     protected override void Start()
     {
         base.Start();
-        if (theMovingWay != -1 || !TryGetComponent<Port41DirectionalBulletMover>(out var mover)) return;
+        if (theMovingWay != (int)BulletMoveWay.External || !TryGetComponent<Port41DirectionalBulletMover>(out var mover)) return;
 
         currentDireciton = mover.direction;
         float angle = Mathf.Atan2(mover.direction.y, mover.direction.x) * Mathf.Rad2Deg;

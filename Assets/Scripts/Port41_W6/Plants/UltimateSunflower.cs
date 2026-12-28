@@ -80,7 +80,7 @@ public class UltimateSunflower : Producer
     public void Shoot(int damage)
     {
         Vector3 pos = (transform.Find("Shoot") ?? transform).position + new Vector3(Random.Range(-.5f, .5f), Random.Range(-.5f, .5f));
-        var go = CreateBullet.Instance?.SetBullet(pos.x, pos.y, thePlantRow, 165, 0);
+        var go = CreateBullet.Instance?.SetBullet(pos.x, pos.y, thePlantRow, 165, (int)BulletMoveWay.MoveRight);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = damage;

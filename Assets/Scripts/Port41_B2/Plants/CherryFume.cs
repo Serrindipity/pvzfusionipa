@@ -54,7 +54,7 @@ public class CherryFume : FumeShroom
     private bool CanConvert(Bullet candidate, float origin)
     {
         if (candidate == null || candidate.hasHitTarget || candidate.isZombieBullet || candidate.theBulletRow != thePlantRow
-            || candidate.theMovingWay != 0 || (candidate.theBulletType != 1 && candidate.theBulletType != 105))
+            || candidate.theMovingWay != (int)BulletMoveWay.MoveRight || (candidate.theBulletType != 1 && candidate.theBulletType != 105))
             return false;
         float distance = candidate.transform.position.x - origin;
         return distance >= 0f && distance <= 7.5f;

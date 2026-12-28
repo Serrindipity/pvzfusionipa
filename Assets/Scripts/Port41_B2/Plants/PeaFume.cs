@@ -41,7 +41,7 @@ public class PeaFume : Shooter
     {
         foreach (var bullet in board.bulletArray)
         {
-            if (bullet == null || bullet.isZombieBullet || bullet.theBulletRow != thePlantRow || bullet.theMovingWay != 0
+            if (bullet == null || bullet.isZombieBullet || bullet.theBulletRow != thePlantRow || bullet.theMovingWay != (int)BulletMoveWay.MoveRight
                 || bullet.transform.position.x <= shadow.transform.position.x) continue;
             bullet.Damage++;
             bullet.StraightSpeed += .2f;

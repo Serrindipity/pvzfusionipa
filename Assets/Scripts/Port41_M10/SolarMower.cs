@@ -65,7 +65,7 @@ public class SolarMower : Mower
             return;
         var muzzle = transform.Find("Cabbagepult_cabbage");
         var position = muzzle != null ? muzzle.position : transform.position + Vector3.up * 0.35f;
-        factory.SetBullet(position.x + 0.3f, position.y, theMowerRow, ShotType, 0);
+        factory.SetBullet(position.x + 0.3f, position.y, theMowerRow, ShotType, (int)BulletMoveWay.MoveRight);
     }
 
     private void FireReactor(Board lawn)

@@ -28,7 +28,7 @@ public class DoomPaper : ElitePaperZombie
         if (!CanShoot() || CreateBullet.Instance == null) return;
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(-0.5f, 0.4f, 0f));
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, 194, 0);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, 194, (int)BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet_doom_ulti>(out var bullet)) return;
 
         bullet.FiringDoomPaper = this;

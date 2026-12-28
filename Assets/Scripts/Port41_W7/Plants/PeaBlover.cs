@@ -33,7 +33,7 @@ public class PeaBlover : Shooter
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot,
             new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f));
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow,
-            (int)CreateBullet.BulletType.Pea, 0);
+            (int)CreateBullet.BulletType.Pea, (int)BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

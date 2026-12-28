@@ -10,7 +10,7 @@ public class IronPeaShooter : PeaShooter
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.IronPea, 0);
+            (int)CreateBullet.BulletType.IronPea, (int)BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

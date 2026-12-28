@@ -8,7 +8,7 @@ public class Bullet_magicTrack : TrackBullet
 
     protected override void Start()
     {
-        theMovingWay = 6;
+        theMovingWay = (int)BulletMoveWay.Left;
         base.Start();
     }
 

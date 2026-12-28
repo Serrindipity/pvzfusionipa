@@ -9,7 +9,7 @@ public class PassionFruit : Shooter
     private Bullet FireFruit(int type)
     {
         Vector3 origin = (transform.Find("Shoot") ?? transform).position + Vector3.right * .1f;
-        var go = CreateBullet.Instance?.SetBullet(origin.x, origin.y, thePlantRow, type, 0);
+        var go = CreateBullet.Instance?.SetBullet(origin.x, origin.y, thePlantRow, type, (int)BulletMoveWay.MoveRight);
         if (go == null || !go.TryGetComponent<Bullet>(out var fruit)) return null;
         fruit.Damage = attackDamage;
         fruit.fromType = (MixData.PlantType)thePlantType;

@@ -214,7 +214,7 @@ public class BoardAction
         }
         else if (movement == -1)
         {
-            nuclear.theMovingWay = 0;
+            nuclear.theMovingWay = (int)BulletMoveWay.MoveRight;
         }
 
         if (sound) GameAPP.PlaySound(61);

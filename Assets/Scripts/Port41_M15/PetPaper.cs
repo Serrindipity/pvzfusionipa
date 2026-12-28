@@ -95,7 +95,7 @@ public class PetPaper : MiniPet
         {
             for (int i = 0; i < 4; i++)
             {
-                var go = CreateBullet.Instance.SetBullet(transform.position.x, transform.position.y, thePetRow, (int)BulletType.NormalTrack, 0);
+                var go = CreateBullet.Instance.SetBullet(transform.position.x, transform.position.y, thePetRow, (int)BulletType.NormalTrack, (int)BulletMoveWay.MoveRight);
                 if (go != null && go.TryGetComponent<Bullet>(out var b))
                 {
                     b.transform.rotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-25f, 25f));

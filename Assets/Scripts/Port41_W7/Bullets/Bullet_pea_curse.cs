@@ -14,7 +14,7 @@ public class Bullet_pea_curse : Bullet
         else
             base.Update();
 
-        if (!isZombieBullet && theMovingWay == 0) MoveDieUpdate(transform.position);
+        if (!isZombieBullet && theMovingWay == (int)BulletMoveWay.MoveRight) MoveDieUpdate(transform.position);
     }
 
     protected override void CheckZombie(GameObject zombie)
@@ -26,7 +26,7 @@ public class Bullet_pea_curse : Bullet
             return;
         }
 
-        bool sameLane = isZombieBullet || (theMovingWay != 2 && !FreeAim);
+        bool sameLane = isZombieBullet || (theMovingWay != (int)BulletMoveWay.MoveRight_threePeater && !FreeAim);
         if (BulletHitFilter.CanHitZombie(this, target, sameLane) && ++hitTimes >= MaxHitCount) Die();
     }
 

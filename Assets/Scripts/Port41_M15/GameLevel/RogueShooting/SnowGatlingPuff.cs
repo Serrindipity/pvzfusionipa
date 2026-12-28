@@ -80,7 +80,7 @@ namespace GameLevel.RogueShooting
                 if (obj is Plant p && p.thePlantType == 908 && CreateBullet.Instance != null)
                 {
                     var pos = p.transform.position + new Vector3(0.5f, -0.2f, 0f);
-                    var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, p.thePlantRow, 2, 0);
+                    var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, p.thePlantRow, 2, (int)BulletMoveWay.MoveRight);
                     if (go != null && go.TryGetComponent<Bullet>(out var b))
                         b.theBulletDamage = Mathf.Max(20, p.attackDamage);
                     GameAPP.PlaySound(1, 0.5f);

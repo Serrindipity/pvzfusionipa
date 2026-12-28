@@ -23,7 +23,7 @@ public class CherryScaredy : ScaredyShroom
     {
         if (board == null || CreateBullet.Instance == null) return null;
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, 155, 0);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, 155, (int)BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

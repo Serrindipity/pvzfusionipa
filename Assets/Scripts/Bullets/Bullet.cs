@@ -133,8 +133,8 @@ public partial class Bullet : MonoBehaviour
 			shadow.transform.position = new Vector3(base.transform.position.x, base.transform.position.y - 0.3f);
 			return;
 		}
-		int num = theMovingWay;
-		if (((uint)num <= 1u || num == 3) && Mouse.Instance != null)
+		if (theMovingWay is (int)BulletMoveWay.MoveRight or (int)BulletMoveWay.Puff or (int)BulletMoveWay.Track
+			&& Mouse.Instance != null)
 		{
 			shadow.transform.position = new Vector3(shadow.transform.position.x, Mouse.Instance.GetBoxYFromRow(theBulletRow) + 0.2f);
 		}
@@ -229,7 +229,7 @@ public partial class Bullet : MonoBehaviour
 		if (continuingLob || throwing) return;
 		BulletMoveWay movement = HitMoveWay;
 		if (theExistTime > 0.75f && movement == BulletMoveWay.Puff
-			&& (theMovingWay == 3 || configuredMoveWay == BulletMoveWay.Puff))
+			&& (theMovingWay == (int)BulletMoveWay.Track || configuredMoveWay == BulletMoveWay.Puff))
 		{
 			Die();
 			return;
@@ -532,7 +532,7 @@ public partial class Bullet : MonoBehaviour
 			}
 			component.parentPlant = shooter.gameObject;
 			component.transform.Translate(0.2f, 0f, 0f);
-			if (component.theMovingWay != 1)
+			if (component.theMovingWay != (int)BulletMoveWay.Puff)
 			{
 				if (AllowUp(shooter.thePlantType))
 				{
@@ -552,7 +552,7 @@ public partial class Bullet : MonoBehaviour
 		var factory = CreateBullet.Instance;
 		if (factory == null) return;
 		var position = source.transform.position;
-		var crossShot = factory.SetBullet(position.x, position.y, source.theBulletRow, source.theBulletType, 2);
+		var crossShot = factory.SetBullet(position.x, position.y, source.theBulletRow, source.theBulletType, (int)BulletMoveWay.MoveRight_threePeater);
 		if (crossShot == null || !crossShot.TryGetComponent<Bullet>(out var bullet)) return;
 		crossShot.transform.Translate(-0.5f, 0f, 0f);
 		Rotate(crossShot, angle);

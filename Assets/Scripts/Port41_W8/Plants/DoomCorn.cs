@@ -62,7 +62,7 @@ public class DoomCorn : Cornpult
             if (projectile == null || !projectile.TryGetComponent<Bullet>(out var copy)) return;
 
             copy.transform.position = origin;
-            copy.theMovingWay = -1;
+            copy.theMovingWay = (int)BulletMoveWay.External;
             if (!copy.TryGetComponent<Port41LobbedBulletMover>(out var mover))
                 mover = copy.gameObject.AddComponent<Port41LobbedBulletMover>();
             mover.InitFragmentFlight(copy, velocity, acceleration);

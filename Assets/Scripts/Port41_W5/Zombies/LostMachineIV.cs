@@ -39,7 +39,7 @@ public class LostMachineIV : LostMachine, IRedSignal
         if (GameAPP.bulletPrefab[type] == null) return;
 
         bool shootsRight = this.GetExtraState().towards == 1 || isMindControlled;
-        var shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, type, 0);
+        var shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, type, (int)BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 
         bullet.isZombieBullet = !isMindControlled;

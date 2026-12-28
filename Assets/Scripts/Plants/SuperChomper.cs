@@ -86,7 +86,7 @@ public class SuperChomper : Chomper
 
         Vector3 position = (transform.Find("Shoot") ?? transform).position;
         // Legacy moving way 1 is the rolling ground projectile.
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, shootType, 1);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, shootType, (int)BulletMoveWay.Puff);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = (int)(attackDamage * 0.4f);

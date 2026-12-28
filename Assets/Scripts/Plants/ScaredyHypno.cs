@@ -10,7 +10,7 @@ public class ScaredyHypno : ScaredyShroom
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.Puff_randomColor, 0);
+            (int)CreateBullet.BulletType.Puff_randomColor, (int)BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

@@ -34,7 +34,7 @@ public class JalaTorch : TorchWood
         bullet = null;
         return collision != null && collision.enabled && collision.TryGetComponent(out bullet) &&
             bullet.torchWood != torch.gameObject && !bullet.isZombieBullet &&
-            (bullet.theBulletRow == torch.thePlantRow || bullet.theMovingWay is 3 or 5 or 12 or 16 || bullet.FreeAim);
+            (bullet.theBulletRow == torch.thePlantRow || bullet.theMovingWay is (int)BulletMoveWay.Track or 5 or 12 or 16 || bullet.FreeAim);
     }
 
     internal static int TorchBulletType(Bullet bullet)

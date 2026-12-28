@@ -141,7 +141,7 @@ public class LittleSquashSummoner
 			{
 				if (UnityEngine.Random.Range(0, 4) != 0 || summoned == null || CreateBullet.Instance == null) return;
 				Vector3 p = summoned.transform.position;
-				var shotGo = CreateBullet.Instance.SetBullet(p.x, p.y + 0.5f, row, 55, 8);
+				var shotGo = CreateBullet.Instance.SetBullet(p.x, p.y + 0.5f, row, 55, (int)BulletMoveWay.Throw);
 				if (shotGo != null && shotGo.TryGetComponent<Bullet>(out var b))
 				{
 					b.Damage = dmg;
@@ -159,7 +159,7 @@ public class LittleSquashSummoner
 			{
 				if (summoned == null || CreateBullet.Instance == null) return;
 				Vector3 p = summoned.transform.position;
-				var shotGo = CreateBullet.Instance.SetBullet(p.x, p.y + 0.5f, row, 59, 8);
+				var shotGo = CreateBullet.Instance.SetBullet(p.x, p.y + 0.5f, row, 59, (int)BulletMoveWay.Throw);
 				if (shotGo != null && shotGo.TryGetComponent<Bullet>(out var b))
 				{
 					b.Damage = dmg;

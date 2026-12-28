@@ -652,7 +652,7 @@ namespace RhythmGame
                 int row = nearest != null && UnityEngine.Random.Range(0, 3) != 0
                     ? nearest.theZombieRow : UnityEngine.Random.Range(0, board.roadNum);
                 float y = Lawnf.GetBoxYFromRow(row) + 0.7f;
-                var shot = creator.SetBullet(x, y, row, (int)type, 0);
+                var shot = creator.SetBullet(x, y, row, (int)type, (int)BulletMoveWay.MoveRight);
                 if (shot != null && shot.TryGetComponent<Bullet>(out var bullet)) bullet.Damage = damage;
             }
         }

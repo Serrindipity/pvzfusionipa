@@ -47,6 +47,6 @@ public class Bullet_lourCactus : Bullet
         releaseTime += Time.deltaTime;
         transform.position += (Vector3)(launchDirection * 6f * Time.deltaTime);
         if (releaseTime >= 0.2f)
-            theMovingWay = 0;
+            theMovingWay = (int)BulletMoveWay.MoveRight;
     }
 }

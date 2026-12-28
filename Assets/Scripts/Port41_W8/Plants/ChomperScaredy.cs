@@ -43,7 +43,7 @@ public class ChomperScaredy : ScaredyShroom
         if (board == null || CreateBullet.Instance == null) return null;
         Vector3 position = (transform.Find("Shoot") ?? transform).position;
         var shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.ZombieBlock1, 1);
+            (int)CreateBullet.BulletType.ZombieBlock1, (int)BulletMoveWay.Puff);
         if (shot == null || !shot.TryGetComponent(out Bullet bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

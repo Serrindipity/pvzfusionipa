@@ -17,7 +17,7 @@ public class Bullet_zombieBlock : Bullet_pierce
 
     protected override void Start()
     {
-        theMovingWay = -1;
+        theMovingWay = (int)BulletMoveWay.External;
         if (TryGetComponent<Port41DirectionalBulletMover>(out var straightMover))
             straightMover.enabled = false;
 

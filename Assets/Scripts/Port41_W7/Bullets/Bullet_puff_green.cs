@@ -20,7 +20,7 @@ public class Bullet_puff_green : Bullet
         if (await UniTask.Delay(500, delayTiming: PlayerLoopTiming.FixedUpdate,
                 cancellationToken: token).SuppressCancellationThrow())
             return;
-        if (this == null || IsDestructionRequested || theMovingWay != -1) return;
+        if (this == null || IsDestructionRequested || theMovingWay != (int)BulletMoveWay.External) return;
 
         var mover = GetComponent<Port41DirectionalBulletMover>();
         if (mover != null)

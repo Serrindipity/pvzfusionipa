@@ -1,5 +1,7 @@
 public enum BulletMoveWay
 {
+	/// <summary>Something else moves the bullet, such as a mover component.</summary>
+	External = -1,
 	MoveRight = 0,
 	Puff = 1,
 	MoveRight_threePeater = 2,

@@ -9,7 +9,7 @@ public class ThreePeater : Shooter
 		float num = position.x + 0.1f;
 		float y = position.y;
 		int num2 = thePlantRow;
-		GameObject obj = CreateBullet.Instance.SetBullet(num, y, num2, GetBulletType(), 0);
+		GameObject obj = CreateBullet.Instance.SetBullet(num, y, num2, GetBulletType(), (int)BulletMoveWay.MoveRight);
 		ApplyShotDamage(obj);
 		GameAPP.PlaySound(Random.Range(3, 5));
 		if (board.roadNum <= 1)

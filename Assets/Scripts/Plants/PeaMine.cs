@@ -18,7 +18,7 @@ public class PeaMine : PotatoMine
 	public GameObject AnimShoot()
 	{
 		Vector3 origin = shadow != null ? shadow.transform.position : transform.position;
-		GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y + 0.5f, thePlantRow, 7, 0);
+		GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y + 0.5f, thePlantRow, 7, (int)BulletMoveWay.MoveRight);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
 		bullet.Damage = attackDamage;
@@ -56,7 +56,7 @@ public class PeaMine : PotatoMine
 		for (int angle = 0; angle < 360; angle += 10)
 		{
 			// Live mode 2 advances along the projectile's rotated local X axis.
-			GameObject shot = factory.SetBullet(origin.x, origin.y, thePlantRow, 7, 2);
+			GameObject shot = factory.SetBullet(origin.x, origin.y, thePlantRow, 7, (int)BulletMoveWay.MoveRight_threePeater);
 			if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
 			shot.transform.rotation = Quaternion.AngleAxis(angle - 90f, Vector3.forward);

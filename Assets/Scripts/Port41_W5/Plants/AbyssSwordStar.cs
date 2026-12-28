@@ -160,11 +160,11 @@ public class AbyssSwordStar : SwordStarfruit
 
         var token = bullet.GetCancellationTokenOnDestroy();
         float radius = 0f;
-        while (bullet != null && body != null && bullet.theMovingWay == -1)
+        while (bullet != null && body != null && bullet.theMovingWay == (int)BulletMoveWay.External)
         {
             if (await UniTask.Yield(PlayerLoopTiming.Update, token).SuppressCancellationThrow())
                 return;
-            if (bullet == null || body == null || bullet.theMovingWay != -1)
+            if (bullet == null || body == null || bullet.theMovingWay != (int)BulletMoveWay.External)
                 return;
             if (GameAPP.theGameStatus != 0) continue;
 

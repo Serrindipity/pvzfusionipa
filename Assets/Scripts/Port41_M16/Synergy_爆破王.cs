@@ -96,7 +96,7 @@ public class Synergy_爆破王 : BaseSynergyData
         for (int r = 0; r < board.roadNum; r++)
         {
             shootPos.y = (Mouse.Instance != null ? Mouse.Instance.GetLandY(shootPos.x, r) : 1.5f - r * 1.4f) + 0.6f;
-            var go = spawner.SetBullet(shootPos.x, shootPos.y, r, 3, 0);
+            var go = spawner.SetBullet(shootPos.x, shootPos.y, r, 3, (int)BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var bul))
             {
                 bul.Damage = Mathf.RoundToInt(damageInfo.damage * damage);

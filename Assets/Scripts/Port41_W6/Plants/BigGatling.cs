@@ -41,7 +41,7 @@ public class BigGatling : Shooter
         Bullet first = null;
         for (int offset = -1; offset <= 1; offset++)
         {
-            var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y - .1f + .3f * offset, thePlantRow, 0, 0);
+            var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y - .1f + .3f * offset, thePlantRow, 0, (int)BulletMoveWay.MoveRight);
             if (go == null || !go.TryGetComponent<Bullet>(out var shot)) continue;
             shot.Damage = attackDamage;
             shot.StraightSpeed = speed;

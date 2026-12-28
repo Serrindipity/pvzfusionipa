@@ -39,7 +39,7 @@ public class PuffSeaShroom : SmallPuff
             if (head[i] == null || !head[i].activeSelf || shoots[i] == null) continue;
             Vector3 origin = shoots[i].position;
             GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow,
-                (int)CreateBullet.BulletType.Puff, 3);
+                (int)CreateBullet.BulletType.Puff, (int)BulletMoveWay.Track);
             if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
             {
                 bullet.Damage = attackDamage;

@@ -50,7 +50,7 @@ public class Bullet_shadow_poison : Bullet_pierce
 
         freeAfterTracking = true;
         // Live base movement uses 5 for its three-way down shot.
-        theMovingWay = -1;
+        theMovingWay = (int)BulletMoveWay.External;
         FreeAim = true;
         zombie = null;
     }

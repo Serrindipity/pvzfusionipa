@@ -17,7 +17,7 @@ public class SquashBullet : Bullet
 	{
 		Zombie component = zombie.GetComponent<Zombie>();
 		component.TakeSourcedDamage(DamageType.Normal, theBulletDamage, fromType);
-		theMovingWay = -1;
+		theMovingWay = (int)BulletMoveWay.External;
 		Vy *= -0.75f;
 		GetComponent<BoxCollider2D>().enabled = false;
 		originY = shadow.transform.position.y;
@@ -42,7 +42,7 @@ public class SquashBullet : Bullet
 			if (shadow != null)
 				shadow.transform.position = new Vector3(position.x, position.y - 0.7f, shadow.transform.position.z);
 		}
-		else if (theMovingWay == -1)
+		else if (theMovingWay == (int)BulletMoveWay.External)
 		{
 			PositionUpdate();
 		}

@@ -27,7 +27,7 @@ public static class Port41BulletHelper
         }
         if (go.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = -1;
+            b.theMovingWay = (int)BulletMoveWay.External;
             b.zombie = targetZombie;
         }
         Port41LobbedBulletMover mover = go.GetComponent<Port41LobbedBulletMover>();
@@ -57,7 +57,7 @@ public static class Port41BulletHelper
         }
         if (go.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = -1;
+            b.theMovingWay = (int)BulletMoveWay.External;
         }
         Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
         // A shot that leaves its lane must be able to hit what it meets in other lanes.
@@ -90,7 +90,7 @@ public static class Port41BulletHelper
         }
         if (bulletObj.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = -1;
+            b.theMovingWay = (int)BulletMoveWay.External;
         }
         Port41SplitReverseMover mover = bulletObj.GetComponent<Port41SplitReverseMover>();
         if (mover == null)
@@ -163,7 +163,7 @@ public class Port41SplitReverseMover : MonoBehaviour
                 transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
                 if (_bullet != null)
                 {
-                    _bullet.theMovingWay = 0;
+                    _bullet.theMovingWay = (int)BulletMoveWay.MoveRight;
                 }
                 Destroy(this);
             }
@@ -358,7 +358,7 @@ public class Port41DirectionalBulletMover : MonoBehaviour
         {
             return;
         }
-        if (_bullet != null && (_bullet.theMovingWay == 2 || _bullet.theMovingWay == 6))
+        if (_bullet != null && (_bullet.theMovingWay == (int)BulletMoveWay.MoveRight_threePeater || _bullet.theMovingWay == (int)BulletMoveWay.Left))
         {
             Destroy(this);
             return;

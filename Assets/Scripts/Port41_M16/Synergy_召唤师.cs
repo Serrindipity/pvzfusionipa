@@ -84,7 +84,7 @@ public class Synergy_召唤师 : BaseSynergyData
             z.board != board || !z.isMindControlled || !board.TryGetComponent<CreateBullet>(out var spawner))
             return;
         float y = (Mouse.Instance != null ? Mouse.Instance.GetLandY(x, z.theZombieRow) : z.transform.position.y) + 0.6f;
-        var go = spawner.SetBullet(x, y, z.theZombieRow, 14, 0);
+        var go = spawner.SetBullet(x, y, z.theZombieRow, 14, (int)BulletMoveWay.MoveRight);
         if (go != null && go.TryGetComponent<Bullet>(out var bul))
         {
             int basic = TravelMgr.Instance != null ? TravelMgr.Instance.BasicDamage : 20;

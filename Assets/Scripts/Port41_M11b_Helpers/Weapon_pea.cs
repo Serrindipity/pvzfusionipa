@@ -14,7 +14,7 @@ public class Weapon_pea : PlayerWeapon
             if (go != null)
             {
                 go.transform.rotation = Quaternion.Euler(0f, 0f, spread);
-                if (go.TryGetComponent<Bullet>(out var b)) { b.theBulletDamage = AttackDamage; b.theMovingWay = 2; }
+                if (go.TryGetComponent<Bullet>(out var b)) { b.theBulletDamage = AttackDamage; b.theMovingWay = (int)BulletMoveWay.MoveRight_threePeater; }
             }
         }
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1.0f);
