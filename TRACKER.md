@@ -14,6 +14,7 @@
 | 6 | Star Puff does no damage to zombies in other lanes | Fixed in code | It fired the Firekelp projectile, which only hits its own lane. It now fires small stars |
 | 7 | Angled and vertical shots from other plants pass through zombies in other lanes | Fixed in code | Only star projectiles ignored the lane; swords and other projectiles sent off-lane did not |
 | 8 | Star Nut never fires stars when damaged | Fixed in code | Nothing called its shooting code |
+| 9 | Star projectiles never damage anything | Fixed in code | All 25 star prefabs were saved with the captured-by-Blover orbit flag on; an orbiting star cannot hit |
 
 ## How the screen is filled
 

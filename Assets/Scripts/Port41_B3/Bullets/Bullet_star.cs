@@ -39,6 +39,9 @@ public class Bullet_star : Bullet
     {
         base.Awake();
         star = transform.Find("ProjectileStar");
+        // Every star prefab was saved mid-orbit, and an orbiting star cannot move or hit.
+        // Only CaptureBeforeBlover may put a star in orbit.
+        movingToCircle = false;
     }
 
     public void InheritBackwardShot(bool value)
