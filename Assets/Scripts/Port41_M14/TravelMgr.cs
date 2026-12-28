@@ -358,6 +358,9 @@ public class TravelMgr : MonoBehaviour
         if (data.travelDebuffs == null) data.travelDebuffs = new List<TravelDebuff>();
         if (data.travelDebuffs.Contains(buff)) return;
         data.travelDebuffs.Add(buff);
+        if ((int)buff == 1010 && InGameUI.Instance != null)
+            foreach (var card in InGameUI.Instance.GetComponentsInChildren<CardUI>(true))
+                card.ApplyDebuffPrice();
         if (DeBuffData != null && DeBuffData.TryGetValue(buff, out var impl) && impl != null)
         {
             impl.BeginRuntime();

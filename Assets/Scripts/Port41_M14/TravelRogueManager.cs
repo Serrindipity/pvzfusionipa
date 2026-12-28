@@ -785,7 +785,7 @@ public class TravelRogueManager : MonoBehaviour
     private void DebugClearZombies(bool rewards)
     {
         if (board?.zombieArray == null) return;
-        foreach (var go in board.zombieArray)
+        foreach (var go in board.zombieArray.ToArray()) // A death can add a zombie.
             if (go != null && go.TryGetComponent<Zombie>(out var z)) z.Die(rewards ? 0 : 2);
     }
     public List<TravelRogueEquipmentId> DebugEquipment() => run?.inventory ?? new List<TravelRogueEquipmentId>();

@@ -312,6 +312,12 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		theSeedCost = (int)System.Math.Min(int.MaxValue, (long)theSeedCost * 15);
 	}
 
+	/// <summary>Re-prices a card already in play when a debuff arrives mid-run.</summary>
+	internal void ApplyDebuffPrice()
+	{
+		if (progressionApplied) ApplyCrisisPrice();
+	}
+
 	// Travel debuff 经济危机 triples every plant card.
 	private void ApplyCrisisPrice()
 	{

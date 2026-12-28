@@ -61,6 +61,14 @@ public class Thrower : Shooter
 
     protected override Bullet Shoot1()
     {
+        var shot = ThrowOwnShot();
+        MelonShoot();
+        return shot;
+    }
+
+    /// <summary>The thrower's own lob, without a Melon Pumpkin's bonus.</summary>
+    protected Bullet ThrowOwnShot()
+    {
         var target = ThrowerSearchZombie();
         var shot = LaunchLob(target, GetBulletType(), attackDamage, thePlantRow);
         if (shot != null)
@@ -68,7 +76,6 @@ public class Thrower : Shooter
             AimAtUmbrella(shot);
             UniqueEffect(shot);
         }
-        MelonShoot();
         return shot;
     }
 

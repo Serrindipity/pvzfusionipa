@@ -19,6 +19,7 @@ public partial class Board
 	{
 		if (!LastStandResting || lastStandSunDropped || HasEnemyOnLawn()) return;
 		lastStandSunDropped = true;
+		if (theWave == 0) return; // Levels that open at rest have no flag to reward.
 		const int RewardSuns = 60;
 		for (int i = 0; i < RewardSuns; i++) CreateCoin.Instance.SetCoin(9, 2, 0, 1);
 		InGameText.Instance?.EnableText("更多的僵尸要来了！", 3f);

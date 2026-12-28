@@ -26,7 +26,7 @@ public class ThreeMelon : Melonpult
                 bool edge = adjacent < 0 || adjacent >= board.roadNum;
                 thePlantRow = edge ? originalRow : adjacent;
                 muzzle.position = originalPosition + (edge ? Vector3.right * .5f : Vector3.zero);
-                base.Shoot1();
+                ThrowOwnShot(); // The pumpkin bonus belongs to the real row, once per attack.
             }
         }
         finally
