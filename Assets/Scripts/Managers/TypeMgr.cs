@@ -5,7 +5,8 @@ public partial class TypeMgr : MonoBehaviour
 {
 	public static readonly HashSet<int> ExtraFlyingZombieIds = new HashSet<int> { 25, 26, 29, 53 };
 	public static readonly HashSet<int> ExtraVehicleZombieIds = new HashSet<int> { 16, 18, 31, 40 };
-	internal const int AirborneZombieStatus = 7;
+	// The original's Flying status. Submerged snorkels use 7 and are not airborne.
+	internal const int AirborneZombieStatus = (int)ZombieStatus.Flying;
 
 	[UnityEngine.Scripting.Preserve]
 	public static bool IsAirborneZombie(Zombie z)
@@ -13,11 +14,11 @@ public partial class TypeMgr : MonoBehaviour
 		if (z == null || z.theStatus == 1 || z.theStatus == 3 || z.theStatus == 9)
 			return false;
 
-		// Status 7 is also used for submerged snorkels. Zombonis are ground vehicles.
+		// Zombonis are ground vehicles.
 		if (z.theZombieType == 17 || z.theZombieType == 16)
 			return false;
 
-		bool flying = z.theStatus is AirborneZombieStatus or (int)ZombieStatus.Flying;
+		bool flying = z.theStatus == AirborneZombieStatus;
 		// Balloon prefabs explicitly leave the flying state when their balloon bursts.
 		if (z is BalloonZombie)
 			return flying;

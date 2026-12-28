@@ -125,9 +125,9 @@ internal static class Port41Round5VehicleTests
 			z.theStatus = status;
 			Require(!TypeMgr.IsAirborneZombie(z), $"Untargetable status {status}.");
 		}
-		z.theStatus = 7;
+		z.theStatus = 10;
 		z.theZombieType = 0;
-		Require(TypeMgr.IsAirborneZombie(z), "Legacy flying status.");
+		Require(TypeMgr.IsAirborneZombie(z), "Flying status.");
 		foreach (int id in new[] { 16, 17 })
 		{
 			z.theZombieType = id;

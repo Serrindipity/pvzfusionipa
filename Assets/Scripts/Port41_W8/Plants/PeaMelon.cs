@@ -25,7 +25,7 @@ public class PeaMelon : Melonpult
             return;
         }
 
-        thePlantAttackCountDown -= Time.deltaTime * thePlantSpeed;
+        UpdateAttackCountDown(Time.deltaTime * thePlantSpeed);
         if (attackInProgress || headThrown || thePlantAttackCountDown > 0f || !DetactiveEnermy())
             return;
 
@@ -58,8 +58,7 @@ public class PeaMelon : Melonpult
         attackInProgress = true;
         bouncing = true;
         airborneShots = 0;
-        if (GetProtectingPumpkin()?.thePlantType == (int)PlantType.MelonPumpkin)
-            MelonShoot();
+        MelonShoot();
         return null;
     }
 

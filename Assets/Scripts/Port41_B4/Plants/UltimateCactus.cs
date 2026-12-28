@@ -42,7 +42,7 @@ public class UltimateCactus : Cactus
         bool tide = UsesUltimateWarcry && Lawnf.TravelUltimate(UltiBuff.涌潮之力);
         this.ModifySpeed(TideSpeed, tide ? 1f : 0f);
         if (tide)
-            thePlantAttackCountDown -= Time.deltaTime;
+            UpdateAttackCountDown(Time.deltaTime);
         base.PlantShootUpdate();
     }
 

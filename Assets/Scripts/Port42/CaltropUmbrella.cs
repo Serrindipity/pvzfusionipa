@@ -33,7 +33,7 @@ public class CaltropUmbrella : Umbrellaleaf
 			return;
 		}
 
-		thePlantAttackCountDown -= dt;
+		UpdateAttackCountDown(dt);
 		if (thePlantAttackCountDown > 0f)
 		{
 			return;

@@ -9,7 +9,7 @@ public class CaltropPot : Pot
     {
         base.Update();
         if (board == null || GameAPP.theGameStatus != 0 || !this.IsPlantActive()) return;
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown > 0f) return;
         thePlantAttackCountDown = thePlantAttackInterval + Random.Range(-0.1f, 0.1f);
         GetContacts();

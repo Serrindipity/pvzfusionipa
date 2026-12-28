@@ -115,7 +115,7 @@ internal static class Port41Round4CombatTests
             f.Plant<Umbrellaleaf>(30);
             Zombie ground = f.Zombie(0, 2), airborne = f.Zombie(0, 3), balloon = f.Zombie(1, 3);
             Zombie friendly = f.Zombie(0, 1);
-            airborne.theStatus = 7;
+            airborne.theStatus = 10;
             balloon.theZombieType = friendly.theZombieType = 25;
             friendly.isMindControlled = true;
             Require((GameObject)Call(cactus, "SearchZombie") == airborne.gameObject, "Cactus must prefer an airborne target in its row.");
@@ -123,7 +123,7 @@ internal static class Port41Round4CombatTests
             airborne.theStatus = 0;
             Require((GameObject)Call(cactus, "SearchZombie") == ground.gameObject, "Cactus falls back to a same-row ground unit.");
             Require((GameObject)Call(star, "SearchZombie") == balloon.gameObject, "Cactus Star detects balloon type on another row.");
-            airborne.theStatus = 7;
+            airborne.theStatus = 10;
             float groundHealth = ground.theHealth, friendlyHealth = friendly.theHealth;
             Blover.BlowAllAirborne();
             Require(airborne.theHealth <= 0 && balloon.theHealth <= 0 && ground.theHealth == groundHealth && friendly.theHealth == friendlyHealth,
@@ -196,7 +196,7 @@ internal static class Port41Round4CombatTests
             var cactus = f.Plant<Cactus>(21);
             var enemy = f.Zombie(0, 4f, live: true);
             enemy.enabled = false;
-            enemy.theStatus = 7;
+            enemy.theStatus = 10;
             var shot = cactus.Shoot2().GetComponent<Bullet_cactus>();
             float airHp = enemy.theHealth;
             Call(shot, "OnTriggerEnter2D", enemy.GetComponent<Collider2D>());

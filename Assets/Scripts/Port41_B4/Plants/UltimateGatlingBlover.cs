@@ -31,7 +31,7 @@ public class UltimateGatlingBlover : Shooter
         if (coordination > 0f)
             coordination = Mathf.Max(0f, coordination - Time.deltaTime * 0.3f);
 
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown > 0f || shotPending || !Shootable()) return;
 
         UpdateInterval();

@@ -190,7 +190,7 @@ public class PotatoMine : Plant
 		foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, 1f))
 		{
 			if (hit.CompareTag("Zombie") && hit.TryGetComponent<Zombie>(out var zombie)
-				&& zombie.theZombieRow == thePlantRow && !zombie.isMindControlled)
+				&& zombie.theZombieRow == thePlantRow && !zombie.isMindControlled && Lawnf.ThrowLandStatus(zombie))
 				zombie.TakeDamage((int)DamageType.Explode, damage);
 		}
 		Object.Instantiate(GameAPP.particlePrefab[8], transform.position + Vector3.up,

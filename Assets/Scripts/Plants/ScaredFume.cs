@@ -50,7 +50,7 @@ public class ScaredFume : Shooter
 
 	protected override void PlantShootUpdate()
 	{
-		thePlantAttackCountDown -= Time.deltaTime;
+		UpdateAttackCountDown(Time.deltaTime);
 		if (!(thePlantAttackCountDown < 0f))
 		{
 			return;

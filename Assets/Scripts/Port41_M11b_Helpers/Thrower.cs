@@ -17,18 +17,17 @@ public class Thrower : Shooter
 
     protected virtual bool DetactiveEnermy() => ThrowerSearchZombie() != null;
 
-    protected Plant FindUmbrella(Vector2 startPosition)
+    /// <summary>A Cabbage or Emerald Umbrella ahead in this row, which a lob can be bounced off.</summary>
+    protected Plant FindUmbrella(Vector2 muzzle)
     {
-        var list = Lawnf.GetAllPlants(board);
-        foreach (var p in list)
-        {
-            if (p != null && (p.thePlantType == 26 || p.thePlantType == 1138 || p.thePlantType == 1139))
-            {
-                if (Vector2.Distance(p.transform.position, startPosition) < 2.2f)
-                    return p;
-            }
-        }
-        return null;
+        Plant nearest = null;
+        foreach (var plant in Lawnf.GetAllPlants(board))
+            if (plant != this && plant.thePlantRow == thePlantRow && plant.thePlantColumn >= thePlantColumn
+                && plant.thePlantType is (int)MixData.PlantType.EmeraldUmbrella or (int)MixData.PlantType.CabbageUmbrella
+                && plant.transform.position.x > muzzle.x
+                && (nearest == null || plant.thePlantColumn < nearest.thePlantColumn))
+                nearest = plant;
+        return nearest;
     }
 
     protected override int GetBulletType() => 0;
@@ -62,8 +61,14 @@ public class Thrower : Shooter
 
     protected override Bullet Shoot1()
     {
-        var shot = LaunchLob(ThrowerSearchZombie(), GetBulletType(), attackDamage, thePlantRow);
-        if (shot != null) UniqueEffect(shot);
+        var target = ThrowerSearchZombie();
+        var shot = LaunchLob(target, GetBulletType(), attackDamage, thePlantRow);
+        if (shot != null)
+        {
+            AimAtUmbrella(shot);
+            UniqueEffect(shot);
+        }
+        MelonShoot();
         return shot;
     }
 
@@ -90,27 +95,28 @@ public class Thrower : Shooter
         return shot;
     }
 
+    private void AimAtUmbrella(Bullet shot)
+    {
+        Plant umbrella = FindUmbrella(shot.transform.position);
+        if (umbrella == null || !shot.TryGetComponent<Port41LobbedBulletMover>(out var arc)) return;
+        Vector3 catchPoint = umbrella.transform.position + Vector3.up * .75f;
+        arc.InitArc(shot.transform.position, catchPoint, null, 1.6f, flightTime);
+    }
+
+    /// <summary>A Melon Pumpkin around the thrower adds a melon of its own to every attack.</summary>
     protected void MelonShoot()
     {
-        if (board == null) return;
-        Zombie target = ThrowerSearchZombie();
-        Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.2f, 0.45f, 0f));
-        int dmg = attackDamage;
-        var go = Port41BulletHelper.SpawnLobbedBullet(origin.x, origin.y, thePlantRow, target != null ? target.gameObject : null, GetBulletType(), dmg, 1.8f, Mathf.Max(0.4f, flightTime));
-        if (go != null && go.TryGetComponent<Bullet>(out var bullet))
-        {
-            bullet.theBulletDamage = dmg;
-            if (target != null) bullet.ThrowTo(target, origin, flightTime);
-            else bullet.ThrowToNull(origin, flightTime);
-            UniqueEffect(bullet);
-        }
-        GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1.0f);
+        var pumpkin = GetProtectingPumpkin();
+        if (pumpkin == null || pumpkin.thePlantType != (int)MixData.PlantType.MelonPumpkin) return;
+        const int Melon = 59;
+        int damage = pumpkin.attackDamage > 0 ? pumpkin.attackDamage : 80;
+        LaunchLob(ThrowerSearchZombie(), Melon, damage, thePlantRow);
     }
 
     protected override void PlantShootUpdate()
     {
         if (GameAPP.theGameStatus != 0) return;
-        thePlantAttackCountDown -= Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed);
+        UpdateAttackCountDown(Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed));
         if (thePlantAttackCountDown <= 0f)
         {
             thePlantAttackCountDown = Mathf.Max(0.25f, thePlantAttackInterval + Random.Range(-0.15f, 0.15f));

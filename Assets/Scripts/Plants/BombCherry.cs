@@ -132,7 +132,7 @@ public class BombCherry : MonoBehaviour
 		if (Mathf.Abs(zombie.theZombieRow - bombRow) > 1) return;
 		if (bombType == 2)
 		{
-			if (zombie.theStatus != 7)
+			if (zombie.theStatus != 7 && zombie.theStatus != TypeMgr.AirborneZombieStatus)
 			{
 				int mult = 1 + petBonus + (!isFromZombie && Lawnf.TravelAdvanced(AdvBuff.力大砖飞) ? 2 : 0);
 				int smallDmg = Mathf.RoundToInt(300 * maLiangDamageMultiplier) * mult;

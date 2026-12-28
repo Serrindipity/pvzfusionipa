@@ -36,7 +36,7 @@ public class AbyssSwordStar : SwordStarfruit
 
     protected override void PlantShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed);
+        UpdateAttackCountDown(Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed));
         if (thePlantHealth <= 0 || thePlantAttackCountDown >= 0f) return;
 
         thePlantAttackCountDown = thePlantAttackInterval * Random.Range(0.95f, 1.05f);

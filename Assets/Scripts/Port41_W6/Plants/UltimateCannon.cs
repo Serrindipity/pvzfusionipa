@@ -18,7 +18,7 @@ public class UltimateCannon : CobCannon
 
     public void SubShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown > 0f) return;
         thePlantAttackCountDown = Random.Range(.95f, 1.05f) * 1.5f;
         if (SearchZombie() != null || SearchBoss() != null) anim.SetTrigger("subshoot");

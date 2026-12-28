@@ -33,7 +33,7 @@ public class SniperPea : Shooter
 
 	protected override void PlantShootUpdate()
 	{
-		thePlantAttackCountDown -= Time.deltaTime;
+		UpdateAttackCountDown(Time.deltaTime);
 		if (thePlantAttackCountDown < 0f)
 		{
 			thePlantAttackCountDown = thePlantAttackInterval;
@@ -104,7 +104,7 @@ public class SniperPea : Shooter
 			return false;
 		}
 		int theStatus = zombie.theStatus;
-		if (theStatus == 1 || theStatus == 7)
+		if (theStatus == 1 || theStatus == 7 || theStatus == TypeMgr.AirborneZombieStatus)
 		{
 			return false;
 		}

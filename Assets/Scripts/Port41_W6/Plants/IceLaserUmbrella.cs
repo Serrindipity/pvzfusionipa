@@ -42,7 +42,7 @@ public class IceLaserUmbrella : CornUmbrella
         if (anim != null && anim.runtimeAnimatorController != null)
             PlantShootUpdate();
         else if (thePlantAttackCountDown > 0f)
-            thePlantAttackCountDown -= dt;
+            UpdateAttackCountDown(dt);
         else if (SearchZombie() != null)
         {
             AnimShoot();

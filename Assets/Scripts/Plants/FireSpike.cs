@@ -40,7 +40,7 @@ public class FireSpike : Plant
 	{
 		if (thePlantAttackCountDown > 0f)
 		{
-			thePlantAttackCountDown -= Time.deltaTime;
+			UpdateAttackCountDown(Time.deltaTime);
 			if (thePlantAttackCountDown <= 0f)
 			{
 				SummonFire();

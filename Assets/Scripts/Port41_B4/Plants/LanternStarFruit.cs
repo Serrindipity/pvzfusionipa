@@ -30,7 +30,7 @@ public class LanternStarFruit : StarFruit
     protected override void PlantShootUpdate()
     {
         if (!this.IsPlantActive() || board == null || GameAPP.theGameStatus != 0) return;
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown >= 0f) return;
 
         float interval = thePlantAttackInterval > 0f ? thePlantAttackInterval : 3f;

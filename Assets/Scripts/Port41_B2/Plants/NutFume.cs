@@ -16,7 +16,7 @@ public class NutFume : Shooter
 
     protected override void PlantShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown >= 0f) return;
         thePlantAttackCountDown = thePlantAttackInterval * Random.Range(.95f, 1.05f);
         if (!base.Shootable()) return;

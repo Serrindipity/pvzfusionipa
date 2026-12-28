@@ -232,7 +232,7 @@ public class Tanglekelp : Plant
 		foreach (Collider2D contact in colliders)
 		{
 			if (contact == null || !contact.TryGetComponent<Zombie>(out var zombie) || !CanGrabTarget(zombie) ||
-				zombie.theZombieRow != thePlantRow || board.GetBoxType(zombie.Column, thePlantRow) != BoxType.Water ||
+				zombie.theZombieRow != thePlantRow || !Lawnf.ThrowLandStatus(zombie) || board.GetBoxType(zombie.Column, thePlantRow) != BoxType.Water ||
 				TypeMgr.IsGargantuar(zombie.theZombieType) || TypeMgr.IsBossZombie(zombie.theZombieType)) continue;
 
 			TargetZombie = zombie;

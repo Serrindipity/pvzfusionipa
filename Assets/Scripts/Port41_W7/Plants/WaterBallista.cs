@@ -40,7 +40,7 @@ public class WaterBallista : SpruceBallista
 
     protected override void PlantShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (magazine <= 0)
         {
             fillingTimer -= Time.deltaTime;

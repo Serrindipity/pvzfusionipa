@@ -104,7 +104,7 @@ public class UltimateJalaGatling : Shooter
         if (thePlantAttackCountDown > 0f)
         {
             float mult = dragonMode ? 1.5f : 1f;
-            thePlantAttackCountDown -= Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed) * mult;
+            UpdateAttackCountDown(Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed) * mult);
         }
         if (back != null)
         {

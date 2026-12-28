@@ -19,8 +19,6 @@ public class Caltrop : Attacker
 		}
 	}
 
-	protected override void UpdateAttackCountDown() => thePlantAttackCountDown -= Time.deltaTime;
-
 	protected virtual Collider2D[] GetContactColliders() =>
 		Physics2D.OverlapBoxAll(shadow.transform.position, Vector2.one, 0f);
 

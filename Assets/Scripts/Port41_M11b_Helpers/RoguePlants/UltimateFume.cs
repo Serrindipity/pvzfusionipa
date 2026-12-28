@@ -94,7 +94,7 @@ public class UltimateFume : IceDoomFume
     protected override void PlantShootUpdate()
     {
         UpdateTidalPower(Time.deltaTime);
-        thePlantAttackCountDown -= Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed);
+        UpdateAttackCountDown(Time.deltaTime * Mathf.Max(0.1f, thePlantSpeed));
         if (thePlantAttackCountDown >= 0f) return;
 
         thePlantAttackCountDown = thePlantAttackInterval;

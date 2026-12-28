@@ -86,7 +86,7 @@ public class ThreeScaredy : ThreePeater
     protected override void PlantShootUpdate()
     {
         if (anim == null || anim.IsInTransition(0) || !anim.GetCurrentAnimatorStateInfo(0).IsName("idle")) return;
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown >= 0f || !Shootable()) return;
         thePlantAttackCountDown = thePlantAttackInterval * Random.Range(.95f, 1.05f);
         anim.SetFloat("ShootSpeed", Mathf.Max(.01f, thePlantSpeed));

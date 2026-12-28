@@ -32,7 +32,7 @@ public class IceDoomBullet : Bullet
 	protected override void OnTriggerEnter2D(Collider2D collision)
 	{
 		if (hitTimes >= 3 || !BulletHitFilter.TryResolveZombie(collision, out var target) || !target.CompareTag("Zombie")
-			|| target.theZombieRow != theBulletRow || target.isMindControlled || target.theStatus == 7
+			|| target.theZombieRow != theBulletRow || target.isMindControlled || target.theStatus == 7 || TypeMgr.IsAirborneZombie(target)
 			|| (target is PolevaulterZombie jumper && jumper.polevaulterStatus == 1)
 			|| !TryRecordDistinctHit(target.gameObject))
 			return;

@@ -210,7 +210,7 @@ public static class Port41ContentBootstrap
         {
             return false;
         }
-        if (z.theStatus == 7 || z.theZombieType == 25 || z.theZombieType == 26 || z.theZombieType == 29 || z.theZombieType == 53)
+        if (z.theStatus == TypeMgr.AirborneZombieStatus || z.theZombieType == 25 || z.theZombieType == 26 || z.theZombieType == 29 || z.theZombieType == 53)
         {
             return true;
         }

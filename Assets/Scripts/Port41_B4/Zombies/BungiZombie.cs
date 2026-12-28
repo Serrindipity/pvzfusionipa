@@ -40,7 +40,7 @@ public class BungiZombie : Zombie
     protected override void Awake()
     {
         base.Awake();
-        theStatus = 7;
+        theStatus = TypeMgr.AirborneZombieStatus;
         var mouse = Mouse.Instance;
         var lawn = GetComponentInParent<Board>();
         if (lawn != null && (lawn.isIZ || lawn.boardTag.isIZ) && mouse != null

@@ -31,7 +31,7 @@ public class AllPeater : Shooter
 
     protected override void PlantShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown >= 0f) return;
 
         thePlantAttackCountDown = thePlantAttackInterval + Random.Range(-0.1f, 0.1f);

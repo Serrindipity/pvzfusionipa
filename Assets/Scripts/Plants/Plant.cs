@@ -889,11 +889,8 @@ public partial class Plant : MonoBehaviour
 		{
 			return true;
 		}
-		if (zombie.theStatus == 7)
-		{
-			return false;
-		}
-		return true;
+		// Submerged, flying, digging, leaping and bungee zombies cannot be targeted.
+		return theStatus is not (7 or 10 or 12 or 16 or 20 or 21 or 22 or 23 or 24 or 44);
 	}
 
 	protected bool AttackUniqueZombie(Zombie zombie)

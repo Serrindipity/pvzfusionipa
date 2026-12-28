@@ -134,7 +134,7 @@ public class MelonScaredy : Melonpult
             speedBonus = updatedBonus;
         }
 
-        if (GetProtectingPumpkin()?.thePlantType == (int)MixData.PlantType.MelonPumpkin) MelonShoot();
+        MelonShoot();
         UniqueEffect(bullet);
         GameAPP.PlaySound(Random.Range(3, 5));
         return bullet;

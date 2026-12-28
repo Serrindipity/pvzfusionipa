@@ -32,7 +32,7 @@ public class Cornpult : Thrower
 
     protected override void PlantShootUpdate()
     {
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown < 0f)
         {
             bool classic = thePlantType == (int)MixData.PlantType.Cornpult;

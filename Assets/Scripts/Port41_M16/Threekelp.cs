@@ -83,7 +83,7 @@ public class Threekelp : Tanglekelp
         if (GameAPP.theGameStatus != 0) return;
         if (thePlantAttackCountDown > 0f)
         {
-            thePlantAttackCountDown -= Time.deltaTime;
+            UpdateAttackCountDown(Time.deltaTime);
             if (thePlantAttackCountDown <= 0f)
             {
                 thePlantAttackCountDown = Mathf.Max(0.5f, thePlantAttackInterval);

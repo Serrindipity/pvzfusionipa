@@ -144,7 +144,7 @@ public class HypnoCattailGirl : CattailGirl, ITouchSkillTarget
     protected override void PlantShootUpdate()
     {
         if (board == null || !this.IsPlantActive()) return;
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown > 0f || SearchZombie() == null) return;
 
         thePlantAttackCountDown = Mathf.Max(0.25f, thePlantAttackInterval);

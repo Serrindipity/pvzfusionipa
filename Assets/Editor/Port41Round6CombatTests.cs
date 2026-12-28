@@ -271,7 +271,7 @@ public static class Port41Round6CombatTests
         var umbrella = umbrellaRowOffset == 0 ? null : f.Place<Umbrellaleaf>(30, row + umbrellaRowOffset, 4, 1);
         var spawn = typeof(Board).GetMethod("SpawnWaveZombie", BindingFlags.Instance | BindingFlags.NonPublic);
         var bungi = f.Activate<BungiZombie>((GameObject)spawn.Invoke(f.board, new object[] { 45, row }), 45);
-        Require(bungi.theStatus == 7 && f.board.plantArray[0] == target.gameObject, "E10 Bungi begins airborne over its target.");
+        Require(bungi.theStatus == 10 && f.board.plantArray[0] == target.gameObject, "E10 Bungi begins airborne over its target.");
         SetTimer(bungi, "_descendTimer", 0f);
         yield return null;
         yield return null;

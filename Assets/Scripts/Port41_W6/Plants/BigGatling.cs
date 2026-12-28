@@ -13,7 +13,7 @@ public class BigGatling : Shooter
             anim.SetBool("shooting", true);
             return;
         }
-        thePlantAttackCountDown -= Time.deltaTime;
+        UpdateAttackCountDown(Time.deltaTime);
         if (thePlantAttackCountDown < 0f)
         {
             thePlantAttackCountDown = thePlantAttackInterval * Random.Range(.95f, 1.05f);
