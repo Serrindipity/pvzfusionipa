@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Spine.Unity;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 public sealed class UnitVisualEffectBridge : MonoBehaviour
@@ -295,6 +296,39 @@ public sealed class UnitVisualEffectBridge : MonoBehaviour
         foreach (var mesh in skeletonMeshes)
         {
             ApplySorting(mesh, layerName, orderOffset);
+        }
+        // A sorting group is drawn by its own layer and order, whatever its renderers say.
+        foreach (var group in GetComponentsInChildren<SortingGroup>(true))
+        {
+            if (!IsOutermostBodyGroup(group.transform)) continue;
+            group.sortingLayerName = layerName;
+            group.sortingOrder += orderOffset;
+        }
+    }
+
+    private bool IsOutermostBodyGroup(Transform node)
+    {
+        if (node.name.StartsWith("shadow", System.StringComparison.OrdinalIgnoreCase)) return false;
+        for (var parent = node; parent != transform; )
+        {
+            parent = parent.parent;
+            if (parent.TryGetComponent<SortingGroup>(out _)) return false;
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// Draws the back half of a shell behind the plant inside it. Call once per shell, before its
+    /// place in the lawn's draw order is added.
+    /// </summary>
+    public void SinkBackSprites(int depth)
+    {
+        EnsureRenderers();
+        foreach (var sprite in sprites)
+        {
+            if (sprite != null && (sprite.sortingOrder < 0
+                    || sprite.name.IndexOf("back", System.StringComparison.OrdinalIgnoreCase) >= 0))
+                sprite.sortingOrder -= depth;
         }
     }
 

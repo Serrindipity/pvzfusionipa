@@ -55,4 +55,5 @@ Reported on the iPhone 15 with Threepeater + Pumpkin and Starfruit + Ice-shroom.
 - **Fixed:** the Three-line Pumpkin fired a Doom Squash projectile on every damage event, its own included, so it never stopped. It now follows its Almanac text.
 - **Fixed:** pea, snow pea, puff and star hit effects now come from `ParticleManager`'s pool.
 - **Possible remaining causes (not measured):** bullets are still instantiated and destroyed one by one; other hit effects still use `CreateParticle`; `GameAPP.PlayResolvedSound` scans every live sound.
-- **Next:** profile both setups on the phone. Pool bullets only if that shows creation costs frames; reused bullets need their state reset (item 2).
+- **Profiled (31 s on the iPhone 15, after the Pumpkin fix):** the main thread was busy about 37% of the time; `SetBullet` was under 1% of that and rendering over half. Pooling bullets is not worth it on this evidence.
+- **Next:** if frames still drop, measure frame rate and GPU time during the drop.

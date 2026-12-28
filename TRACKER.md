@@ -43,7 +43,8 @@ Possible rough edges to look for:
 
 ## Known gaps
 
-- Frame drops with many projectiles (Threepeater + Pumpkin, Starfruit + Ice-shroom): Pumpkin cause fixed and hit effects pooled; not yet profiled or played. See item 9 in `REFACTORING.md`.
+- Pumpkin shells drawn over their plants: back halves now sit behind, and sorting groups follow the lawn order; not yet checked on screen.
+- Frame drops with many projectiles (Threepeater + Pumpkin, Starfruit + Ice-shroom): Pumpkin cause fixed and hit effects pooled; CPU profiled once, frame rate not measured. See item 9 in `REFACTORING.md`.
 - Cinder Cob Cannon: the Twin Inferno-nut volley and meteor are a best guess from the Almanac text; not played.
 - The other super Gatling (`Ulti_bigGatling`): its ultimate-move animation events have no code.
 - Camo-shroom (ScaredyBlover): no code found for its camouflage ability.

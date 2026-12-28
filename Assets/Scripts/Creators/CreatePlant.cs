@@ -173,6 +173,9 @@ public partial class CreatePlant : MonoBehaviour
 				component.HasInitializedStats = true;
 			}
 			vector = new Vector2(vector.x, vector.y + 0.3f);
+			// Pumpkins are drawn in front of the main plant, so their back halves have to be lowered past it.
+			if (glovePlant == null && component.isPumpkin)
+				UnitVisualEffectBridge.GetOrAdd(gameObject).SinkBackSprites(PumpkinBackDepth);
 			if (theSeedType != 12)
 			{
 				SetLayer(theColumn, theRow, gameObject);
@@ -575,6 +578,9 @@ public partial class CreatePlant : MonoBehaviour
 		}
 		return false;
 	}
+
+	// Past the pumpkin band (300) and still above the pot band (-300) of the same column.
+	private const int PumpkinBackDepth = 450;
 
 	// Each column owns 3000 sorting orders. Keep the legacy main-plant baseline and
 	// reserve distinct ranges so planting a main unit after a shell or flyer stays behind it.
