@@ -40,7 +40,6 @@ public partial class Board : MonoBehaviour
         if (prefab == null) go.transform.SetParent(transform, false);
         if (!go.TryGetComponent<BigStar>(out var bs))
             bs = go.AddComponent<BigStar>();
-        GameAPP.PlaySound((int)SoundType.Explosion, 0.4f, 1.0f);
         return bs;
     }
 
@@ -102,14 +101,6 @@ public partial class Board : MonoBehaviour
             }
         }
     }
-
-    private void CreateUltimateMateorite()
-    {
-        var star = CreateActiveMateorite();
-        if (star != null) star.transform.localScale = Vector3.one * 1.4f;
-    }
-
-    private void CreateUltimateMateorite2() => CreateUltimateMateorite();
 
     public void EnableTravelBuff(bool add = true, bool zombie = false)
     {
@@ -262,75 +253,6 @@ public partial class Board : MonoBehaviour
         if (boardTag.isHappyRandom && Mathf.FloorToInt(time) % 20 == 19) RefreshHappyRandomCards();
     }
 
-    private float _stardropMeteorCountDown;
-
-    // Almanac: with any Stardrop on the lawn a meteor falls on a timer, sooner with more of them.
-    private void StardropMeteorUpdate(float dt)
-    {
-        int stardrops = Lawnf.GetPlantCount((int)PlantType.SuperStar, this);
-        if (stardrops == 0)
-        {
-            _stardropMeteorCountDown = 0f;
-            return;
-        }
-        float cooldown = StardropMeteorCooldown(stardrops);
-        if (_stardropMeteorCountDown <= 0f) _stardropMeteorCountDown = cooldown;
-        _stardropMeteorCountDown = Mathf.Min(_stardropMeteorCountDown, cooldown) - dt;
-        if (_stardropMeteorCountDown <= 0f) CreateStardropMeteor(lumos: false);
-    }
-
-    internal static float StardropMeteorCooldown(int stardrops) =>
-        stardrops >= 13 ? 25f : stardrops >= 10 ? 30f : stardrops >= 7 ? 35f : stardrops >= 4 ? 40f : 50f;
-
-    /// <summary>The meteor a Stardrop calls at Lumos level 4, on its own cooldown.</summary>
-    public void TryCreateLumosMeteor()
-    {
-        if (bigStarActiveCountDown > 0f) return;
-        bigStarActiveCountDown = bigStarActiveMaxTime;
-        CreateStardropMeteor(lumos: true);
-    }
-
-    // 1800 on impact, then 180 stars: 20 damage from the timed meteor, 40 and homing from the Lumos one.
-    public BigStar CreateStardropMeteor(bool lumos)
-    {
-        var meteor = CreateActiveMateorite();
-        meteor.baseDamage = 1800;
-        meteor.fromType = PlantType.SuperStar;
-        meteor.splitCount = 180;
-        meteor.bulletDamage = lumos ? 40 : 20;
-        meteor.splitHoming = lumos;
-        meteor.splitBulletType = lumos ? 48 : 39;   // homing Lumos star, plain star
-        return meteor;
-    }
-
-    private const float EmperorMeteorCooldown = 15f;
-    private float _emperorMeteorCountDown;
-
-    // Almanac: the Starfruit Emperor calls its meteor every 15 s: 1800, then 180 homing stars of 100.
-    private void EmperorMeteorUpdate(float dt)
-    {
-        if (Lawnf.GetPlantCount((int)PlantType.UltimateStar, this) == 0)
-        {
-            _emperorMeteorCountDown = 0f;
-            return;
-        }
-        if (_emperorMeteorCountDown <= 0f) _emperorMeteorCountDown = EmperorMeteorCooldown;
-        _emperorMeteorCountDown -= dt;
-        if (_emperorMeteorCountDown <= 0f) CreateEmperorMeteor();
-    }
-
-    public BigStar CreateEmperorMeteor()
-    {
-        var meteor = CreateActiveMateorite();
-        meteor.baseDamage = 1800;
-        meteor.fromType = PlantType.UltimateStar;
-        meteor.splitCount = 180;
-        meteor.bulletDamage = 100;
-        meteor.splitHoming = true;
-        meteor.splitBulletType = 49;                // Emperor's star
-        return meteor;
-    }
-
     private void MeteoriteUpdate()
     {
         if (GameAPP.theGameStatus != 0) return;
@@ -341,10 +263,7 @@ public partial class Board : MonoBehaviour
             else CreateSolar();
             if (Lunar.Instance != null) Lunar.Instance.Init();
         }
-        if (bigStarActiveCountDown > 0f)
-            bigStarActiveCountDown = Mathf.Max(0f, bigStarActiveCountDown - Time.deltaTime);
-        StardropMeteorUpdate(Time.deltaTime);
-        EmperorMeteorUpdate(Time.deltaTime);
+        PlantMeteorUpdate(Time.deltaTime);
         if (!Lawnf.TravelAdvanced(1003)) return;
         _compatMeteorTimer += Time.deltaTime;
         if (_compatMeteorTimer >= 12f) { _compatMeteorTimer = 0f; CreatePassiveMateorite(); }
@@ -364,25 +283,6 @@ public partial class Board : MonoBehaviour
     }
 
     public void OnPlantCreate(Plant plant) { if (plant != null) EventManager.TriggerEvent(GameEvent.OnPlantPlace, plant); }
-
-    private void PassiveUltimateMeteorite()
-    {
-        var star = CreateActiveMateorite();
-        if (star != null) star.transform.localScale = Vector3.one * 1.45f;
-        if (zombieArray != null)
-        {
-            foreach (var go in zombieArray)
-            {
-                if (go != null && go.TryGetComponent<Zombie>(out var z) && z.theStatus != 1 && !z.isMindControlled)
-                {
-                    z.TakeDamage(10, 300);
-                    break;
-                }
-            }
-        }
-        ScreenShake.TriggerShake(0.18f);
-        GameAPP.PlaySound((int)SoundType.Explosion, 0.45f, 1.0f);
-    }
 
     private void SeedRainUpdate()
     {

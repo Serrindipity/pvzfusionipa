@@ -44,8 +44,7 @@ Possible rough edges to look for:
 ## Known gaps
 
 - Lumos levels: several Lantern plants gave none; now they do per the Almanac; not yet played.
-- Stardrop's two meteors now follow the Almanac (1800 damage, 180 stars); not yet played, and frame rate with 180 homing stars is unmeasured.
-- Starfruit Emperor's meteor (15 s, 1800, 180 homing stars of 100) added; not yet played.
+- Meteors (Stardrop, Starfruit Emperor, and every meteor's 180-star burst) now follow the original's code; not yet played.
 - Almanac descriptions stopped scrolling early: the scroll area now sizes to the text; not yet checked on screen.
 - Pumpkin shells drawn over their plants: back halves now sit behind, and sorting groups follow the lawn order; not yet checked on screen.
 - Frame drops with many projectiles (Threepeater + Pumpkin, Starfruit + Ice-shroom): Pumpkin cause fixed; played smoothly on the iPhone 15 afterwards. See item 9 in `REFACTORING.md`.

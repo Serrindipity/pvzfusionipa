@@ -1,6 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public enum BigStarType
+{
+    Default = 0,
+    SuperStar = 1,
+    UltimateStar = 2,
+    IronStar = 3,
+    PickaxeStar = 4,
+    SolarStar = 5,
+    DoomStar = 6,
+}
+
 public class BigStar : MonoBehaviour
 {
     public int type;
@@ -10,9 +21,6 @@ public class BigStar : MonoBehaviour
     public int? bulletDamage;
     public int skinType;
     public float speedMutiplier;
-    public int splitCount;          // 0: the default six stars
-    public bool splitHoming;
-    public int splitBulletType;     // the projectile a split is made of
     public MixData.PlantType fromType = (MixData.PlantType)(-1);
 
     private Board billiardBoard;
@@ -49,8 +57,14 @@ public class BigStar : MonoBehaviour
         if (impactResolved) return;
         impactResolved = true;
         int dmg = baseDamage > 0 ? baseDamage : 1800;
-        if (Lawnf.TravelAdvanced(1017)) dmg *= 2;
-        float radius = billiardBoard == null || type == 0 || type == 6 ? 5f : type == 1 ? 7f : 11f;
+        // Perk 1017: more damage for each Starfruit Emperor and Ultimate Clover on the lawn.
+        if (Lawnf.TravelAdvanced(1017))
+            dmg += 300 * (Lawnf.GetPlantCount((int)MixData.PlantType.UltimateStar, Board.Instance)
+                + Lawnf.GetPlantCount(920, Board.Instance));
+        bool underSun = Solar.Instance != null;     // the Sun doubles meteors and makes them drop sun
+        if (underSun) dmg *= 2;
+        float radius = type == (int)BigStarType.SuperStar ? 7f
+            : type == (int)BigStarType.UltimateStar ? 11f : 5f;
         Collider2D[] cols = Physics2D.OverlapCircleAll(transform.position, radius, LayerMask.GetMask("Zombie"));
         var hitZombies = new HashSet<Zombie>();
         foreach (var col in cols)
@@ -63,8 +77,10 @@ public class BigStar : MonoBehaviour
             }
             else z.TakeDamage(0, dmg);
         }
-        if (CreateItem.Instance != null)
-            CreateItem.Instance.SetCoin(0, 0, 1, 0, transform.position);
+        if (underSun && CreateItem.Instance != null)
+            for (int i = 0; i < 10; i++)
+                CreateItem.Instance.SetCoin(0, 0, (int)ItemType.NormalSun, 0,
+                    transform.position + (Vector3)(Random.insideUnitCircle * 2f));
         GameAPP.PlaySound(41, 1f, 1f);
         if (GameAPP.config == null || !GameAPP.config.disableSolarStarEffect)
         {
@@ -73,14 +89,7 @@ public class BigStar : MonoBehaviour
             ParticleManager.Instance?.SetParticle(51, transform.position, 2);
             ScreenShake.TriggerShake();
         }
-        if (splitCount > 0)
-        {
-            var lawn = Board.Instance;
-            if (lawn != null)
-                lawn.StartCoroutine(Burst(transform.position, splitCount, splitBulletType, bulletDamage ?? 20, splitHoming,
-                    fromType));
-        }
-        else if (type == 6)
+        if (type == (int)BigStarType.DoomStar)
         {
             if (GameAPP.config == null || !GameAPP.config.disableSolarStarEffect)
                 CreateParticle.SetParticle(27, transform.position, 2);
@@ -95,30 +104,40 @@ public class BigStar : MonoBehaviour
                     if (shot != null && shot.TryGetComponent(out Bullet bullet)) bullet.fromType = fromType;
                 }
         }
-        else
-            CreateStars(type == 0 ? 39 : type == 1 ? 48 : 49);
+        else if (Board.Instance != null)
+            Board.Instance.StartCoroutine(Split(transform.position, StarBulletType(), bulletDamage ?? -1, fromType,
+                speedMutiplier));
         Destroy(gameObject);
     }
 
+    private const int StarsPerSplit = 180;
+
+    private int StarBulletType() =>
+        type == (int)BigStarType.SuperStar ? 48 : type == (int)BigStarType.UltimateStar ? 49 : 39;
+
     // Spread over a few frames: creating them all at once stalls the game.
-    private static System.Collections.IEnumerator Burst(Vector2 origin, int count, int type, int damage,
-        bool homing, MixData.PlantType source)
+    // Static and run by the board, because the meteor is destroyed on impact.
+    private static System.Collections.IEnumerator Split(Vector2 origin, int bulletType, int damage,
+        MixData.PlantType source, float speedMultiplier)
     {
         const int PerFrame = 30;
+        bool lumos = bulletType == 48, emperor = bulletType == 49;
         int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.y), 0, 5);
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < StarsPerSplit; i++)
         {
             if (i > 0 && i % PerFrame == 0) yield return null;
-            float angle = i * 2f * Mathf.PI / count;
+            float angle = i * 2f * Mathf.PI / StarsPerSplit;
             var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            var go = homing
-                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, type, -1, damage)
-                : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction, type, damage);
-            if (go == null || !go.TryGetComponent<Bullet_star>(out var star)) continue;
+            // Homing stars steer themselves; plain ones fly straight out.
+            var go = lumos || emperor
+                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, bulletType, -1, damage)
+                : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction, bulletType,
+                    damage, speedMultiplier > 0f ? 6f * speedMultiplier : 6f);
+            if (go == null || !go.TryGetComponent<Bullet>(out var star)) continue;
             star.fromType = source;
             star.FreeAim = true;
-            // Lumos stars fly outward before they turn; the Emperor's stars home from the start.
-            if (homing && star is Bullet_superStar) star.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
+            if (lumos && star is Bullet_superStar lumosStar)
+                lumosStar.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
         }
     }
 
@@ -139,7 +158,7 @@ public class BigStar : MonoBehaviour
             if (plant != null && plant.board == owner && plant.thePlantHealth > 0 && hitPlants.Add(plant))
                 plant.TakeDamage(Mathf.Max(200, baseDamage));
         }
-        CreateStars(2);
+        CreateStars(2);    // a zombie meteor bursts into a few stars
         Destroy(gameObject);
     }
 

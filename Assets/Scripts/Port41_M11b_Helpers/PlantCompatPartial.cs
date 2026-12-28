@@ -336,16 +336,20 @@ public partial class Plant : MonoBehaviour
         CreateParticle.SetParticle(69, shadow.transform.position + Vector3.up * .75f, thePlantRow);
         Recover(thePlantMaxHealth);
         GameAPP.PlaySound(66);
-        if (anim != null)
-        {
-            foreach (var parameter in anim.parameters)
-                if (parameter.name == "super" && parameter.type == AnimatorControllerParameterType.Trigger)
-                {
-                    anim.SetTrigger(parameter.nameHash);
-                    break;
-                }
-        }
+        TriggerAnimation("super");
         return true;
+    }
+
+    /// <summary>Fires an animator trigger, if this plant's animation has one by that name.</summary>
+    internal void TriggerAnimation(string trigger)
+    {
+        if (anim == null || anim.runtimeAnimatorController == null) return;
+        foreach (var parameter in anim.parameters)
+            if (parameter.name == trigger && parameter.type == AnimatorControllerParameterType.Trigger)
+            {
+                anim.SetTrigger(parameter.nameHash);
+                return;
+            }
     }
 
     public void TryBeActive(bool force = false)
