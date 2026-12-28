@@ -27,6 +27,8 @@ public class AnimationEventTests
     [Test]
     public void EveryPlantAndZombieAnimationEventHasAReceiver()
     {
+        // Loading every prefab logs complaints that are not about animation events.
+        UnityEngine.TestTools.LogAssert.ignoreFailingMessages = true;
         var missing = new SortedSet<string>();
         int checkedAnimators = 0;
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Resources" }))

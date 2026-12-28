@@ -87,6 +87,7 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Vases, graves, craters and ladders now stand where the original puts them in the lane (they were too low).
 - Challenge levels now load the board the original gives them (about 80 were on the wrong one, mostly the 5-row day lawn). The Stardrop challenge is a 6-row foggy night pool again. Pool, roof and snow boards start with 300 sun. None of this has been played.
 - The angry newspaper shooter no longer speeds up by half.
+- Ultimate Fume and Hypno Emperor had no plant behaviour: their prefabs pointed at settings classes with the same names. Fixed; not played.
 
 ## Upstream bugs (the original has them too; candidates to fix)
 
