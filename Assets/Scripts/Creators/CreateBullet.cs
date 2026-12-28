@@ -58,6 +58,7 @@ public class CreateBullet : MonoBehaviour
 			return null;
 		}
 		GameObject gameObject = Object.Instantiate(prefab, new Vector3(theX, theY, 1f), Quaternion.identity, base.transform);
+		gameObject.name = prefab.name;
 		if (!gameObject.TryGetComponent<Bullet>(out var bullet))
 			bullet = AddUniqueComponent(theBulletType, gameObject);
 		bullet.theBulletType = theBulletType;

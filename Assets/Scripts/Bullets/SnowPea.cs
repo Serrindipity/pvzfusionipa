@@ -13,10 +13,7 @@ public class SnowPea : Pea
 		int dmg = component.freezeSpeed == 0f ? theBulletDamage * 4 : theBulletDamage;
 		DamageType dmgType = theMovingWay == 7 ? DamageType.IceShieldless : DamageType.Ice;
 		component.TakeSourcedDamage(dmgType, dmg, fromType);
-		GameObject gameObject = GameAPP.particlePrefab[24];
-		GameObject obj = Object.Instantiate(gameObject, base.transform.position, Quaternion.identity);
-		obj.transform.SetParent(GameAPP.board.transform);
-		obj.name = gameObject.name;
+		ParticleManager.Instance?.SetParticle(24, base.transform.position, theBulletRow);
 		PlaySound(component);
 		Die();
 	}

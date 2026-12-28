@@ -192,7 +192,7 @@ public class Bullet_star : Bullet
 
     public override void HitLand()
     {
-        CreateParticle.SetParticle(44, transform.position, theBulletRow);
+        ParticleManager.Instance?.SetParticle(44, transform.position, theBulletRow);
         GameAPP.PlaySound(Random.Range(0, 3), 0.5f, 1f);
         Die();
     }
@@ -210,7 +210,7 @@ public class Bullet_star : Bullet
             return;
         }
         z.TakeSourcedDamage(HitDamageType, theBulletDamage, fromType);
-        CreateParticle.SetParticle(44, transform.position, z.theZombieRow);
+        ParticleManager.Instance?.SetParticle(44, transform.position, z.theZombieRow);
         PlaySound(z);
         Die();
     }
@@ -230,7 +230,7 @@ public class Bullet_star : Bullet
             p.TakeDamage(theBulletDamage);
             p.FlashOnce();
         }
-        CreateParticle.SetParticle(44, transform.position, Mathf.Clamp(theBulletRow, 0, 5));
+        ParticleManager.Instance?.SetParticle(44, transform.position, Mathf.Clamp(theBulletRow, 0, 5));
         GameAPP.PlaySound(Random.Range(0, 3), 0.5f, 1f);
         Die();
     }

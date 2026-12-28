@@ -26,7 +26,8 @@ Medium value, small effort.
 
 ## Larger restructuring
 
-### 4. One way to spawn a projectile
+### 4. One way to spawn a projectile (mostly done)
+- **Done:** `Port41BulletHelper.SpawnBullet` now goes through `CreateBullet.SetBullet`, so one place creates bullets. `BulletHelper.Spawn<T>` is still separate.
 - **Problem:** `CreateBullet.SetBullet`, `Port41BulletHelper.SpawnBullet` (which instantiates prefabs on its own path), `SpawnDirectionalBullet` and `SpawnLobbedBullet` each set up a bullet slightly differently.
 - **Change:** one factory that takes a description (type, row, damage, source, movement) and does all of the setup.
 
@@ -45,3 +46,13 @@ Medium value, small effort.
 ### 8. Organize by feature, not by porting batch
 - **Problem:** code sits in folders such as `Port41_B3`, `Port41_W6` and `Port41_M11b_Helpers`, so one plant's code, its bullet and its helpers are far apart.
 - **Change:** move to `Plants/`, `Bullets/`, `Zombies/` and so on. Do this last and on its own, because it touches nearly every file (`.meta` files must move with them).
+
+## Performance
+
+### 9. Frame drops with many projectiles
+Reported on the iPhone 15 with Threepeater + Pumpkin and Starfruit + Ice-shroom. Look at this whenever refactoring or fixing code that touches bullets.
+
+- **Fixed:** the Three-line Pumpkin fired a Doom Squash projectile on every damage event, its own included, so it never stopped. It now follows its Almanac text.
+- **Fixed:** pea, snow pea, puff and star hit effects now come from `ParticleManager`'s pool.
+- **Possible remaining causes (not measured):** bullets are still instantiated and destroyed one by one; other hit effects still use `CreateParticle`; `GameAPP.PlayResolvedSound` scans every live sound.
+- **Next:** profile both setups on the phone. Pool bullets only if that shows creation costs frames; reused bullets need their state reset (item 2).

@@ -8,45 +8,14 @@ public static class Port41BulletHelper
         {
             return null;
         }
-        if (bulletType >= 0)
-        {
-            GameObject prefab = GameAPP.bulletPrefab[bulletType];
-            if (prefab != null)
-            {
-                Bullet prefabBullet = prefab.GetComponent<Bullet>();
-                if (prefabBullet != null)
-                {
-                    GameObject go = Object.Instantiate(prefab, new Vector3(x, y, 1f), Quaternion.identity, CreateBullet.Instance.transform);
-                    go.name = prefab.name;
-                    Bullet b = go.GetComponent<Bullet>();
-                    b.theBulletType = bulletType;
-                    b.theBulletRow = row;
-                    b.theMovingWay = movingWay;
-                    if (fromPlantType >= 0)
-                        b.fromType = (MixData.PlantType)fromPlantType;
-                    if (damage > 0)
-                    {
-                        b.theBulletDamage = damage;
-                    }
-                    else if (Port41ContentBootstrap.TryGetBulletDefaultDamage(bulletType, out int defDmg))
-                    {
-                        b.theBulletDamage = defDmg;
-                    }
-                    CreateBullet.Instance.SetLayer(row, go);
-                    RegisterBulletInBoard(b);
-                    return go;
-                }
-            }
-        }
-
         int safeType = (bulletType >= 0 && GameAPP.bulletPrefab[bulletType] != null) ? bulletType : 0;
-        GameObject stdGo = CreateBullet.Instance.SetBullet(x, y, row, safeType, movingWay);
-        if (stdGo != null && stdGo.TryGetComponent<Bullet>(out var sb))
+        GameObject go = CreateBullet.Instance.SetBullet(x, y, row, safeType, movingWay);
+        if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {
-            if (damage > 0) sb.theBulletDamage = damage;
-            if (fromPlantType >= 0) sb.fromType = (MixData.PlantType)fromPlantType;
+            if (damage > 0) bullet.theBulletDamage = damage;
+            if (fromPlantType >= 0) bullet.fromType = (MixData.PlantType)fromPlantType;
         }
-        return stdGo;
+        return go;
     }
 
     public static GameObject SpawnLobbedBullet(float x, float y, int row, GameObject targetZombie, int bulletType, int damage = -1, float arcHeight = 1.6f, float flightTime = 0.8f, int fromPlantType = -1)
@@ -163,11 +132,6 @@ public static class Port41BulletHelper
             }
         }
         return null;
-    }
-
-    private static void RegisterBulletInBoard(Bullet bullet)
-    {
-        if (bullet != null) bullet.TrackOnBoard(Board.Instance);
     }
 }
 

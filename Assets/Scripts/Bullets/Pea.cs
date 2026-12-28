@@ -11,10 +11,7 @@ public class Pea : Bullet
 		}
 		Zombie component = zombie.GetComponent<Zombie>();
 		component.TakeSourcedDamage(DamageType.Normal, theBulletDamage, fromType);
-		GameObject gameObject = GameAPP.particlePrefab[0];
-		GameObject obj = Object.Instantiate(gameObject, base.transform.position, Quaternion.identity);
-		obj.transform.SetParent(GameAPP.board.transform);
-		obj.name = gameObject.name;
+		ParticleManager.Instance?.SetParticle(0, base.transform.position, theBulletRow);
 		PlaySound(component);
 		Die();
 	}
@@ -23,10 +20,7 @@ public class Pea : Bullet
 	{
 		Plant component = plant.GetComponent<Plant>();
 		component.TakeDamage(theBulletDamage);
-		GameObject gameObject = GameAPP.particlePrefab[0];
-		GameObject obj = Object.Instantiate(gameObject, base.transform.position, Quaternion.identity);
-		obj.transform.SetParent(GameAPP.board.transform);
-		obj.name = gameObject.name;
+		ParticleManager.Instance?.SetParticle(0, base.transform.position, theBulletRow);
 		GameAPP.PlaySound(Random.Range(0, 3));
 		component.FlashOnce();
 		Die();
