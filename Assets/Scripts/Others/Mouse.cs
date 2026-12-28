@@ -781,7 +781,8 @@ public partial class Mouse : MonoBehaviour
 			|| (thePlantTypeOnMouse == (int)MixData.PlantType.SeaShroom && FindFedSeaShroom(theMouseColumn, theMouseRow) != null)
 			|| factory.CheckBox(theMouseColumn, theMouseRow, thePlantTypeOnMouse,
 				allowSpecialSeed: CanPlantSpecialCard(board, theCardOnMouse, thePlantTypeOnMouse))
-			|| factory.CanMixAt(theMouseColumn, theMouseRow, thePlantTypeOnMouse, thePlantOnGlove);
+			|| factory.CanMixAt(theMouseColumn, theMouseRow, thePlantTypeOnMouse, thePlantOnGlove)
+			|| UltimateExplodeCannon.SynergyTarget(thePlantOnGlove, theMouseColumn, theMouseRow) != null;
 	}
 
 	private static bool CanPlantSpecialCard(Board board, CardUI card, int seedType) =>
@@ -1016,6 +1017,15 @@ public partial class Mouse : MonoBehaviour
 		if (TryHamburgerPlant((MixData.PlantType)thePlantTypeOnMouse) != null)
 		{
 			Object.Destroy(heldPlant.gameObject);
+			StartPlantGloveCooldown(gloveForHeldPlant, (MixData.PlantType)thePlantTypeOnMouse);
+			ClearItemOnMouse(clearItem: true);
+			return;
+		}
+
+		var volley = UltimateExplodeCannon.SynergyTarget(thePlantOnGlove, theMouseColumn, theMouseRow);
+		if (volley != null)
+		{
+			volley.ReadySuperShoot();
 			StartPlantGloveCooldown(gloveForHeldPlant, (MixData.PlantType)thePlantTypeOnMouse);
 			ClearItemOnMouse(clearItem: true);
 			return;

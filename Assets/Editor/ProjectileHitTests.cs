@@ -14,7 +14,7 @@ public class ProjectileHitTests
     // Projectiles that one shot cannot be tested with, with the reason.
     private static readonly Dictionary<int, string> Skipped = new Dictionary<int, string>
     {
-        { 192, "only every eighth shell releases its effect (unconfirmed that this is intended)" },
+        { 192, "sky volley shell: never touches zombies; every eighth one calls down a meteor" },
     };
 
     [UnityTest]

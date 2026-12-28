@@ -43,7 +43,7 @@ Possible rough edges to look for:
 
 ## Known gaps
 
-- Cinder Cob Cannon (UltimateExplodeCannon): its animation asks for a second volley (`AnimSubShoot`) that no code provides.
+- Cinder Cob Cannon: the Twin Inferno-nut volley and meteor are a best guess from the Almanac text; not played.
 - The other super Gatling (`Ulti_bigGatling`): its ultimate-move animation events have no code.
 - Camo-shroom (ScaredyBlover): no code found for its camouflage ability.
 - The Exit button does nothing: iOS apps do not quit themselves.

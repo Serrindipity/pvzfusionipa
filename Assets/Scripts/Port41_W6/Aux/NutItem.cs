@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine.Rendering;
 using UnityEngine;
 using System.Collections;
@@ -14,6 +15,9 @@ public class NutItem : MonoBehaviour
     public GameObject shockWave;
     public SpriteRenderer sprit;
     public int damage;
+    // Above 1 this is a meteor that hits every zombie and every lane that many times.
+    [System.NonSerialized] public int strikes = 1;
+    [System.NonSerialized] public int fromType = -1;
 
     protected virtual void Start()
     {
@@ -42,10 +46,36 @@ public class NutItem : MonoBehaviour
         }
         Destroy(gameObject);
     }
+    private IEnumerator Meteor()
+    {
+        if (shockWave != null)
+        {
+            shockWave.SetActive(true);
+            shockWave.transform.localScale = Vector3.one * 1.5f;
+        }
+        for (int strike = 0; strike < strikes && board != null; strike++)
+        {
+            foreach (var z in Lawnf.GetAllZombies(board).ToArray())
+            {
+                if (z == null || z.isMindControlled) continue;
+                z.SetEmbered();
+                z.TakeSourcedDamage(DamageType.Carred, damage, (MixData.PlantType)fromType);
+            }
+            for (int r = 0; r < board.roadNum; r++)
+                new BoardAction(board).CreateFireLine(r, damage, fromType: fromType);
+            yield return new WaitForSeconds(0.3f);
+        }
+        Destroy(gameObject);
+    }
     public virtual void HitLandEvent()
     {
         if (hasLanded) return;
         hasLanded = true;
+        if (strikes > 1 && board != null)
+        {
+            StartCoroutine(Meteor());
+            return;
+        }
         if (board != null)
         {
             for (int r = 0; r < Mathf.Max(1, board.roadNum); r++)
