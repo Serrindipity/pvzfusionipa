@@ -13,7 +13,8 @@ public class CactusStar : StarFruit
         {
             return false;
         }
-        return zombie.theStatus != 1 && zombie.theStatus != 3 && zombie.theStatus != 9;
+        // Spikes reach flying zombies as well as whatever ordinary shots can.
+        return zombie.theStatus == TypeMgr.AirborneZombieStatus || base.SearchUniqueZombie(zombie);
     }
 
     protected override GameObject SearchZombie()
