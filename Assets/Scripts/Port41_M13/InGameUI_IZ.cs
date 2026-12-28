@@ -106,6 +106,9 @@ public class InGameUI_IZ : BaseMenu
     protected override void Awake()
     {
         Instance = this;
+        // I, Zombie has no tools, as in the original. Level events can still turn them on.
+        foreach (var tool in new[] { shovel, glove, wheel })
+            if (tool != null) tool.SetActive(false);
         // The local HUD must not claim a modal while zombie placement is active.
         UISafeAreaAdapter.Attach(gameObject);
     }
@@ -130,7 +133,6 @@ public class InGameUI_IZ : BaseMenu
             foreach (var label in tool.GetComponentsInChildren<TMPro.TMP_Text>(true))
                 if (label != null && (EnglishRuntimeTranslator.SourceText(label) ?? "").Contains("快捷键")) label.gameObject.SetActive(false);
         }
-        if (wheel != null) wheel.SetActive(false);
         if (!buttonsBound && zombieCardButton != null)
         {
             buttonsBound = true;

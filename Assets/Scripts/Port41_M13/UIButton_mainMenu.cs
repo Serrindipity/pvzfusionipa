@@ -46,7 +46,7 @@ using Product = HoverGardenPanel.Product;
 using TaskType = TreasureTask.TaskType;
 using ItemGainEffect = TravelRogueManager.ItemGainEffect;
 
-public class UIButton_mainMenu : UIButton
+public class UIButton_mainMenu : UIButton, ICanvasRaycastFilter
 {
     [SerializeField]
     private ButtonState _state;
@@ -55,6 +55,29 @@ public class UIButton_mainMenu : UIButton
 
     public UIButton_mainMenu()
     {
+    }
+
+    // The menu's buttons are slanted stones whose rectangles overlap their neighbors',
+    // so taps go by the outline authored as a polygon collider.
+    public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
+    {
+        if (!TryGetComponent<PolygonCollider2D>(out var outline)) return true;
+        return RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screenPoint,
+                eventCamera, out var local)
+            && Contains(outline.GetPath(0), local - outline.offset);
+    }
+
+    // Even-odd rule. The physics query is not used: it lags behind a menu that has just moved.
+    private static bool Contains(Vector2[] polygon, Vector2 point)
+    {
+        bool inside = false;
+        for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
+        {
+            Vector2 a = polygon[i], b = polygon[j];
+            if ((a.y > point.y) != (b.y > point.y) && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x)
+                inside = !inside;
+        }
+        return inside;
     }
                     protected override void OnMouseEnter()
     {
