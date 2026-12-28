@@ -356,64 +356,8 @@ public partial class Board
         if (delta > 0) EvolutionEconomy.AddMoney(delta);
     }
 
-    public float bigStarActiveCountDown;
-    public float bigStarActiveMaxTime = 20f;
-    private float _nextMeteoriteTime;
-
-    public void ActiveCreateMeteorite()
-    {
-        if (Time.time < _nextMeteoriteTime) return;
-        float cd = bigStarActiveMaxTime > 0f ? bigStarActiveMaxTime : 20f;
-        bigStarActiveCountDown = cd;
-        _nextMeteoriteTime = Time.time + cd;
-        GameAPP.PlaySound(14);
-        int spawned = 0;
-        if (plantArray != null)
-        {
-            foreach (GameObject pGo in plantArray)
-            {
-                if (pGo == null || !pGo.TryGetComponent<Plant>(out var p) || p.thePlantHealth <= 0) continue;
-                if (p.thePlantType == 1104 || p is SuperStarfruit || p is UltimateStar)
-                {
-                    spawned++;
-                    if (GameAPP.particlePrefab != null && GameAPP.particlePrefab[10] != null)
-                    {
-                        var starGo = UnityEngine.Object.Instantiate(GameAPP.particlePrefab[10], p.transform.position + new Vector3(0f, 3f, 0f), Quaternion.identity, transform);
-                        if (starGo != null && starGo.TryGetComponent<BigStar>(out var star))
-                        {
-                            star.baseDamage = Mathf.Max(180, p.attackDamage * 3);
-                            star.fromType = (MixData.PlantType)p.thePlantType;
-                        }
-                    }
-                    else
-                    {
-                        var nz = Lawnf.GetNearestZombie(p.transform.position, -1, 14f);
-                        if (nz != null) nz.TakeDamage(0, Mathf.Max(180, p.attackDamage * 3));
-                    }
-                    if (spawned >= 6) break;
-                }
-            }
-        }
-        if (spawned == 0)
-        {
-            Invoke(nameof(PassiveCreateMeteorite), 0.5f);
-        }
-    }
-
-    public void PassiveCreateMeteorite()
-    {
-        int dmg = 300;
-        var zombies = Lawnf.GetAllZombies(this);
-        if (zombies != null && zombies.Count > 0)
-        {
-            var target = zombies[Random.Range(0, zombies.Count)];
-            if (target != null && target.theStatus != 1 && !target.isMindControlled)
-            {
-                CreateParticle.SetParticle(41, target.transform.position, Mathf.Clamp(target.theZombieRow, 0, 5));
-                target.TakeDamage(0, dmg);
-            }
-        }
-    }
+    public float bigStarActiveCountDown;   // Lumos meteor cooldown, shown by ActiveStar
+    public float bigStarActiveMaxTime = 50f;
 
     public void ShowPlantHealth(bool show = true)
     {

@@ -18,22 +18,40 @@ public class ProjectileHitTests
     };
 
     [UnityTest]
+    public IEnumerator StardropMeteorsSplitIntoOneHundredAndEightyStars()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        yield return new EnterPlayMode();
+        PrepareBattle();
+
+        foreach (bool lumos in new[] { false, true })
+        {
+            var scene = new Port41Round8BattleFixture();
+            var meteor = Board.Instance.CreateStardropMeteor(lumos);
+            meteor.transform.position = Vector3.zero;
+            meteor.Crash();
+            for (int frame = 0; frame < 12; frame++) yield return null;
+
+            int stars = 0;
+            foreach (var star in Object.FindObjectsOfType<Bullet_star>())
+            {
+                if (star.theBulletDamage == (lumos ? 40 : 20)) stars++;
+                Object.Destroy(star.gameObject);
+            }
+            Assert.That(stars, Is.EqualTo(180), lumos ? "Lumos meteor" : "Timed meteor");
+            scene.Dispose();
+            yield return null;
+        }
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
     public IEnumerator EveryProjectileDamagesAZombieItTouches()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         yield return new EnterPlayMode();
 
-        // Unrelated errors from placeholder scene content are reported per projectile below.
-        LogAssert.ignoreFailingMessages = true;
-        var camera = new GameObject("Test camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
-        camera.transform.position = new Vector3(2f, 0f, -10f);
-        camera.GetComponent<Camera>().orthographic = true;
-        camera.GetComponent<Camera>().orthographicSize = 10f;
-        typeof(GameAPP).GetMethod("LoadResources", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
-        MixData.InitMixData();
-        Port41ContentBootstrap.ResetForTests();
-        Port41ContentBootstrap.ForceRegisterInEditorOrTests();
-        Port41Round2PrefabTests.ProtectFontCachesDuringBatchValidation();
+        PrepareBattle();
 
         var failures = new List<string>();
         int tried = 0;
@@ -89,6 +107,21 @@ public class ProjectileHitTests
         yield return new ExitPlayMode();
         Assert.That(tried, Is.GreaterThan(100), "The projectile registry did not load.");
         Assert.That(failures, Is.Empty, string.Join("\n", failures));
+    }
+
+    private static void PrepareBattle()
+    {
+        // Unrelated errors from placeholder scene content are reported per projectile below.
+        LogAssert.ignoreFailingMessages = true;
+        var camera = new GameObject("Test camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
+        camera.transform.position = new Vector3(2f, 0f, -10f);
+        camera.GetComponent<Camera>().orthographic = true;
+        camera.GetComponent<Camera>().orthographicSize = 10f;
+        typeof(GameAPP).GetMethod("LoadResources", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+        MixData.InitMixData();
+        Port41ContentBootstrap.ResetForTests();
+        Port41ContentBootstrap.ForceRegisterInEditorOrTests();
+        Port41Round2PrefabTests.ProtectFontCachesDuringBatchValidation();
     }
 
     // Meets each kind of projectile's own condition for a hit before the contact.

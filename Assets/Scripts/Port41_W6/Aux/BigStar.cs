@@ -10,6 +10,8 @@ public class BigStar : MonoBehaviour
     public int? bulletDamage;
     public int skinType;
     public float speedMutiplier;
+    public int splitCount;          // 0: the default six stars
+    public bool splitHoming;
     public MixData.PlantType fromType = (MixData.PlantType)(-1);
 
     private Board billiardBoard;
@@ -70,7 +72,13 @@ public class BigStar : MonoBehaviour
             ParticleManager.Instance?.SetParticle(51, transform.position, 2);
             ScreenShake.TriggerShake();
         }
-        if (type == 6)
+        if (splitCount > 0)
+        {
+            var lawn = Board.Instance;
+            if (lawn != null)
+                lawn.StartCoroutine(Burst(transform.position, splitCount, bulletDamage ?? 20, splitHoming, fromType));
+        }
+        else if (type == 6)
         {
             if (GameAPP.config == null || !GameAPP.config.disableSolarStarEffect)
                 CreateParticle.SetParticle(27, transform.position, 2);
@@ -88,6 +96,28 @@ public class BigStar : MonoBehaviour
         else
             CreateStars(type == 0 ? 39 : type == 1 ? 48 : 49);
         Destroy(gameObject);
+    }
+
+    // Spread over a few frames: creating them all at once stalls the game.
+    private static System.Collections.IEnumerator Burst(Vector2 origin, int count, int damage, bool homing,
+        MixData.PlantType source)
+    {
+        const int PerFrame = 30;
+        int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.y), 0, 5);
+        for (int i = 0; i < count; i++)
+        {
+            if (i > 0 && i % PerFrame == 0) yield return null;
+            float angle = i * 2f * Mathf.PI / count;
+            var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            var go = homing
+                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, 48, -1, damage)   // homing star
+                : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction,
+                    39, damage);
+            if (go == null || !go.TryGetComponent<Bullet_star>(out var star)) continue;
+            star.fromType = source;
+            star.FreeAim = true;
+            if (homing) star.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
+        }
     }
 
     public virtual void ZombieCrash()

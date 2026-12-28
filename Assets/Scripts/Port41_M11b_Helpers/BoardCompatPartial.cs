@@ -262,6 +262,46 @@ public partial class Board : MonoBehaviour
         if (boardTag.isHappyRandom && Mathf.FloorToInt(time) % 20 == 19) RefreshHappyRandomCards();
     }
 
+    private float _stardropMeteorCountDown;
+
+    // Almanac: with any Stardrop on the lawn a meteor falls on a timer, sooner with more of them.
+    private void StardropMeteorUpdate(float dt)
+    {
+        int stardrops = Lawnf.GetPlantCount((int)PlantType.SuperStar, this);
+        if (stardrops == 0)
+        {
+            _stardropMeteorCountDown = 0f;
+            return;
+        }
+        float cooldown = StardropMeteorCooldown(stardrops);
+        if (_stardropMeteorCountDown <= 0f) _stardropMeteorCountDown = cooldown;
+        _stardropMeteorCountDown = Mathf.Min(_stardropMeteorCountDown, cooldown) - dt;
+        if (_stardropMeteorCountDown <= 0f) CreateStardropMeteor(lumos: false);
+    }
+
+    internal static float StardropMeteorCooldown(int stardrops) =>
+        stardrops >= 13 ? 25f : stardrops >= 10 ? 30f : stardrops >= 7 ? 35f : stardrops >= 4 ? 40f : 50f;
+
+    /// <summary>The meteor a Stardrop calls at Lumos level 4, on its own cooldown.</summary>
+    public void TryCreateLumosMeteor()
+    {
+        if (bigStarActiveCountDown > 0f) return;
+        bigStarActiveCountDown = bigStarActiveMaxTime;
+        CreateStardropMeteor(lumos: true);
+    }
+
+    // 1800 on impact, then 180 stars: 20 damage from the timed meteor, 40 and homing from the Lumos one.
+    public BigStar CreateStardropMeteor(bool lumos)
+    {
+        var meteor = CreateActiveMateorite();
+        meteor.baseDamage = 1800;
+        meteor.fromType = PlantType.SuperStar;
+        meteor.splitCount = 180;
+        meteor.bulletDamage = lumos ? 40 : 20;
+        meteor.splitHoming = lumos;
+        return meteor;
+    }
+
     private void MeteoriteUpdate()
     {
         if (GameAPP.theGameStatus != 0) return;
@@ -274,6 +314,7 @@ public partial class Board : MonoBehaviour
         }
         if (bigStarActiveCountDown > 0f)
             bigStarActiveCountDown = Mathf.Max(0f, bigStarActiveCountDown - Time.deltaTime);
+        StardropMeteorUpdate(Time.deltaTime);
         if (!Lawnf.TravelAdvanced(1003)) return;
         _compatMeteorTimer += Time.deltaTime;
         if (_compatMeteorTimer >= 12f) { _compatMeteorTimer = 0f; CreatePassiveMateorite(); }

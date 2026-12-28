@@ -6,8 +6,7 @@ public class SuperStarfruit : LanternStarFruit
 
     protected override void OnUpdate()
     {
-        if (this.GetLightLevel() >= 4 && board.bigStarActiveCountDown <= 0f)
-            board.ActiveCreateMeteorite();
+        if (this.GetLightLevel() >= 4) board.TryCreateLumosMeteor();
     }
 
     protected override GameObject SetBullet(Vector3 origin, Vector2 direction, int bulletType, int damage)
