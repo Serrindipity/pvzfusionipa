@@ -12,6 +12,7 @@ public class BigStar : MonoBehaviour
     public float speedMutiplier;
     public int splitCount;          // 0: the default six stars
     public bool splitHoming;
+    public int splitBulletType;     // the projectile a split is made of
     public MixData.PlantType fromType = (MixData.PlantType)(-1);
 
     private Board billiardBoard;
@@ -76,7 +77,8 @@ public class BigStar : MonoBehaviour
         {
             var lawn = Board.Instance;
             if (lawn != null)
-                lawn.StartCoroutine(Burst(transform.position, splitCount, bulletDamage ?? 20, splitHoming, fromType));
+                lawn.StartCoroutine(Burst(transform.position, splitCount, splitBulletType, bulletDamage ?? 20, splitHoming,
+                    fromType));
         }
         else if (type == 6)
         {
@@ -99,8 +101,8 @@ public class BigStar : MonoBehaviour
     }
 
     // Spread over a few frames: creating them all at once stalls the game.
-    private static System.Collections.IEnumerator Burst(Vector2 origin, int count, int damage, bool homing,
-        MixData.PlantType source)
+    private static System.Collections.IEnumerator Burst(Vector2 origin, int count, int type, int damage,
+        bool homing, MixData.PlantType source)
     {
         const int PerFrame = 30;
         int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.y), 0, 5);
@@ -110,13 +112,13 @@ public class BigStar : MonoBehaviour
             float angle = i * 2f * Mathf.PI / count;
             var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             var go = homing
-                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, 48, -1, damage)   // homing star
-                : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction,
-                    39, damage);
+                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, type, -1, damage)
+                : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction, type, damage);
             if (go == null || !go.TryGetComponent<Bullet_star>(out var star)) continue;
             star.fromType = source;
             star.FreeAim = true;
-            if (homing) star.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
+            // Lumos stars fly outward before they turn; the Emperor's stars home from the start.
+            if (homing && star is Bullet_superStar) star.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
         }
     }
 

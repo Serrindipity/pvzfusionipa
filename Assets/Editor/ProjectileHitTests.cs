@@ -18,16 +18,22 @@ public class ProjectileHitTests
     };
 
     [UnityTest]
-    public IEnumerator StardropMeteorsSplitIntoOneHundredAndEightyStars()
+    public IEnumerator StarMeteorsSplitIntoOneHundredAndEightyStars()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         yield return new EnterPlayMode();
         PrepareBattle();
 
-        foreach (bool lumos in new[] { false, true })
+        var meteors = new (string name, int damage, Func<BigStar> create)[]
+        {
+            ("Timed Stardrop", 20, () => Board.Instance.CreateStardropMeteor(false)),
+            ("Lumos Stardrop", 40, () => Board.Instance.CreateStardropMeteor(true)),
+            ("Starfruit Emperor", 100, () => Board.Instance.CreateEmperorMeteor()),
+        };
+        foreach (var (name, damage, create) in meteors)
         {
             var scene = new Port41Round8BattleFixture();
-            var meteor = Board.Instance.CreateStardropMeteor(lumos);
+            var meteor = create();
             meteor.transform.position = Vector3.zero;
             meteor.Crash();
             for (int frame = 0; frame < 12; frame++) yield return null;
@@ -35,10 +41,10 @@ public class ProjectileHitTests
             int stars = 0;
             foreach (var star in Object.FindObjectsOfType<Bullet_star>())
             {
-                if (star.theBulletDamage == (lumos ? 40 : 20)) stars++;
+                if (star.theBulletDamage == damage) stars++;
                 Object.Destroy(star.gameObject);
             }
-            Assert.That(stars, Is.EqualTo(180), lumos ? "Lumos meteor" : "Timed meteor");
+            Assert.That(stars, Is.EqualTo(180), name);
             scene.Dispose();
             yield return null;
         }

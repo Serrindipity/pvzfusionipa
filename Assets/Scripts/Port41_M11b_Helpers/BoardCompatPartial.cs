@@ -299,6 +299,35 @@ public partial class Board : MonoBehaviour
         meteor.splitCount = 180;
         meteor.bulletDamage = lumos ? 40 : 20;
         meteor.splitHoming = lumos;
+        meteor.splitBulletType = lumos ? 48 : 39;   // homing Lumos star, plain star
+        return meteor;
+    }
+
+    private const float EmperorMeteorCooldown = 15f;
+    private float _emperorMeteorCountDown;
+
+    // Almanac: the Starfruit Emperor calls its meteor every 15 s: 1800, then 180 homing stars of 100.
+    private void EmperorMeteorUpdate(float dt)
+    {
+        if (Lawnf.GetPlantCount((int)PlantType.UltimateStar, this) == 0)
+        {
+            _emperorMeteorCountDown = 0f;
+            return;
+        }
+        if (_emperorMeteorCountDown <= 0f) _emperorMeteorCountDown = EmperorMeteorCooldown;
+        _emperorMeteorCountDown -= dt;
+        if (_emperorMeteorCountDown <= 0f) CreateEmperorMeteor();
+    }
+
+    public BigStar CreateEmperorMeteor()
+    {
+        var meteor = CreateActiveMateorite();
+        meteor.baseDamage = 1800;
+        meteor.fromType = PlantType.UltimateStar;
+        meteor.splitCount = 180;
+        meteor.bulletDamage = 100;
+        meteor.splitHoming = true;
+        meteor.splitBulletType = 49;                // Emperor's star
         return meteor;
     }
 
@@ -315,6 +344,7 @@ public partial class Board : MonoBehaviour
         if (bigStarActiveCountDown > 0f)
             bigStarActiveCountDown = Mathf.Max(0f, bigStarActiveCountDown - Time.deltaTime);
         StardropMeteorUpdate(Time.deltaTime);
+        EmperorMeteorUpdate(Time.deltaTime);
         if (!Lawnf.TravelAdvanced(1003)) return;
         _compatMeteorTimer += Time.deltaTime;
         if (_compatMeteorTimer >= 12f) { _compatMeteorTimer = 0f; CreatePassiveMateorite(); }
