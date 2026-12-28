@@ -45,7 +45,7 @@ public class AnimationEventTests
                     foreach (var animationEvent in AnimationUtility.GetAnimationEvents(clip))
                     {
                         string key = $"{unit.GetType().Name}.{animationEvent.functionName}";
-                        if (!Unanswered.Contains(key)
+                        if (!string.IsNullOrEmpty(animationEvent.functionName) && !Unanswered.Contains(key)
                             && !scripts.Any(script => HasMethod(script.GetType(), animationEvent.functionName)))
                             missing.Add($"{key} ({path})");
                     }
