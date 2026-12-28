@@ -21,6 +21,41 @@ public class StarNut : WallNut
         base.Start();
     }
 
+    private const int StarBullet = 39;
+    private const float MinVolleyInterval = 0.1f;
+    private static readonly Vector2[] VolleyDirections =
+    {
+        Vector2.up, Vector2.down, Vector2.left, new Vector2(0.866f, 0.5f), new Vector2(0.866f, -0.5f)
+    };
+    private float nextVolleyTime;
+
+    // Each bite releases five stars. The interval stops per-frame damage from flooding the lawn.
+    public override void TakeDamage(int damage)
+    {
+        if (damage > 0 && board != null && GameAPP.theGameStatus == 0 && Time.time >= nextVolleyTime)
+        {
+            nextVolleyTime = Time.time + MinVolleyInterval;
+            FireStars();
+        }
+        base.TakeDamage(damage);
+    }
+
+    private void FireStars()
+    {
+        Vector3 origin = TryGetComponent<Collider2D>(out var body) ? body.bounds.center : transform.position;
+        int dmg = attackDamage > 0 ? attackDamage : 20;
+        foreach (Vector2 direction in VolleyDirections)
+        {
+            GameObject shot = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, thePlantRow, direction, StarBullet, dmg, 7f);
+            if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
+            {
+                bullet.fromType = (MixData.PlantType)thePlantType;
+                bullet.parentPlant = gameObject;
+            }
+        }
+        GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
+    }
+
     protected virtual void SetBullet(Transform _transform, BulletMoveWay theMovingWay)
     {
         if (board == null || _transform == null) return;

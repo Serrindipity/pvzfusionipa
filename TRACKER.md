@@ -13,6 +13,7 @@
 | 5 | Starfruit stars fly in skewed directions (none straight left or down) | Fixed in code | Aim was measured from the plant's feet to each muzzle instead of read from the muzzle's rotation. Affected the starfruit family; Star Puff had its own wrong directions |
 | 6 | Star Puff does no damage to zombies in other lanes | Fixed in code | It fired the Firekelp projectile, which only hits its own lane. It now fires small stars |
 | 7 | Angled and vertical shots from other plants pass through zombies in other lanes | Fixed in code | Only star projectiles ignored the lane; swords and other projectiles sent off-lane did not |
+| 8 | Star Nut never fires stars when damaged | Fixed in code | Nothing called its shooting code |
 
 ## How the screen is filled
 
@@ -29,6 +30,7 @@ Possible rough edges to look for:
 
 ## Still to verify on the device
 
+- Star Nut fires five stars when a zombie bites it.
 - Starfruit plants shoot up, down, left, up-right and down-right.
 - Star Puff's mini-stars flash and damage zombies above, below and behind it.
 - Press and hold a plant in the Almanac to see its recipes (it was right-click only).
