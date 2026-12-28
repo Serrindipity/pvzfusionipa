@@ -1,23 +1,24 @@
 # Refactoring notes
 
-Larger changes that would make bugs easier to find. Each one comes from a problem hit while fixing things; see `TRACKER.md` for the fixes. None of these has been started.
+Larger changes that would make bugs easier to find. Each one comes from a problem hit while fixing things; see `TRACKER.md` for the fixes. Items 1 to 3 are done; the rest have not been started.
 
 ## Do first
 
-### 1. Run tests in CI, starting with a prefab check
+### 1. Run tests in CI, starting with a prefab check (done)
 Large value, medium effort.
 
 - **Problem:** there are 110 test files in `Assets/Editor`, and CI runs none of them. A build only proves the code compiles.
 - **What it cost:** all 25 star bullet prefabs were saved with `movingToCircle: 1`, so no star could hit. Nothing flagged it.
-- **Change:** add a `game-ci/unity-test-runner` step before the export. Add one test that instantiates every registered bullet, fires it at a zombie and asserts that health drops. Do the same later for plants and their animation events.
+- **Still open:** the 110 older test scripts still do not run, and plants and animation events are not checked.
+- **Change:** add a `game-ci/unity-test-runner` step (now `.github/workflows/checks.yml`). Add one test that instantiates every registered bullet, fires it at a zombie and asserts that health drops. Do the same later for plants and their animation events.
 
-### 2. Keep runtime state out of prefabs
+### 2. Keep runtime state out of prefabs (done)
 Large value, medium effort.
 
 - **Problem:** `Bullet` and its subclasses hold in-flight state (`movingToCircle`, `track`, `hasHitTarget`) in public fields, which Unity saves into prefabs. A value captured while the game was running becomes every new object's starting value.
 - **Change:** make state private or `[NonSerialized]` and set it in one reset method (`InitData`). Keep only tuning values serialized.
 
-### 3. Make a refused hit say why
+### 3. Make a refused hit say why (done)
 Medium value, small effort.
 
 - **Problem:** `CheckZombie` and `BulletHitFilter.CanHit*` just return when a hit is refused. A wrong lane, a wrong flag and an airborne target all look the same on screen.
