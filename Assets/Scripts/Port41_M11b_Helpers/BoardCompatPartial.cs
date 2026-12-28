@@ -234,15 +234,19 @@ public partial class Board : MonoBehaviour
         }
     }
 
+    // Left out of the original's random seed pool.
+    private static readonly HashSet<int> NeverRandomPlants = new HashSet<int>
+        { 1, 234, 250, 251, 252, 255, 912, 918, 1027, 1120, 1247 };
+
     private void InitSeedPool()
     {
         _compatSeedPool.Clear();
-        foreach (PlantType pt in System.Enum.GetValues(typeof(PlantType)))
+        // Only plants that have a prefab: the enum also lists internal and variant entries.
+        foreach (int id in GameAPP.plantPrefab.GetRegisteredIds())
         {
-            int id = (int)pt;
-            if (id < 0 || id > 1400) continue;
+            if (id > 1400 || NeverRandomPlants.Contains(id)) continue;
             if (TypeMgr.IsWaterPlant(id) && !IsPool) continue;
-            if (!Lawnf.IsUltiPlant(pt) || GameAPP.unlockMixPlant[id]) _compatSeedPool.Add(id);
+            if (!Lawnf.IsUltiPlant((PlantType)id) || GameAPP.unlockMixPlant[id]) _compatSeedPool.Add(id);
         }
     }
 
