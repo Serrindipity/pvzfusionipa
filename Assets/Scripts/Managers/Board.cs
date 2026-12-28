@@ -177,10 +177,33 @@ public partial class Board : MonoBehaviour
 		boardTag.isBigMap = layout.Columns > 10 || layout.Rows > 6 || layout.Type == SceneType.BigPool;
 		boardTag.freeCamera = layout.HorizontalPan;
 		boardTag.isTowerDefence = layout.Type == SceneType.ClassicTowerLawn || layout.Type == SceneType.ClassicTowerLawn2;
-		if (layout.IsPool)
-			theSun = 250;
-		else if (layout.IsNight)
-			theSun = 150;
+		ApplySceneStartingSun(layout);
+	}
+
+	// The starting sun each scene gets in the original's MapData_cs.SceneSettings.
+	private void ApplySceneStartingSun(GameLevel.Scene.BoardSceneLayout layout)
+	{
+		switch (layout.Type)
+		{
+			case SceneType.Pool:
+			case SceneType.SnowPool:
+			case SceneType.Roof:
+			case SceneType.Travel_roof:
+			case SceneType.Travel_roof_dusk:
+			case SceneType.Travel_roof_night:
+			case SceneType.Snow:
+			case SceneType.Snow_6:
+			case SceneType.ReversalPool:
+			case SceneType.BigPool:
+			case SceneType.Roof_Pool:
+			case SceneType.River:
+			case SceneType.LavaPool:
+				theSun = 300;
+				break;
+			default:
+				if (layout.IsNight) theSun = 150;
+				break;
+		}
 	}
 
 	internal SaveMgr.RoundCheckpoint entryTravelCheckpoint;

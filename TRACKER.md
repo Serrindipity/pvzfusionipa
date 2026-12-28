@@ -85,3 +85,5 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Chinese text no longer shows before the English (labels are translated as they are drawn; legacy UI text and picture text still wait for the periodic scan).
 - Added English almanac entries for the 20 plants that had none.
 - Vases, graves, craters and ladders now stand where the original puts them in the lane (they were too low).
+- Challenge levels now load the board the original gives them (about 80 were on the wrong one, mostly the 5-row day lawn). The Stardrop challenge is a 6-row foggy night pool again. Pool, roof and snow boards start with 300 sun. None of this has been played.
+- The angry newspaper shooter no longer speeds up by half.

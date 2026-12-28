@@ -95,12 +95,7 @@ public class PaperCherryZ : ArmorZombie
     {
         GameAPP.PlaySound(Random.Range(45, 47), 0.5f, 1f);
         isAngry = true;
-        if (theStatus != 1)
-        {
-            theStatus = 6;
-            theSpeed = Mathf.Max(theSpeed, 1.5f);
-        }
-        if (anim != null) anim.speed = Mathf.Max(anim.speed, 1.5f);
+        if (theStatus != 1) theStatus = 6;
     }
 
 	private void Angry()

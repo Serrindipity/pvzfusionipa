@@ -1544,87 +1544,7 @@ public class UIMgr : MonoBehaviour
 				return 0;
 			}
 		case 1:
-			switch (theLevelNumber)
-			{
-			case 3:
-			case 4:
-			case 18:
-			case 19:
-			case 20:
-			case 21:
-			case 22:
-			case 23:
-			case 24:
-			case 25:
-			case 26:
-			case 27:
-			case 28:
-			case 29:
-			case 82:
-				return 1;
-			case 36:
-			case (int)ChallengeLevel.BrickBall:
-			case (int)ChallengeLevel.BrickEndless:
-				return (int)global::SceneType.Night_6;
-			case (int)ChallengeLevel.BrickBall2:
-				return (int)global::SceneType.MidMap;
-			case (int)ChallengeLevel.BilliardBall:
-			case (int)ChallengeLevel.BilliardBall2:
-				return (int)global::SceneType.BilliardBallDay;
-			case (int)ChallengeLevel.BilliardBall3:
-				return (int)global::SceneType.BilliardBallMidDay;
-			case 5:
-			case 6:
-			case 32:
-			case 33:
-			case 34:
-			case 149:
-				return 2;
-			case 38:
-			case 39:
-				return 6;
-			case 57:
-			case 74:
-			case 75:
-				return (int)global::SceneType.NightPool;
-			case 87:
-			case 99:
-				return (int)global::SceneType.Roof;
-			case 128:
-			case 144:
-				return (int)global::SceneType.Snow;
-			case 137:
-				return (int)global::SceneType.River;
-			case 160:
-				return (int)global::SceneType.LavaBeach;
-			case 171:
-				return (int)global::SceneType.LavaPool;
-			case 172:
-				return (int)global::SceneType.PVPRandom;
-			case 47:
-			case 88:
-			case 105:
-				return (int)global::SceneType.SuperDay;
-			case 49:
-				return (int)global::SceneType.SuperPool;
-			case 40:
-			case 41:
-			case 72:
-			case 73:
-			case 84:
-			case 85:
-			case 113:
-			case 121:
-			case 130:
-			case 145:
-			case 159:
-			case 170:
-				return (int)global::SceneType.ShootingDay;
-			case 148:
-				return (int)global::SceneType.LongMap;
-			default:
-				return 0;
-			}
+			return (int)ChallengeScenes.For(theLevelNumber);
 		case 3:
 			switch (theLevelNumber)
 			{
@@ -1642,6 +1562,10 @@ public class UIMgr : MonoBehaviour
 			case 10:
 			case 19:
 				return (int)global::SceneType.NightPool;
+			case 11:
+				return (int)global::SceneType.SuperDay;
+			case 15:
+				return (int)global::SceneType.Day_6;
 			case 13:
 			case 14:
 			case 20:
