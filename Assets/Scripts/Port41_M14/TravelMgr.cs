@@ -655,6 +655,8 @@ public class TravelMgr : MonoBehaviour
         if (data == null) data = new TravelData();
         UpdateSynergies();
         RefreshHardening();
+        // Light is per board, so the lighting buff has to be laid on each new one.
+        if (data.advBuffs != null && data.advBuffs.Contains((AdvBuff)1018)) board.AddLightLevel(4);
         // A mid-round checkpoint already includes the investment income and refreshes.
         bool resumedInvest = data.Invest && data.temp_round == board.theCurrentSurvivalRound;
         var savedPoints = board.thePoints;

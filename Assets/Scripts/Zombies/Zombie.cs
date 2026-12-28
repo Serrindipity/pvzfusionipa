@@ -1066,7 +1066,14 @@ public partial class Zombie : MonoBehaviour
 
 	private void AttackZombie(Zombie zombie)
 	{
-		zombie.TakeDamage(4, theAttackDamage);
+		int damage = theAttackDamage;
+		// Travel buff 肉身成圣: mind-controlled zombies bite five times harder and take a fifth.
+		if (Lawnf.TravelAdvanced(1016))
+		{
+			if (isMindControlled) damage *= 5;
+			if (zombie.isMindControlled) damage /= 5;
+		}
+		zombie.TakeDamage(4, damage);
 		GameAPP.PlaySound(Random.Range(8, 10));
 	}
 
