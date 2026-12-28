@@ -91,12 +91,6 @@ public class Magnetshroom : Plant
         magnetLayer = LayerMask.GetMask("Zombie");
     }
 
-    protected override void FixedUpdate()
-    {
-        base.FixedUpdate();
-        if (anim != null && anim.speed <= 0f) anim.speed = 1f;
-    }
-
     protected virtual void SearchZombieWithIron()
     {
         if (this == null) return;

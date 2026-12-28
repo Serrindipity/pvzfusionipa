@@ -211,6 +211,17 @@ public partial class Zombie : MonoBehaviour
 		return x > rightEdge || x < leftEdge;
 	}
 
+	internal bool revived;
+
+	// Travel debuff 阴魂不散: one death in three brings the zombie back once, at full health.
+	private void TryRiseAgain()
+	{
+		if (revived || isMindControlled || !Lawnf.TravelDebuff(1005) || Random.Range(0, 3) != 1
+			|| CreateZombie.Instance == null) return;
+		var risen = CreateZombie.Instance.SetZombie(0, theZombieRow, theZombieType, transform.position.x, false);
+		if (risen != null && risen.TryGetComponent<Zombie>(out var zombie)) zombie.revived = true;
+	}
+
 	private void BleedOut()
 	{
 		if (theStatus == (int)InitZombieList.ZombieStatus.Dying && GameAPP.theGameStatus == 0)
@@ -300,6 +311,7 @@ public partial class Zombie : MonoBehaviour
 		ClearFreeze();
 		DieEvent();
 		onDeath?.Invoke(this);
+		if (reason == 0) TryRiseAgain();
 		EventManager.TriggerEvent(GameEvent.ZombieDeath, this);
 		if (HasBuff(EffectType.Ember)) EmberExplode();
 		if (!isMindControlled)
@@ -401,7 +413,7 @@ public partial class Zombie : MonoBehaviour
 		}
 		if (!damageAlreadyAdjusted)
 		{
-			if (theDamage > 0 && theDamageType != (int)DamageType.RealDamage)
+			if (theDamage > 0)
 			{
 				theDamage = Mathf.Max(1, Lawnf.ToInt(GetDamage(theDamage, (DamageType)theDamageType, fix, reportSource)));
 			}
@@ -555,8 +567,11 @@ public partial class Zombie : MonoBehaviour
 			}
 			BodyTakeDamage(num);
 			break;
-		case 6:
-			BodyTakeDamage(num);
+		case (int)DamageType.RealDamage:
+			// The full amount reaches both armors and the body.
+			if (theSecondArmor != null) SecondArmorTakeDamage(theDamage);
+			if (theFirstArmor != null) FirstArmorTakeDamage(theDamage);
+			BodyTakeDamage(theDamage);
 			break;
 		case (int)DamageType.Carred:
 		case 10:
@@ -584,6 +599,13 @@ public partial class Zombie : MonoBehaviour
 			{
 				SecondArmorTakeDamage(theDamage);
 			}
+			// Squash removes whatever it outweighs; leaders only take the damage.
+			if (!TypeMgr.IsLeaderZombie(theZombieType)
+				&& theHealth + (theFirstArmor != null ? theFirstArmorHealth : 0) < theDamage)
+			{
+				Die(2);
+				break;
+			}
 			if (theFirstArmor != null)
 			{
 				num = FirstArmorTakeDamage(num);
@@ -592,14 +614,7 @@ public partial class Zombie : MonoBehaviour
 					goto FinishDamage;
 				}
 			}
-			if (theHealth <= (float)num)
-			{
-				Die(2);
-			}
-			else
-			{
-				BodyTakeDamage(num);
-			}
+			BodyTakeDamage(num);
 			break;
 		default:
 			if (theSecondArmor != null)

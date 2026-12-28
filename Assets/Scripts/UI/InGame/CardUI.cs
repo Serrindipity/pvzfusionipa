@@ -51,6 +51,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 	private bool progressionApplied;
 	private bool greedyPriceApplied;
 	private bool investChallengePriceApplied;
+	private bool crisisPriceApplied;
 	private static readonly Color ExtraCardTint = new Color(0.72f, 0.72f, 0.72f, 1f);
 
 	public bool isPickUp;
@@ -113,6 +114,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		progressionApplied = false;
 		greedyPriceApplied = false;
 		investChallengePriceApplied = false;
+		crisisPriceApplied = false;
 		TryGetEvolutionStats(id, out theSeedCost, out fullCD);
 		if (GameLevel.LevelManager.TryGetLevelData(out var ld) && ld?.PlantCostOverrides != null && ld.PlantCostOverrides.TryGetValue(id, out int overrideCost))
 		{
@@ -296,6 +298,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		}
 		ApplyGreedyPrice();
 		ApplyInvestChallengePrice();
+		ApplyCrisisPrice();
 		if (CD >= oldCooldown) CD = fullCD;
 		else CD = Mathf.Min(CD, fullCD);
 	}
@@ -307,6 +310,15 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		greedyPriceApplied = true;
 		fullCD = CD = 0f;
 		theSeedCost = (int)System.Math.Min(int.MaxValue, (long)theSeedCost * 15);
+	}
+
+	// Travel debuff 经济危机 triples every plant card.
+	private void ApplyCrisisPrice()
+	{
+		if (crisisPriceApplied || !Lawnf.TravelDebuff(1010)) return;
+		crisisPriceApplied = true;
+		theSeedCost = (int)System.Math.Min(int.MaxValue, (long)theSeedCost * 3);
+		RefreshCost();
 	}
 
 	internal void ApplyInvestChallengePrice()

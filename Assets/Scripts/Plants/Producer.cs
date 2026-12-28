@@ -15,17 +15,16 @@ public class Producer : Plant
 	public override void ProducerUpdate()
 	{
 		bool classicSunflower = thePlantType == (int)MixData.PlantType.SunFlower;
-		if (classicSunflower && (thePlantHealth <= 0 || anim != null && anim.speed == 0f
-			|| TryGetComponent<HoverGardenPlant>(out _))) return;
+		// Frozen or stopped producers make nothing.
+		if (thePlantHealth <= 0 || anim != null && anim.speed == 0f
+			|| classicSunflower && TryGetComponent<HoverGardenPlant>(out _)) return;
 
 		thePlantProduceCountDown -= Time.deltaTime;
 		if (!(thePlantProduceCountDown < 0f))
 		{
 			return;
 		}
-		thePlantProduceCountDown = classicSunflower
-			? thePlantProduceInterval * Random.Range(0.95f, 1.05f)
-			: thePlantProduceInterval + Random.Range(-2, 3);
+		thePlantProduceCountDown = thePlantProduceInterval * Random.Range(0.95f, 1.05f);
 		foreach (Transform item in base.transform)
 		{
 			if (item.name == "Shadow")

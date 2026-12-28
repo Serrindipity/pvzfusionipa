@@ -187,6 +187,8 @@ public partial class CreatePlant : MonoBehaviour
 			{
 				if (GameLevel.LevelManager.TryGetLevelData(out var ld)) ld?.ReinforcePlant(component);
 				adventure?.ReinforcePlant(component);
+				if (Lawnf.TravelAdvanced((int)AdvBuff.强力打击))
+					component.ModifyDamage(PlantDamageAdder.TravelNormalBuff, 0.2f);
 			}
 			if (TravelRogueManager.IsLevel) TravelRogueManager.Instance?.ApplyCardToSpawnedPlant(component);
 			if (component is BigDoomNutBall roller)

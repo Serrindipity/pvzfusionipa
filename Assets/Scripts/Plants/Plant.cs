@@ -456,6 +456,7 @@ public partial class Plant : MonoBehaviour
 		}
 		int lostHealth = Mathf.Min(Mathf.Max(0, thePlantHealth), damage);
 		thePlantHealth -= damage;
+		ApplyPermanentWound(damage);
 		if (damage > 0)
 			EventManager.TriggerEvent(GameEvent.OnPlantInjured, this);
 		if (lostHealth <= 0 || board == null || board != Board.Instance) return;

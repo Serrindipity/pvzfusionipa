@@ -132,8 +132,20 @@ public partial class Plant : MonoBehaviour
     protected virtual void DecreaseHealth(int value)
     {
         thePlantHealth = Mathf.Max(0, thePlantHealth - Mathf.Max(0, value));
+        ApplyPermanentWound(value);
         UpdateText();
         if (thePlantHealth <= 0) Die(0);
+    }
+
+    // Travel debuff 永久创伤: each hit also lowers maximum health, down to 40% of the plant's own.
+    private void ApplyPermanentWound(int damage)
+    {
+        if (damage <= 0 || !Lawnf.TravelDebuff(1009)) return;
+        var prefab = GameAPP.plantPrefab[thePlantType];
+        if (prefab == null || !prefab.TryGetComponent<Plant>(out var fresh) || fresh.thePlantMaxHealth <= 0) return;
+        float floor = fresh.thePlantMaxHealth * 0.4f;
+        if (thePlantHealth <= floor) return;
+        thePlantMaxHealth = (int)Mathf.Max(floor, thePlantMaxHealth - Mathf.Max(10, damage) * 0.1f);
     }
 
     private bool FindPineFunrce()
