@@ -63,6 +63,8 @@ public partial class CreatePlant : MonoBehaviour
                 reason = "究极黑曜石辣椒数量已达上限";
             else if (GameAPP.theBoardType == 1 && GameAPP.theBoardLevel is 29 or 82 && !TypeMgr.IsPuff(seed))
                 reason = "只能融合小喷菇！";
+            else if (board.boardTag.isShooting)
+                reason = "这一关不能融合！";
             else if (GameAPP.theBoardType == 1
                 && GameAPP.theBoardLevel is 40 or 41 or 72 or 73 or 84 or 85 or 88 or 104 or 113 or 121 or 130 or 131 or 159 or 170 or 188)
                 reason = "这一关不能融合！";

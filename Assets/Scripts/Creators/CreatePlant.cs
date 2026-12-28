@@ -367,12 +367,9 @@ public partial class CreatePlant : MonoBehaviour
 			{
 				continue;
 			}
+			// A blocked recipe may still leave a valid one with another plant in the cell.
 			if (MixFail(theBoxColumn, theBoxRow, (PlantType)num))
-			{
-				if (randomMix)
-					continue;
-				return null;
-			}
+				continue;
 			if (randomMix && MixData.TryGetRandomMix(thePlantType, theSeedType, out int randomResult))
 			{
 				var randomPrefab = GameAPP.plantPrefab[randomResult];
@@ -422,7 +419,7 @@ public partial class CreatePlant : MonoBehaviour
                     digestivePumpkin.supplyTimer = 5f;
 				component3.firstFusionParent = thePlantType;
 				component3.secondFusionParent = theSeedType;
-				if (component3.thePlantType != 1002 && component3.thePlantType != 1040)
+				if (!NoIngredientEffect.Contains(component3.thePlantType))
 				{
 					MixEvent(theSeedType, gameObject2, theBoxRow);
 				}
@@ -732,90 +729,28 @@ public partial class CreatePlant : MonoBehaviour
 		}
 	}
 
+	// Recipes opened by clearing a challenge. Each may also be used inside the challenge that teaches it.
+	// The older challenges have one level per recipe here; their follow-up levels have no buttons.
+	private static readonly Dictionary<int, (int level, int levels)> RecipeChallenges = new()
+	{
+		{ 1005, (7, 3) }, { 1013, (10, 3) }, { 1026, (19, 3) }, { 1046, (22, 3) },
+		{ 1052, (31, 1) }, { 1066, (32, 1) }, { 1104, (54, 1) }, { 1110, (55, 1) },
+		{ 1126, (74, 1) }, { 1148, (75, 1) }, { 1220, (128, 1) },
+	};
+
+	// Results that do not set off their added ingredient's burst.
+	private static readonly HashSet<int> NoIngredientEffect = new()
+	{
+		928, 1002, 1040, 1198, 1308, 1317, 1325, 1327, 1332, 1336, 1364, 1367,
+	};
+
 	private bool Lim(int theSeedType)
 	{
-		// The challenge menu has one level per recipe (7, 10, 19, 22); the old follow-up
-		// levels (8-9, 11-12, 20-21, 23-24) have no buttons, so they must not be required.
-		switch (theSeedType)
-		{
-		case 1005:
-			if (GameAPP.theBoardType == 1)
-			{
-				int theBoardLevel = GameAPP.theBoardLevel;
-				if ((uint)(theBoardLevel - 7) <= 2u)
-				{
-					return false;
-				}
-			}
-			if (!GameAPP.clgLevelCompleted[7])
-			{
-				return true;
-			}
-			break;
-		case 1013:
-			if (GameAPP.theBoardType == 1)
-			{
-				int theBoardLevel = GameAPP.theBoardLevel;
-				if ((uint)(theBoardLevel - 10) <= 2u)
-				{
-					return false;
-				}
-			}
-			if (!GameAPP.clgLevelCompleted[10])
-			{
-				return true;
-			}
-			break;
-		case 1026:
-			if (GameAPP.theBoardType == 1)
-			{
-				int theBoardLevel = GameAPP.theBoardLevel;
-				if ((uint)(theBoardLevel - 19) <= 2u)
-				{
-					return false;
-				}
-			}
-			if (!GameAPP.clgLevelCompleted[19])
-			{
-				return true;
-			}
-			break;
-		case 1046:
-			if (GameAPP.theBoardType == 1)
-			{
-				int theBoardLevel = GameAPP.theBoardLevel;
-				if ((uint)(theBoardLevel - 22) <= 2u)
-				{
-					return false;
-				}
-			}
-			if (!GameAPP.clgLevelCompleted[22])
-			{
-				return true;
-			}
-			break;
-		case 1052:
-			if (GameAPP.theBoardType == 1 && GameAPP.theBoardLevel == 31)
-			{
-				return false;
-			}
-			if (!GameAPP.clgLevelCompleted[31])
-			{
-				return true;
-			}
-			break;
-		case 1066:
-			if (GameAPP.theBoardType == 1 && GameAPP.theBoardLevel == 32)
-			{
-				return false;
-			}
-			if (!GameAPP.clgLevelCompleted[32])
-			{
-				return true;
-			}
-			break;
-		}
-		return false;
+		if (!RecipeChallenges.TryGetValue(theSeedType, out var challenge)) return false;
+		if (GameAPP.theBoardType == 1 && GameAPP.theBoardLevel >= challenge.level
+			&& GameAPP.theBoardLevel < challenge.level + challenge.levels)
+			return false;
+		return !GameAPP.clgLevelCompleted[challenge.level];
 	}
 
 	internal bool LimTravel(int theSeedType) => LimTravelWithMessage(theSeedType, true);
@@ -872,7 +807,7 @@ public partial class CreatePlant : MonoBehaviour
 		};
 		int buff = theSeedType switch
 		{
-			917 => 4, 923 => 14, 929 => 11, 930 => 2, 931 => 6, 938 => 18,
+			917 => 0, 923 => 14, 929 => 11, 930 => 2, 931 => 6, 938 => 18,
 			961 => 25, 962 => 8, 963 or 969 => 7001, 965 => 31, 968 => 5,
 			971 or 972 => 7000, 973 => 17, 974 => 26, 975 => 22, 978 => 32,
 			982 => 21, 983 => 28, 987 or 988 => 7003, 995 => 38,

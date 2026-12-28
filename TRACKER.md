@@ -72,3 +72,4 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Still open from that audit: Magnet-shroom takes the wrong armor (legacy and newer prefabs number armor differently); producers other than Sunflower keep producing while frozen.
 - Combat fixes from the original (not yet played): headless zombies still stop shots and bleed out at the original rate; ground attacks skip balloons, diggers and submerged zombies; Threepeater side peas stay in their lane and no longer pop balloons; rear peas pass screen doors; Magnet-shroom no longer takes newspapers.
 - Still open: buttered zombies show no butter; true damage skips armor; Squash can instant-kill leader zombies.
+- Fusion rules from the original (not yet played): Super Star, Pumpkin, Melon, Umbrella and Spruce need their challenge cleared; the HypnoQueen buff unlocks HypnoQueen; some results no longer set off the added plant's burst; shooting levels refuse fusion.
