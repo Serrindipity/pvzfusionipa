@@ -124,6 +124,8 @@ public class InGameUI : BaseMenu
     private float timer;
     private UIButton nextWaveButton;
     private UIButton autoNextWaveButton;
+    private string autoNextWaveLabel;
+    private UIButton lastStandButton;
     internal UIButton BulletDamageButton { get; private set; }
     internal UIButton TrackingButton { get; private set; }
     private TextMeshProUGUI autoNextWaveButtonText;
@@ -272,8 +274,8 @@ public class InGameUI : BaseMenu
     }
     private void OnAutoNextWaveButtonClick(UIButton button)
     {
-        if (board != null && board.IsMaLiangBoard && board.theWave <= board.theMaxWave * .5f)
-            board.AutoMaLiangWave = !board.AutoMaLiangWave;
+        if (board != null && board.HasNextWaveControls && board.theWave <= board.theMaxWave * .5f)
+            board.AutoNextWave = !board.AutoNextWave;
         UpdateNextWaveButtons();
     }
     public void OnCameraScaleButtonClick()
@@ -343,7 +345,7 @@ public class InGameUI : BaseMenu
     }
     private void OnNextWaveButtonClick(UIButton button)
     {
-        if (board != null && GameAPP.theGameStatus == 0 && (!board.IsMaLiangBoard || board.CanStartMaLiangWave))
+        if (board != null && board.CanStartNextWave)
             board.newZombieWaveCountDown = 0.01f;
     }
     public void OnShowPlantHealthButtonClick()
@@ -490,11 +492,33 @@ public class InGameUI : BaseMenu
         return true;
     }
 
-            private void UpdateNextWaveButtons()
+    private void UpdateNextWaveButtons()
     {
-        if (nextWaveButton != null)
-            nextWaveButton.gameObject.SetActive(GameAPP.theGameStatus == 0 && board != null && board.theWave < board.theMaxWave
-                && (!board.IsMaLiangBoard || board.CanStartMaLiangWave));
+        if (board == null) return;
+        bool playing = GameAPP.theGameStatus == 0;
+
+        if (lastStandButton == null && board.CanEndLastStandRest)
+        {
+            lastStandButton = CreateLeftButton("开始战斗", _ => board.EndLastStandRest());
+            GetComponent<InGameUIMgr>()?.RefreshLayoutImmediate();
+        }
+        if (lastStandButton != null) lastStandButton.gameObject.SetActive(board.CanEndLastStandRest);
+
+        if (!board.HasNextWaveControls) return;
+        if (nextWaveButton == null && playing)
+        {
+            nextWaveButton = CreateLeftButton("下一波", OnNextWaveButtonClick);
+            autoNextWaveButton = CreateLeftButton("自动下一波\n已关闭", OnAutoNextWaveButtonClick);
+            autoNextWaveButtonText = autoNextWaveButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            GetComponent<InGameUIMgr>()?.RefreshLayoutImmediate();
+        }
+        if (nextWaveButton == null) return;
+        nextWaveButton.gameObject.SetActive(board.CanStartNextWave);
+        // Past half way the waves always follow on by themselves.
+        bool forced = board.theWave > board.theMaxWave * .5f;
+        autoNextWaveButton.gameObject.SetActive(playing);
+        string label = board.AutoNextWave || forced ? "自动下一波\n已开启" : "自动下一波\n已关闭";
+        if (label != autoNextWaveLabel && autoNextWaveButtonText != null)
+            autoNextWaveButtonText.text = autoNextWaveLabel = label;
     }
 }
-

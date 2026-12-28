@@ -10,7 +10,7 @@ public partial class Board : MonoBehaviour
     internal int ActiveBigDrownProjectiles { get; set; }
     private float _compatMeteorTimer;
     private float _compatSeedRainTimer;
-    private float _compatPresentTimer;
+    private float _compatPresentTimer = 57f; // The first box arrives after 3 seconds.
     private float _compatRandomMixTimer;
     private readonly List<int> _compatSeedPool = new List<int>();
     [System.Serializable]

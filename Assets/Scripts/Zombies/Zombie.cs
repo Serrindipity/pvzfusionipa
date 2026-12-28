@@ -137,6 +137,7 @@ public partial class Zombie : MonoBehaviour
 		if (damageCalculator == null)
 		{
 			damageCalculator = new Game.Damage.DamageCalculator();
+			damageCalculator.InitCalculator(this);
 		}
 		return damageCalculator;
 	}
@@ -388,7 +389,7 @@ public partial class Zombie : MonoBehaviour
 		damageReportSource = (MixData.PlantType)(-1);
 		damageIsFixed = false;
 		if (IsAwaitingVisibleEntrance) return;
-		if (damageCalculator != null && damageCalculator.Calculators.Count > 0 && theDamage > 0)
+		if (theDamage > 0 && EnsureDamageCalculator().Calculators.Count > 0)
 		{
 			var dmgCtx = new Game.Damage.DamageContext
 			{

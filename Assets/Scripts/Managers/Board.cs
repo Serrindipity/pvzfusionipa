@@ -104,10 +104,12 @@ public partial class Board : MonoBehaviour
 
 	public float lastRandomBuffTime;
 	private int nextMaLiangWaveReady = -1;
-	internal bool AutoMaLiangWave { get; set; }
+	internal bool AutoNextWave { get; set; }
+	/// <summary>Super Random boards let the player call waves early.</summary>
+	internal bool HasNextWaveControls => boardTag.isSuperRandom || IsMaLiangBoard;
 	internal bool IsMaLiangBoard => GameAPP.theBoardType == (int)LevelType.Challenge
 		&& GameAPP.theBoardLevel == (int)ChallengeLevel.MaLiang;
-	internal bool CanStartMaLiangWave => nextMaLiangWaveReady == theWave && theWave > 0 && theWave < theMaxWave
+	internal bool CanStartNextWave => nextMaLiangWaveReady == theWave && theWave > 0 && theWave < theMaxWave
 		&& GameAPP.theGameStatus == 0 && !over && Time.timeScale > 0f && newZombieWaveCountDown > 0f
 		&& !isHugeWave && !eventWaveCountdownPaused && !boardTag.disableSummonZombie && iceDoomFreezeTime <= 0f;
 
@@ -743,6 +745,7 @@ public partial class Board : MonoBehaviour
 			{
 				NewZombieUpdate();
 			}
+			LastStandUpdate();
 			return;
 		}
 		iceDoomFreezeTime -= Time.deltaTime;
@@ -843,7 +846,7 @@ public partial class Board : MonoBehaviour
 				if (boardTag.isHammerZombie && theWave % 5 == 0) SupplyGrave();
 			}
 		}
-		if (superRandom && (AutoMaLiangWave || theWave > theMaxWave * 0.5f) && CanStartMaLiangWave)
+		if (superRandom && (AutoNextWave || theWave > theMaxWave * 0.5f) && CanStartNextWave)
 			newZombieWaveCountDown = -1f;
 		if (!(newZombieWaveCountDown < 0f))
 		{
@@ -902,6 +905,9 @@ public partial class Board : MonoBehaviour
 			GameObject obj2 = Object.Instantiate(gameObject2);
 			obj2.name = gameObject2.name;
 			obj2.transform.SetParent(base.transform);
+			// Every grave on the lawn joins the final wave.
+			foreach (var grave in GetComponentsInChildren<Grave>())
+				grave.SetZombie();
 		}
 		if (theWave % 10 == 0)
 		{
@@ -974,6 +980,7 @@ public partial class Board : MonoBehaviour
 		EventManager.TriggerEvent(GameEvent.SpawnOver);
 		if (TravelRogueManager.IsLevel) TravelRogueManager.Instance?.OnWaveStarted();
 		newZombieWaveCountDown = awaitingGrave ? 3f : nextZombieWaveCountDown;
+		BeginLastStandRestAfterFlag();
 	}
 
 	private void SpawnExtendedWaveZombies()

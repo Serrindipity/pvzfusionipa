@@ -178,6 +178,7 @@ public partial class Board
         bool greedyPurchase = purchase != null && Mouse.Instance?.theCardOnMouse == purchase
             && count == purchase.theSeedCost && Lawnf.TravelAdvanced(AdvBuff.Curse_贪婪诅咒);
         float multiplier = Lawnf.TravelDebuff(37) ? 1.5f : 1f;
+        if (AdvantureConfig.data?.CheckTalent((TalentType)37) == true) multiplier *= 0.9f;
         void Debit(float price)
         {
             int amount = (int)(price * multiplier);
@@ -198,7 +199,7 @@ public partial class Board
         return BoxType.Grass;
     }
 
-    public float thePoints;
+    public float thePoints = 500f;
 
     public int enermyCount
     {
@@ -326,6 +327,8 @@ public partial class Board
     {
         float amount = count * (sunEfficiency <= 0f ? 1f : sunEfficiency);
         if (boardTag.lessSun) amount *= 0.5f;
+        if (GameAPP.theBoardType == (int)LevelType.SkinLevel) amount *= 2f;
+        if (Lawnf.TravelCurse()) amount *= 4f;
         if (AdvantureConfig.data?.CheckTalent((TalentType)14) == true) amount += 5f;
         int next = theSun + (int)amount;
         int cap = Lawnf.TravelAdvanced(1012) ? maxSun * 2 : maxSun;
@@ -341,8 +344,7 @@ public partial class Board
                 }
             }
         }
-        int limit = allowOverMax ? 9999999 : cap;
-        theSun = Mathf.Clamp(next, 0, Mathf.Max(0, limit));
+        theSun = Mathf.Clamp(next, 0, Mathf.Max(0, cap));
         if (amount > 0f) OnGetSun();
     }
 
