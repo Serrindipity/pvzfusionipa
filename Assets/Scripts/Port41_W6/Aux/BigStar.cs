@@ -122,7 +122,7 @@ public class BigStar : MonoBehaviour
     {
         const int PerFrame = 30;
         bool lumos = bulletType == 48, emperor = bulletType == 49;
-        int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.y), 0, 5);
+        int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.x, origin.y), 0, 5);
         for (int i = 0; i < StarsPerSplit; i++)
         {
             if (i > 0 && i % PerFrame == 0) yield return null;

@@ -156,7 +156,7 @@ namespace NewPVZ
         public Grid GetGridFromPosition(Vector3 worldPosition)
         {
             int col = GetColumnFromX(worldPosition.x);
-            int row = GetRowFromY(worldPosition.y);
+            int row = GetRowFromY(worldPosition.x, worldPosition.y);
             if (!ContainsGrid(col, row)) return null;
             return GameAPP.levelManager?.CurrentBoard?.grids?[col, row];
         }
@@ -193,7 +193,7 @@ namespace NewPVZ
 
             Vector3 hitPoint = ray.GetPoint(enter);
             int col = GetColumnFromX(hitPoint.x);
-            int row = GetRowFromY(hitPoint.y);
+            int row = GetRowFromY(hitPoint.x, hitPoint.y);
             if (!ContainsGrid(col, row))
                 return false;
 

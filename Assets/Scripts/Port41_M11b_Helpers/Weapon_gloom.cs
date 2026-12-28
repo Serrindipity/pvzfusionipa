@@ -17,7 +17,7 @@ public class Weapon_gloom : PlayerWeapon
         }
         if (ParticleManager.Instance != null)
         {
-            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(origin.y) : 2;
+            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(origin.x, origin.y) : 2;
             ParticleManager.Instance.SetParticle(ParticleType.Gloom, origin, row);
         }
         GameAPP.PlaySound((int)SoundType.Fume, 0.5f, 1.0f);

@@ -92,7 +92,7 @@ public class ConnectPortal : MonoBehaviour
         var go = new GameObject("ConnectPortal");
         go.transform.position = new Vector3(center.x, center.y, 0f);
         var portal = go.AddComponent<ConnectPortal>();
-        float ly = Mouse.Instance != null ? Mouse.Instance.GetLandY(center.x, Mouse.Instance.GetRowFromY(center.y)) : center.y;
+        float ly = Mouse.Instance != null ? Mouse.Instance.GetLandY(center.x, Mouse.Instance.GetRowFromY(center.x, center.y)) : center.y;
         go.transform.position = new Vector3(center.x, ly, 0f);
         return portal;
     }
@@ -153,7 +153,7 @@ public class ConnectPortal : MonoBehaviour
         if (dying) return;
         dying = true;
         await UniTask.Yield();
-        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(transform.position.y) : 2;
+        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(transform.position.x, transform.position.y) : 2;
         if (Board.Instance != null)
             new BoardAction(Board.Instance).CreateCherryExplode(transform.position, row, damage: damage);
         for (int i = 0; i < balls.Count; i++)

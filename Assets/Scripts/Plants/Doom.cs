@@ -116,7 +116,7 @@ public class Doom : MonoBehaviour
 		if (b == null) return null;
 		bool isIce = doomType == DoomType.IceDoom || doomType == DoomType.IceDoom_big;
 		bool isBig = doomType == DoomType.Nuclear || doomType == DoomType.Nuclear2 || doomType == DoomType.Fire_big || doomType == DoomType.Portal_big || doomType == DoomType.IceDoom_big;
-		int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.y) : 2;
+		int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.x, position.y) : 2;
 		if (sprit)
 		{
 			ShowProjectileParticle(isIce ? (int)ParticleType.IceDoom : (int)ParticleType.Doom,

@@ -15,7 +15,7 @@ public class Weapon_doom : PlayerWeapon
         while (restCount > 0)
         {
             restCount--;
-            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.y) : 2;
+            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.x, pos.y) : 2;
             int dmg = Mathf.Max(AttackDamage * 6, 300);
             if (Board.Instance != null)
                 new BoardAction(Board.Instance).SetSmallDoom(pos + Vector3.right * (2f + (shootCount - restCount) * 0.8f), row, Team.Player, dmg);

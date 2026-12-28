@@ -45,7 +45,7 @@ public class UltimateSpring : MelonFume
     public void AnimShootByMouse()
     {
         if (board == null || Mouse.Instance == null) return;
-        int row = Mouse.Instance.GetRowFromY(cannonTarget.y);
+        int row = Mouse.Instance.GetRowFromY(cannonTarget.x, cannonTarget.y);
         Vector3 origin = (transform.Find("Shoot") ?? transform).position;
         var shot = Port41BulletHelper.SpawnLobbedBullet(origin.x, origin.y, row, null,
             GetBulletType(), attackDamage, 1.6f, flightTime);

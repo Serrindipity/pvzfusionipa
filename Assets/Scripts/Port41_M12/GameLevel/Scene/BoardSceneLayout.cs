@@ -7,7 +7,12 @@ namespace GameLevel.Scene
     public sealed class BoardSceneLayout
     {
         internal const float StandardGrassTop = 3.70f;
-        internal const float RoofTop = 4f;
+        // The original's roof: flat to the right of RoofPivot, falling away to the left of it.
+        internal const float RoofPivot = 1.5f;
+        internal const float RoofSlope = 0.22f;
+        private const float RoofTopAboveFeet = 1.7f;
+        private const float RoofSlopeTopAboveFeet = 1.2f;
+        private const float RoofSlopeRowStep = 1.4f;
 
         private readonly BoxType[,] terrain;
         private readonly float[] rowCenters;
@@ -129,16 +134,16 @@ namespace GameLevel.Scene
 
             // The roof painting has a flat right section and a separate slope
             // on the left. Actor feet continue to follow the authored floor.
-            if (x > 1.5f)
+            if (x > RoofPivot)
             {
-                top = RoofTop;
-                step = 1.45f;
+                top = rowCenters[0] + RoofTopAboveFeet;
+                return;
             }
-            else
-            {
-                top = 1.6f + 0.22f * x + 0.5f;
-                step = 1.4f;
-            }
+
+            // On the slope the original counts row 0 as everything above this line, one
+            // row higher than the flat section's formula would give.
+            if (Rows == 6) step = RoofSlopeRowStep;
+            top = rowCenters[0] + RoofSlopeTopAboveFeet + x * RoofSlope;
         }
 
         internal int LegacyTileAt(int column, int row) =>

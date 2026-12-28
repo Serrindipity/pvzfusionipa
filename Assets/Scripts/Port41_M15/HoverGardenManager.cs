@@ -670,7 +670,7 @@ public class HoverGardenManager : MonoBehaviour
         if (layout != null)
             return layout.TryWorldToCell(world, out column, out row) && IsOpenCell(column, row);
         column = Lawnf.GetColumnFromX(world.x);
-        row = Lawnf.GetRowFromY(world.y);
+        row = Lawnf.GetRowFromY(world.x, world.y);
         return IsOpenCell(column, row);
     }
     private void ChangeDockPage(int delta)

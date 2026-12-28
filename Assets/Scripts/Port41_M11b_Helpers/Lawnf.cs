@@ -99,6 +99,7 @@ public static class Lawnf
     public static float GetBoxXFromColumn(int col) => Mouse.Instance != null ? Mouse.Instance.GetBoxXFromColumn(col) : (-5.5f + col * 1.35f);
     public static float GetBoxYFromRow(int row) => Mouse.Instance != null ? Mouse.Instance.GetBoxYFromRow(row) : (2.6f - row * 1.4f);
     public static int GetColumnFromX(float x) => Mouse.Instance != null ? Mouse.Instance.GetColumnFromX(x) : Mathf.Clamp(Mathf.RoundToInt((x + 5.5f) / 1.35f), 0, 8);
+    public static int GetRowFromY(float x, float y) => Mouse.Instance != null ? Mouse.Instance.GetRowFromY(x, y) : GetRowFromY(y);
     public static int GetRowFromY(float y) => Mouse.Instance != null ? Mouse.Instance.GetRowFromY(y) : Mathf.Clamp(Mathf.RoundToInt((2.6f - y) / 1.4f), 0, 5);
 
     public static List<Plant> Get1x1Plants(int col, int row)

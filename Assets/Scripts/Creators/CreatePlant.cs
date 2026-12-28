@@ -107,10 +107,7 @@ public partial class CreatePlant : MonoBehaviour
 			x = customX;
 		}
 		float num = board.SceneLayout?.HeightAtX(theRow, x) ?? Mouse.Instance.GetBoxYFromRow(theRow);
-		if (!layers.isPot && !layers.isFly && GetPot(theColumn, theRow))
-		{
-			num += 0.25f;
-		}
+		num += PlantHeightAdjustment(theColumn, theRow, theSeedType, layers.isPot);
 		Vector2 vector = new Vector2(x, num);
 		if (puffV != default(Vector2))
 		{
@@ -566,6 +563,19 @@ public partial class CreatePlant : MonoBehaviour
 			break;
 		}
 		return result;
+	}
+
+	// How far above or below the lawn a unit sits in its cell, as in the original.
+	private float PlantHeightAdjustment(int column, int row, int seedType, bool isPot)
+	{
+		float height = 0f;
+		if (board.boardTag.isRoof && column < 5 && TypeMgr.DoubleBoxPlants((PlantType)seedType))
+			height += 0.1f;
+		if (isPot)
+			height -= 0.3f; // A pot stands on the ground rather than floating at plant height.
+		else if (seedType != 251 && GetPot(column, row))
+			height += 0.1f;
+		return height;
 	}
 
 	public bool GetPot(int column, int row)

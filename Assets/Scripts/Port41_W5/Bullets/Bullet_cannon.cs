@@ -261,7 +261,7 @@ public class Bullet_cannon : Bullet
             if (cherry)
             {
                 Vector2 position = (Vector2)center + new Vector2(Random.Range(-2f, 2f), 0.5f + Random.Range(-2f, 2f));
-                int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.y) : impactRow;
+                int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.x, position.y) : impactRow;
                 field.boardAction.CreateCherryExplode(position, row, damage: damage, fromType: (int)source);
                 return;
             }

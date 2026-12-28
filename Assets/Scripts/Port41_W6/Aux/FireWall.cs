@@ -34,7 +34,7 @@ public class FireWall : MonoBehaviour
 
         Board owner = plant != null ? plant.board : Board.Instance;
         Vector2 position = transform.position;
-        int row = owner?.SceneLayout?.NearestRow(position) ?? Lawnf.GetRowFromY(position.y);
+        int row = owner?.SceneLayout?.NearestRow(position) ?? Lawnf.GetRowFromY(position.x, position.y);
         fireRenderer.sortingLayerName = $"particle{owner?.VisualRow(row) ?? row}";
     }
 

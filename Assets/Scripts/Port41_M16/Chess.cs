@@ -57,7 +57,7 @@ public class Chess : MonoBehaviour
     public Plant plant;
 
     public int Column => plant != null ? plant.thePlantColumn : Lawnf.GetColumnFromX(transform.position.x);
-    public int Row => plant != null ? plant.thePlantRow : Lawnf.GetRowFromY(transform.position.y);
+    public int Row => plant != null ? plant.thePlantRow : Lawnf.GetRowFromY(transform.position.x, transform.position.y);
 
     public Chess()
     {

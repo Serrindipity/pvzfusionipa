@@ -52,7 +52,7 @@ public class BigSword : MonoBehaviour
 
         if (TryGetComponent<SortingGroup>(out var sorting))
         {
-            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(targetPosition.y) : (plant != null ? plant.thePlantRow : 0);
+            int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(targetPosition.x, targetPosition.y) : (plant != null ? plant.thePlantRow : 0);
             sorting.sortingLayerName = $"bullet{row}";
         }
     }

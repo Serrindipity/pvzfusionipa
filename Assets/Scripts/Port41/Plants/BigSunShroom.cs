@@ -83,7 +83,7 @@ internal sealed class BigSunShroomSunRouter : MonoBehaviour
 
             Vector2 position = drop.transform.position;
             int column = board.SceneLayout?.NearestColumn(position.x) ?? Lawnf.GetColumnFromX(position.x);
-            int row = board.SceneLayout?.NearestRow(position) ?? Lawnf.GetRowFromY(position.y);
+            int row = board.SceneLayout?.NearestRow(position) ?? Lawnf.GetRowFromY(position.x, position.y);
             BigSunShroom collector = null;
             foreach (Plant plant in Lawnf.GetRangePlants(column, row, 2, 2))
                 if (plant is BigSunShroom shroom && shroom.board == board && shroom.thePlantHealth > 0)

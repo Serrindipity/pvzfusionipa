@@ -162,6 +162,13 @@ namespace GameLevel.Scene
                 break;
             }
 
+            // Roof scenes without a tilted floor object still have the painted slope.
+            if (roof && slope == 0f)
+            {
+                slope = BoardSceneLayout.RoofSlope;
+                roofPivot = BoardSceneLayout.RoofPivot;
+            }
+
             var terrain = new BoxType[columns, rows];
             for (int col = 0; col < columns; col++)
                 for (int row = 0; row < rows; row++)

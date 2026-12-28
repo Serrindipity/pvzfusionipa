@@ -226,7 +226,7 @@ public class UltimateMagnet : LanternMagnet
                 Vector2 position = Vector2.MoveTowards(projectile.position, shot.destination, ProjectileSpeed * dt);
                 projectile.position = new Vector3(position.x, position.y, projectile.position.z);
                 if ((position - shot.destination).sqrMagnitude >= .25f) continue;
-                int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.y) : thePlantRow;
+                int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.x, position.y) : thePlantRow;
                 board.boardAction.CreateCherryExplode(position, Mathf.Clamp(row, 0, board.roadNum - 1),
                     CherryBombType.BulletAll, shot.damage, thePlantType);
                 Destroy(shot.item.gameObject);

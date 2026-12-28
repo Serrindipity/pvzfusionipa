@@ -100,7 +100,7 @@ public class PlayerWeapon : MonoBehaviour, IDamageMaker
         bool puff = theWeaponType == PlayerWeaponType.Puff;
         int projectile = star ? 49 : puff ? 14 : 3;
         Vector3 origin = transform.position;
-        int row = Lawnf.GetRowFromY(origin.y);
+        int row = Lawnf.GetRowFromY(origin.x, origin.y);
         for (int i = 0; i < Mathf.Max(1, shootCount); i++)
         {
             float angle = star ? 360f * i / shootCount : (i - (shootCount - 1) * 0.5f) * (puff ? 10f : 12f);
@@ -141,7 +141,7 @@ public class PlayerWeapon : MonoBehaviour, IDamageMaker
     protected virtual void Shoot()
     {
         Vector3 pos = transform.position;
-        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.y) : 2;
+        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.x, pos.y) : 2;
         Port41BulletHelper.SpawnBullet(pos.x, pos.y, Mathf.Clamp(row, 0, 5), GetBulletType(), 0, AttackDamage);
         GameAPP.PlaySound(Random.Range(3, 5));
     }

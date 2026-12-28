@@ -5,7 +5,7 @@ public class Weapon_pea : PlayerWeapon
     protected override void Shoot()
     {
         Vector3 pos = player != null && player.center != null ? player.center.position : transform.position;
-        int row = Lawnf.GetRowFromY(pos.y);
+        int row = Lawnf.GetRowFromY(pos.x, pos.y);
         int count = Mathf.Clamp(shootCount, 1, 5);
         for (int i = 0; i < count; i++)
         {

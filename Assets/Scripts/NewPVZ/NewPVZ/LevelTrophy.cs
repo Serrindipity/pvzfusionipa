@@ -186,7 +186,7 @@ namespace NewPVZ
             if (p.Raycast(ray, out float enter))
             {
                 Vector3 hit = ray.GetPoint(enter);
-                int row = GridManager.Instance.GetRowFromY(hit.y);
+                int row = GridManager.Instance.GetRowFromY(hit.x, hit.y);
                 ParticleManager.Instance?.CreateParticle(board, ParticleType.PrizeSplat, row, hit);
             }
         }

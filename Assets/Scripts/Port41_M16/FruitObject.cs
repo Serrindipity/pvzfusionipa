@@ -154,7 +154,7 @@ public class FruitObject : MonoBehaviour, IDamageMaker
         Vector2 position = transform.position;
         var board = Board.Instance;
         int column = board != null ? Mathf.Clamp(Lawnf.GetColumnFromX(position.x), 0, board.columnNum - 1) : 0;
-        int row = board != null ? Mathf.Clamp(Lawnf.GetRowFromY(position.y), 0, board.roadNum - 1) : 0;
+        int row = board != null ? Mathf.Clamp(Lawnf.GetRowFromY(position.x, position.y), 0, board.roadNum - 1) : 0;
         switch (fruitType)
         {
             case FruitType.FireMelon:

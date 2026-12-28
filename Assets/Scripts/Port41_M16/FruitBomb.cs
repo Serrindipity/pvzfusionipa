@@ -70,7 +70,7 @@ public class FruitBomb : MonoBehaviour
         if (FruitNinjaManager.Instance != null)
             FruitNinjaManager.Instance.LoseScore(50f);
         if (Board.Instance != null)
-            new BoardAction(Board.Instance).CreateCherryExplode(transform.position, Lawnf.GetRowFromY(transform.position.y), damage: 10000);
+            new BoardAction(Board.Instance).CreateCherryExplode(transform.position, Lawnf.GetRowFromY(transform.position.x, transform.position.y), damage: 10000);
         gameObject.SetActive(false);
         Destroy(gameObject);
     }

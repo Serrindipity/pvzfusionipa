@@ -187,7 +187,7 @@ public class MiniPet : MonoBehaviour, IDamageMaker
     protected void LayerUpdate()
     {
         thePetColumn = Lawnf.GetColumnFromX(transform.position.x);
-        thePetRow = Lawnf.GetRowFromY(transform.position.y);
+        thePetRow = Lawnf.GetRowFromY(transform.position.x, transform.position.y);
         if (sortingGroup != null)
             sortingGroup.sortingLayerName = $"zombie{Mathf.Clamp(thePetRow, 0, 5)}";
     }

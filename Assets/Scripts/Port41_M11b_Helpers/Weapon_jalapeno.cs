@@ -11,7 +11,7 @@ public class Weapon_jalapeno : PlayerWeapon
     protected override void Shoot()
     {
         Vector2 origin = player != null && player.center != null ? (Vector2)player.center.position : (Vector2)transform.position;
-        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(origin.y) : 2;
+        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(origin.x, origin.y) : 2;
         if (Board.Instance != null)
             new BoardAction(Board.Instance).CreateFireLine(row, Mathf.Max(AttackDamage * 8, 900));
     }

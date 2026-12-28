@@ -121,7 +121,7 @@ public class AbyssSwordStar : SwordStarfruit
         }
 
         GameAPP.PlaySound(134, 0.5f, Random.Range(1.2f, 1.4f));
-        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.y) : thePlantRow;
+        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.x, position.y) : thePlantRow;
         ParticleManager.Instance?.SetParticle(101, position, row);
     }
 

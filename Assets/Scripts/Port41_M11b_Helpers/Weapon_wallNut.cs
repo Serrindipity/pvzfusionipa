@@ -6,7 +6,7 @@ public class Weapon_wallNut : PlayerWeapon
     {
         Vector3 pos = player != null && player.center != null ? player.center.position : transform.position;
         int col = Mouse.Instance != null ? Mouse.Instance.GetColumnFromX(pos.x) : 2;
-        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.y) : 2;
+        int row = Mouse.Instance != null ? Mouse.Instance.GetRowFromY(pos.x, pos.y) : 2;
         LoonManager.GetLoon(Board.Instance, col, row, (MixData.PlantType)931);
         if (CreatePlant.Instance != null)
         {

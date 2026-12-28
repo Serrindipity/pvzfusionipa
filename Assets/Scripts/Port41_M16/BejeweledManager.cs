@@ -440,7 +440,7 @@ public class BejeweledManager : MonoBehaviour
             cell = new Vector2Int(x, y);
             return true;
         }
-        cell = new Vector2Int(Lawnf.GetColumnFromX(world.x), Lawnf.GetRowFromY(world.y));
+        cell = new Vector2Int(Lawnf.GetColumnFromX(world.x), Lawnf.GetRowFromY(world.x, world.y));
         return cell.x >= 0 && cell.x < GridCols && cell.y >= 0 && cell.y < GridRows
             && Mathf.Abs(world.x - Lawnf.GetBoxXFromColumn(cell.x)) <= 0.75f
             && Mathf.Abs(world.y - Lawnf.GetBoxYFromRow(cell.y)) <= 0.8f;

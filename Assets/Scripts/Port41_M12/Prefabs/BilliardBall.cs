@@ -51,7 +51,7 @@ public class BilliardBall : MonoBehaviour
         {
             shadow.SetPositionAndRotation(transform.position - new Vector3(0f, 0.5f, 0f), Quaternion.identity);
             if (face != null)
-                face.sortingLayerName = $"plant{Lawnf.GetRowFromY(shadow.position.y)}";
+                face.sortingLayerName = $"plant{Lawnf.GetRowFromY(shadow.position.x, shadow.position.y)}";
         }
     }
 

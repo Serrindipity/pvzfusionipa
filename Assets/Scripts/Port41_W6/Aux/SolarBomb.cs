@@ -60,7 +60,7 @@ public class SolarBomb : MonoBehaviour
                 if (!BulletHitFilter.TryResolveZombie(hit, out var zombie) || zombie.board != board || !zombie.Alive)
                     continue;
                 targetX = aim.x;
-                row = pointer.GetRowFromY(aim.y);
+                row = pointer.GetRowFromY(aim.x, aim.y);
                 break;
             }
         }

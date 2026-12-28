@@ -342,7 +342,7 @@ public class UltimateFootballDrownBoss : Zombie
     private int RowAt(Vector3 position)
     {
         return board.SceneLayout?.NearestRow(position)
-            ?? (Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.y) : theZombieRow);
+            ?? (Mouse.Instance != null ? Mouse.Instance.GetRowFromY(position.x, position.y) : theZombieRow);
     }
 
     private void FaceDirection(bool right)

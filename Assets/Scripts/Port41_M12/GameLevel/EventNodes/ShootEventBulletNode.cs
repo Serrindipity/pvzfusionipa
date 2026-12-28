@@ -65,7 +65,7 @@ namespace GameLevel.EventNodes
                     return;
                 }
                 pointer = mouse.WorldPointerPosition;
-                row = b.SceneLayout?.NearestRow(pointer) ?? mouse.GetRowFromY(pointer.y);
+                row = b.SceneLayout?.NearestRow(pointer) ?? mouse.GetRowFromY(pointer.x, pointer.y);
                 col = EventCombatOperations.FractionalColumn(pointer.x);
             }
             if (!Finite(col) || col < -1f || col > b.columnNum + 1 || !Finite(angle)

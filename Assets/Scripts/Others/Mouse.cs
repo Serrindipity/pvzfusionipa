@@ -562,6 +562,13 @@ public partial class Mouse : MonoBehaviour
 		return Mathf.Min(9, (int)((x + 5.6f) / 1.37f));
 	}
 
+	/// <summary>The row under a world point. Roof rows depend on x because of the slope.</summary>
+	public int GetRowFromY(float x, float y)
+	{
+		var layout = Board.Instance != null ? Board.Instance.SceneLayout : null;
+		return layout != null ? layout.NearestRow(new Vector2(x, y)) : GetRowFromY(y);
+	}
+
 	public int GetRowFromY(float y)
 	{
 		var board = Board.Instance;
