@@ -166,6 +166,20 @@ public class AlmanacPlantWindow : MonoBehaviour
         if (!banned.Remove(currentPlantType)) banned.Add(currentPlantType);
         PvPSetting();
     }
+    // The prefab's scroll area has a fixed height, so longer descriptions could not be reached.
+    internal static void FitScrollToText(TextMeshProUGUI text)
+    {
+        var scroll = text != null ? text.GetComponentInParent<ScrollRect>(true) : null;
+        var content = scroll != null ? scroll.content : null;
+        var box = text != null ? text.rectTransform : null;
+        if (content == null || box.parent != content) return;
+
+        float top = content.rect.yMax - (box.localPosition.y + box.rect.yMax);
+        float height = text.GetPreferredValues(text.text, box.rect.width, 0f).y;
+        box.SetInsetAndSizeFromParentEdge(RectTransform.Edge.Top, top, height);
+        content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, top + height + 20f);
+        content.anchoredPosition = new Vector2(content.anchoredPosition.x, 0f);
+    }
     private void UpdateText(PlantType thePlantType)
     {
         int id = (int)thePlantType;
@@ -194,6 +208,7 @@ public class AlmanacPlantWindow : MonoBehaviour
                 showedPlantIntroduce.fontSizeMax = 28f;
             }
         }
+        FitScrollToText(showedPlantIntroduce);
         if (plantTextScrollbar != null) plantTextScrollbar.value = 1;
     }
 }

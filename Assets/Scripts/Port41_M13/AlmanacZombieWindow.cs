@@ -119,6 +119,7 @@ private void SetZombie(ZombieType theZombieType)
             foreach (var label in showedZombieName) if (label != null) label.text = title;
         if (showedZombieIntroduce != null)
             showedZombieIntroduce.text = !string.IsNullOrWhiteSpace(entry?.info) ? entry.info : entry?.introduce ?? string.Empty;
+        AlmanacPlantWindow.FitScrollToText(showedZombieIntroduce);
         if (zombieTextScrollbar != null) zombieTextScrollbar.value = 1;
     }
 }
