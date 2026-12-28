@@ -110,10 +110,7 @@ public class GridItem : MonoBehaviour
 		var prefab = GameAPP.gridItemPrefab[type];
 		if (!prefab)
 			return null;
-		var position = new Vector3(input.GetBoxXFromColumn(column),
-			2.5f - (lawn.roadNum == 5 ? 1.65f : 1.4f) * row, 0f);
-		if (lawn.SceneLayout != null)
-			position = lawn.SceneLayout.CellToWorld(column, row);
+		var position = CellPosition(input, column, row, (GridItemType)type);
 		var instance = Instantiate(prefab, position, Quaternion.identity, lawn.transform);
 		instance.name = prefab.name;
 		var item = instance.GetComponent<GridItem>();
@@ -136,6 +133,33 @@ public class GridItem : MonoBehaviour
 		}
 		Board.TrackInstance(ref lawn.griditemArray, instance);
 		return item;
+	}
+
+	// Where the original stands each kind of item relative to the ground of its lane.
+	private static Vector3 CellPosition(Mouse input, int column, int row, GridItemType type)
+	{
+		float x = input.GetBoxXFromColumn(column);
+		float y = input.GetLandY(x, row) + 0.3f;
+		switch (type)
+		{
+			case GridItemType.Ladder:
+				x += 0.3f;
+				y += 0.3f;
+				break;
+			case GridItemType.ScaryPot:
+			case GridItemType.ScaryPot_plant:
+			case GridItemType.ScaryPot_zombie:
+			case GridItemType.ScaryPot_hypnoZombie:
+			case GridItemType.ScaryPot_obsidian:
+			case GridItemType.ScaryPot_gold:
+			case GridItemType.ScaryPot_red:
+				y += 0.4f;
+				break;
+			case GridItemType.Grave:
+				y -= 0.2f;
+				break;
+		}
+		return new Vector3(x, y, 0f);
 	}
 
     protected List<SpriteRenderer> R

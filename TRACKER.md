@@ -81,3 +81,7 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Buttered zombies now show butter on their head (not yet seen on screen; size and position may need adjusting).
 - Challenge and survival seed bans and prices now follow the original's table (not yet played). Levels 15/17/39 offer all six present cards again; Seed Rain, Last Stand, Loon, Random Mix and the tower-defence levels ban cards. Shooting levels still use the port's own lists.
 - Also: the 1800 bonus-damage travel buff works, the Snow Pea talent freezes for 2 s, and kelp grabs can no longer kill a boss outright.
+- Roof levels (not yet played): aiming on the sloped half no longer picks the wrong row, the six-row roof has its slope, pots stand on the ground and plants sit in them.
+- Chinese text no longer shows before the English (labels are translated as they are drawn; legacy UI text and picture text still wait for the periodic scan).
+- Added English almanac entries for the 20 plants that had none.
+- Vases, graves, craters and ladders now stand where the original puts them in the lane (they were too low).
