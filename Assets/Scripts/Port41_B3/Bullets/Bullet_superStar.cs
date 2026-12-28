@@ -70,9 +70,9 @@ public class Bullet_superStar : Bullet_star
     {
         if (!IsLanternShot) return base.GetNearestZombie();
         GameObject airborne = FindClosestTrackedZombie(target =>
-            TypeMgr.IsAirborneZombie(target) && BulletHitFilter.CanHitZombie(this, target, sameLane: false, allowAirborne: true));
+            target.theStatus != 1 && TypeMgr.IsAirborneZombie(target) && BulletHitFilter.CanHitZombie(this, target, sameLane: false, allowAirborne: true));
         if (airborne != null) return airborne;
-        return FindClosestTrackedZombie(target => BulletHitFilter.CanHitZombie(this, target, sameLane: false, allowAirborne: true));
+        return FindClosestTrackedZombie(target => target.theStatus != 1 && BulletHitFilter.CanHitZombie(this, target, sameLane: false, allowAirborne: true));
     }
 
     protected virtual void TrackUpdate()

@@ -181,10 +181,6 @@ public partial class Zombie : MonoBehaviour
 		{
 			Die();
 		}
-		if (theStatus == 1)
-		{
-			theHealth -= 0.3f * (float)theMaxHealth / 270f;
-		}
 		OverRangeDie();
 	}
 
@@ -214,8 +210,15 @@ public partial class Zombie : MonoBehaviour
 		return x > rightEdge || x < leftEdge;
 	}
 
+	private void BleedOut()
+	{
+		if (theStatus == (int)InitZombieList.ZombieStatus.Dying && GameAPP.theGameStatus == 0)
+			theHealth -= Mathf.Max(1, (int)theMaxHealth / 270);
+	}
+
 	protected virtual void FixedUpdate()
 	{
+		BleedOut();
 		OnFixedUpdate();
 		FlashUpdate();
 		UpdateGoldCaltropPull();

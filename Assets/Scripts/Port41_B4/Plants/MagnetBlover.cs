@@ -45,7 +45,7 @@ public class MagnetBlover : Magnetshroom
         foreach (var target in Lawnf.GetAllZombies(board))
         {
             if (target == null || target.beforeDying || target.isMindControlled || target.theStatus == 1) continue;
-            if (target.theSecondArmorType == 2 && target.theSecondArmorHealth > 0)
+            if (TypeMgr.HasMetalShield(target) && target.theSecondArmorHealth > 0)
             {
                 var armor = target.theSecondArmor;
                 attrackType = armor != null && armor.TryGetComponent<Bucket>(out var bucket) ? bucket.theBucketType

@@ -5,6 +5,10 @@ public partial class TypeMgr : MonoBehaviour
 {
 	public static readonly HashSet<int> ExtraFlyingZombieIds = new HashSet<int> { 25, 26, 29, 53 };
 	public static readonly HashSet<int> ExtraVehicleZombieIds = new HashSet<int> { 16, 18, 31, 40 };
+	/// <summary>A carried iron shield, which magnets take. Newspaper is not one.</summary>
+	public static bool HasMetalShield(Zombie zombie) => (SecondArmorType)zombie.theSecondArmorType
+		is SecondArmorType.Door or SecondArmorType.Ladder or SecondArmorType.RedLadder;
+
 	// The original's Flying status. Submerged snorkels use 7 and are not airborne.
 	internal const int AirborneZombieStatus = (int)ZombieStatus.Flying;
 

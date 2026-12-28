@@ -55,7 +55,6 @@ public static class BulletHitFilter
                 return ground | HitCondition.Airborne | HitCondition.Submerged | HitCondition.Underground;
             case BulletMoveWay.Free:
             case BulletMoveWay.Sin:
-            case BulletMoveWay.MoveRight_threePeater:
                 return ground;
             default:
                 return ground | (bullet.FreeAim ? 0 : sameRow) |
@@ -65,7 +64,8 @@ public static class BulletHitFilter
 
     private static HitRefusal MatchMovement(Bullet bullet, Zombie target, BulletMoveWay movement, bool searching)
     {
-        if (!IsOpposingLiveTarget(bullet, target) || (searching && target.beforeDying))
+        if (!IsOpposingLiveTarget(bullet, target)
+            || (searching && (target.beforeDying || target.theStatus == (int)ZombieStatus.Dying)))
             return HitRefusal.NotALiveEnemy;
 
         HitCondition conditions = Conditions(bullet, movement);
@@ -91,7 +91,7 @@ public static class BulletHitFilter
             case ZombieStatus.Miner_digging:
                 return HitCondition.Underground;
             default:
-                if (!Lawnf.InPcLandStatus(target.theStatus)
+                if (!Lawnf.InLandStatus(target.theStatus)
                     || (target is PolevaulterZombie jumper && jumper.polevaulterStatus == 1))
                     return 0;
                 return TypeMgr.IsAirborneZombie(target) ? HitCondition.Airborne : HitCondition.Ground;
@@ -112,12 +112,8 @@ public static class BulletHitFilter
         if (sameLane && bullet.theBulletRow != target.theZombieRow)
             return HitRefusal.OtherLane;
 
-        int status = target.theStatus;
-        if (status == 1)
-            return HitRefusal.NotALiveEnemy;
-        if (status == 3 || status == 9 || (target.theZombieType == 17 && status == 7)
-            || (!allowAirborne && TypeMgr.IsAirborneZombie(target))
-            || (target is PolevaulterZombie jumper && jumper.polevaulterStatus == 1))
+        bool reachable = TypeMgr.IsAirborneZombie(target) ? allowAirborne : Lawnf.InLandStatus(target.theStatus);
+        if (!reachable || (target is PolevaulterZombie jumper && jumper.polevaulterStatus == 1))
             return HitRefusal.OutOfReach;
 
         return HitRefusal.None;

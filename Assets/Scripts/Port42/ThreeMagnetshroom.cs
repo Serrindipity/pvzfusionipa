@@ -129,7 +129,7 @@ public class ThreeMagnetshroom : Magnetshroom
         if (zombie == null || zombie.isMindControlled || zombie.theStatus == 1) return false;
         if (Mathf.Abs(zombie.theZombieRow - thePlantRow) > rangeRow) return false;
 
-        if (zombie.theSecondArmor != null && zombie.theSecondArmorType == 2 && zombie.theSecondArmorHealth > 0)
+        if (zombie.theSecondArmor != null && TypeMgr.HasMetalShield(zombie) && zombie.theSecondArmorHealth > 0)
         {
             int armorHp = zombie.theSecondArmorHealth;
             Vector3 pos = zombie.theSecondArmor.transform.position;

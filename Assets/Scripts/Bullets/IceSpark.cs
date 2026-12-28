@@ -39,11 +39,11 @@ public class IceSpark : IceDoomBullet
 
     internal static void ApplyIceSparkHit(Bullet bullet, Zombie target)
     {
-        bool unchilled = !target.HasBuff(EffectType.Cold);
         target.AddfreezeLevel(5);
         target.SetCold(1f);
         int damage = bullet.Damage;
-        if (target.isFrozen || unchilled)
+        // Frozen zombies, and ones the cold cannot affect, take the bonus.
+        if (target.isFrozen || !target.HasBuff(EffectType.Cold))
             damage *= Lawnf.TravelAdvanced(11) ? 12 : 4;
 
         if (Lawnf.TravelAdvanced(AdvBuff.势如破竹)

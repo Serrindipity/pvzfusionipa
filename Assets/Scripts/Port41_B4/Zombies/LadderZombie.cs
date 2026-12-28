@@ -14,7 +14,7 @@ public class LadderZombie : DoorZombie
             theSecondArmorMaxHealth = 720;
             theSecondArmorHealth = 720;
         }
-        theSecondArmorType = 2;
+        theSecondArmorType = (int)SecondArmorType.Ladder;
         theStatus = (int)ZombieStatus.WithLadder;
     }
 

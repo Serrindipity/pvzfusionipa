@@ -34,7 +34,7 @@ public class MagnetPumpkin : Pumpkin
 
     private static bool IsMagneticTarget(Zombie zombie) =>
         zombie.theFirstArmorType is 2 or 4 or 5 or 7 or 8
-        || zombie.theSecondArmorType is 1 or 2 or 3 or 6
+        || TypeMgr.HasMetalShield(zombie)
         || zombie is JackboxZombie or PogoZombie or MinerZombie
         || zombie.theZombieType is 14 or 16 or 18 or 38 or 39 or 40 or 108 or 200 or 201 or 210
             or 219 or 221 or 222 or 237 or >= 310 and <= 314 or >= 321 and <= 323 or 340;

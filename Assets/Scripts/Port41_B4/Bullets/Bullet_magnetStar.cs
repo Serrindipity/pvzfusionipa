@@ -16,8 +16,7 @@ public class Bullet_magnetStar : Bullet_star
         }
 
         bool ironArmor = target.theFirstArmorType is 2 or 4 or 7 or 8
-            || target.theSecondArmorType is 1 or 3 or 6
-            || target is LadderZombie && target.theSecondArmorType == 2;
+            || TypeMgr.HasMetalShield(target);
         target.TakeSourcedDamage(DamageType.Normal, ironArmor ? Damage * 2 : Damage, fromType);
         CreateParticle.SetParticle(46, transform.position, target.theZombieRow);
         PlaySound(target);

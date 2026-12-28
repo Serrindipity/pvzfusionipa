@@ -96,7 +96,7 @@ public class UltimateMagnet : LanternMagnet
     {
         if (zombie == null || !zombie.Alive || zombie.isMindControlled) return false;
 
-        if (zombie.theSecondArmorType == 2 && zombie.theSecondArmorHealth > 0 && zombie.theSecondArmor != null)
+        if (TypeMgr.HasMetalShield(zombie) && zombie.theSecondArmorHealth > 0 && zombie.theSecondArmor != null)
         {
             BucketType type = zombie is LadderZombie ? BucketType.Ladder : BucketType.Door;
             if (CaptureArmor(zombie.theSecondArmor, type, zombie.theSecondArmor.transform.position, zombie.theZombieRow) == null)

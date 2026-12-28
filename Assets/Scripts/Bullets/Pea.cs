@@ -10,7 +10,9 @@ public class Pea : Bullet
 			return;
 		}
 		Zombie component = zombie.GetComponent<Zombie>();
-		component.TakeSourcedDamage(DamageType.Normal, theBulletDamage, fromType);
+		// Rear-firing shots slip past screen doors.
+		component.TakeSourcedDamage(theMovingWay == (int)BulletMoveWay.Split_left ? DamageType.Shieldless : DamageType.Normal,
+			theBulletDamage, fromType);
 		ParticleManager.Instance?.SetParticle(0, base.transform.position, theBulletRow);
 		PlaySound(component);
 		Die();

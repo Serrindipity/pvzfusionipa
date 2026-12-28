@@ -684,7 +684,7 @@ MonoBehaviour:
   theSecondArmor: {fileID: 1750138338251896}
   theSecondArmorHealth: 720
   theSecondArmorMaxHealth: 720
-  theSecondArmorType: 1
+  theSecondArmorType: 2
   theSecondArmorBroken: 0
   theAttackTarget: {fileID: 0}
   anim: {fileID: 0}

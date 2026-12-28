@@ -2,21 +2,6 @@ using UnityEngine;
 
 public class ThreeSpikeBullet : Bullet
 {
-	protected override void Update()
-	{
-		base.Update();
-		if (IsDestructionRequested || theMovingWay != (int)BulletMoveWay.MoveRight_threePeater
-			|| Mouse.Instance == null)
-			return;
-
-		Vector3 position = transform.position;
-		float landY = Mouse.Instance.GetLandY(position.x, theBulletRow) + 1f;
-		position.y += (landY - position.y) * StraightSpeed * Time.deltaTime;
-		transform.position = position;
-		if (shadow != null)
-			shadow.transform.position = new Vector3(position.x, position.y - 0.7f, shadow.transform.position.z);
-	}
-
 	protected override void CheckZombie(GameObject zombie)
 	{
 		if (zombie == null || !zombie.TryGetComponent<Zombie>(out var target)

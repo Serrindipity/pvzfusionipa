@@ -49,7 +49,7 @@ public class Magnetshroom : Plant
             if (item == null || !item.TryGetComponent<Zombie>(out var z)) continue;
             if (z.isMindControlled || z.theStatus == 1 || z.theStatus == 3 || z.theStatus == 9) continue;
             if (Mathf.Abs(z.theZombieRow - thePlantRow) > rangeRow) continue;
-            bool hasMetal = (z.theSecondArmor != null && z.theSecondArmorType == 2 && z.theSecondArmorHealth > 0)
+            bool hasMetal = (z.theSecondArmor != null && TypeMgr.HasMetalShield(z) && z.theSecondArmorHealth > 0)
                          || HasAttractableFirstArmor(z);
             if (!hasMetal) continue;
             float d = Vector2.Distance(transform.position, item.transform.position);
@@ -63,7 +63,7 @@ public class Magnetshroom : Plant
         {
             _digestTimer = attrackMaxTime;
             if (anim != null) anim.SetTrigger("attrack");
-            if (target.theSecondArmor != null && target.theSecondArmorType == 2 && target.theSecondArmorHealth > 0)
+            if (target.theSecondArmor != null && TypeMgr.HasMetalShield(target) && target.theSecondArmorHealth > 0)
             {
                 target.TakeDamage(0, target.theSecondArmorHealth);
             }
@@ -110,7 +110,7 @@ public class Magnetshroom : Plant
     {
         if (zombie == null || zombie.isMindControlled || zombie.theStatus == 1) return false;
         if (Mathf.Abs(zombie.theZombieRow - thePlantRow) > rangeRow) return false;
-        if (zombie.theSecondArmor != null && zombie.theSecondArmorType == 2 && zombie.theSecondArmorHealth > 0)
+        if (zombie.theSecondArmor != null && TypeMgr.HasMetalShield(zombie) && zombie.theSecondArmorHealth > 0)
         {
             if (zombie is LadderZombie lz) lz.LoseLadder();
             else if (zombie is IronGargantuar ig) ig.LoseIronHead();

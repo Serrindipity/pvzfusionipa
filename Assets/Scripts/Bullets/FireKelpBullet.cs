@@ -64,7 +64,7 @@ public class FireKelpBullet : Bullet
 
 	private bool AllowSputter(Zombie zombie)
 	{
-		if (zombie.theSecondArmorType == 2)
+		if (zombie.theSecondArmorType is not ((int)SecondArmorType.None or (int)SecondArmorType.Paper))
 		{
 			return false;
 		}

@@ -64,7 +64,7 @@ public class Miasma : MonoBehaviour
         {
             if (collider == null || !collider.TryGetComponent<Zombie>(out var zombie) ||
                 zombie.theStatus == 1 ||
-                (!sniper && zombie.theZombieRow != theRow) || !InLandStatus(zombie.theStatus))
+                (!sniper && zombie.theZombieRow != theRow) || !Lawnf.InLandStatus(zombie.theStatus))
                 continue;
 
             if (zombie.theZombieType == (int)ZombieType.UltimateSwordZombie) return false;
@@ -88,14 +88,6 @@ public class Miasma : MonoBehaviour
             }
         }
         return true;
-    }
-
-    private static bool InLandStatus(int status)
-    {
-        // The two PC jump tables exclude the off-ground movement states.
-        return status != 3 && status != 7 && status != 9 && status != 10 &&
-               status != 12 && status != 13 && status != 16 && status != 20 &&
-               status != 21 && status != 23 && status != 24 && status != 44;
     }
 
     public static Miasma SetMiasma(Vector2 position, int row, Board board, bool sniper = false, bool big = false)

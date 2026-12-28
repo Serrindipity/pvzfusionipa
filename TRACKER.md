@@ -70,3 +70,5 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Every visible settings toggle is read by the game.
 - From the comparison with the original (not yet played): balloons now use the original's flying status, so Squash, mines and Tangle Kelp leave them alone; ordinary shots ignore diggers and leapers; Melon Pumpkin adds its melon; pults bounce off Cabbage/Emerald Umbrellas; attack-speed buffs reach pults, cacti and spikes.
 - Still open from that audit: Magnet-shroom takes the wrong armor (legacy and newer prefabs number armor differently); producers other than Sunflower keep producing while frozen.
+- Combat fixes from the original (not yet played): headless zombies still stop shots and bleed out at the original rate; ground attacks skip balloons, diggers and submerged zombies; Threepeater side peas stay in their lane and no longer pop balloons; rear peas pass screen doors; Magnet-shroom no longer takes newspapers.
+- Still open: buttered zombies show no butter; true damage skips armor; Squash can instant-kill leader zombies.

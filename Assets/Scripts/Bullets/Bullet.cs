@@ -249,9 +249,12 @@ public partial class Bullet : MonoBehaviour
 			switch (theMovingWay)
 			{
 			case 0:
-			case 2:
 			case 3:
 				base.transform.Translate(StraightSpeed * dt * Vector3.right);
+				break;
+			case (int)BulletMoveWay.MoveRight_threePeater:
+				base.transform.Translate(StraightSpeed * dt * Vector3.right);
+				DriftIntoLane(dt);
 				break;
 			case 1:
 				RollingUpdate();
@@ -286,6 +289,16 @@ public partial class Bullet : MonoBehaviour
 		{
 			base.transform.Translate(StraightSpeed * dt * Vector3.left);
 		}
+	}
+
+	private void DriftIntoLane(float dt)
+	{
+		if (Mouse.Instance == null) return;
+		Vector3 position = transform.position;
+		float lane = Mouse.Instance.GetLandY(position.x, theBulletRow) + 1f;
+		float step = (lane - position.y) * Mathf.Min(1f, StraightSpeed * dt);
+		transform.position = position + Vector3.up * step;
+		if (shadow != null) shadow.transform.position = new Vector3(position.x, position.y + step - 0.7f, shadow.transform.position.z);
 	}
 
 	protected virtual bool CanTrackZombie(Zombie target) => BulletHitFilter.CanSearch(this, target);
@@ -690,14 +703,14 @@ public partial class Bullet : MonoBehaviour
 	{
 		if (zombie.theSecondArmorType != 0)
 		{
-			if (zombie.theSecondArmorType == 1)
-			{
-				GameAPP.PlaySound(Random.Range(0, 3));
-				return;
-			}
-			if (zombie.theSecondArmorType == 2)
+			if (TypeMgr.HasMetalShield(zombie))
 			{
 				GameAPP.PlaySound(Random.Range(14, 16));
+				return;
+			}
+			if (zombie.theSecondArmorType == (int)SecondArmorType.Paper)
+			{
+				GameAPP.PlaySound(Random.Range(0, 3));
 				return;
 			}
 		}
@@ -798,8 +811,8 @@ public partial class Bullet : MonoBehaviour
 			|| (status >= 22 && status <= 24) || status == 44 || TypeMgr.IsAirborneZombie(zombie))
 			return false;
 
-		// The iOS port also uses second-armor value 2 for its ladder prefab.
-		if (zombie.theSecondArmorType >= 1 && zombie.theSecondArmorType <= 6)
+		// Every carried shield except newspaper blocks splash damage.
+		if (zombie.theSecondArmorType is not ((int)SecondArmorType.None or (int)SecondArmorType.Paper))
 			return false;
 
 		int type = zombie.theZombieType;

@@ -18,7 +18,7 @@ public class Bullet_magnetCactus : Bullet_cactus
                     theBulletDamage *= 2;
                     break;
                 default:
-                    if (target.theSecondArmorType == 1 || target.theSecondArmorType == 3 || target.theSecondArmorType == 6)
+                    if (TypeMgr.HasMetalShield(target))
                         theBulletDamage *= 2;
                     break;
             }

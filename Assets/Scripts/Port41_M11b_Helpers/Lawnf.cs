@@ -419,14 +419,13 @@ public static class Lawnf
     public static float GetZombieY(Zombie z) => z != null ? z.transform.position.y : 0f;
     public static float GetZombieY(float x, int row) => Mouse.Instance != null ? Mouse.Instance.GetLandY(x, row) : GetBoxYFromRow(row);
     public static float GetBoxYFromRow(int col, int row) => GetBoxYFromRow(row);
-    public static bool InLandStatus(Zombie z) => z != null && z.theStatus != 1 && !z.isMindControlled;
-    public static bool InLandStatus(int theStatus) => theStatus != 1;
+    public static bool InLandStatus(Zombie z) => z != null && !z.isMindControlled && InLandStatus(z.theStatus);
 
-    internal static bool InPcLandStatus(int status)
+    /// <summary>The original's test: not submerged, flying, digging, leaping or on a bungee. Includes dying zombies.</summary>
+    public static bool InLandStatus(int status)
     {
         switch ((ZombieStatus)status)
         {
-            case ZombieStatus.Dying:
             case ZombieStatus.Pol_jump:
             case ZombieStatus.Snokle_inWater:
             case ZombieStatus.Dolphinrider_jump:
@@ -445,12 +444,15 @@ public static class Lawnf
         }
     }
 
+    /// <summary>On the ground and not already dying.</summary>
+    internal static bool InPcLandStatus(int status) => status != (int)ZombieStatus.Dying && InLandStatus(status);
+
     public static bool InDodgeStatus(Zombie z) => false;
     public static bool InNotWudiStatus(Zombie z) => z != null && z.theStatus != 1;
     public static bool InUpStatus(Zombie z) => z != null && z.theStatus != 1;
     public static bool ThrowLandStatus(Zombie z) => z != null && !z.beforeDying && z.theStatus != 1 && ThrowLandStatus(z.theStatus);
     public static bool ThrowLandStatus(int theStatus) => theStatus is not (3 or 9 or 10 or 12 or 13 or 16 or 20 or 21 or 23 or 24 or 44);
-    public static bool ZombieWithIron(Zombie z) => z != null && (z.theFirstArmorType == 2 || z.theSecondArmorType == 2);
+    public static bool ZombieWithIron(Zombie z) => z != null && (z.theFirstArmorType == 2 || TypeMgr.HasMetalShield(z));
 
     public static void SetZombieHealth(Zombie z, float ratio)
     {

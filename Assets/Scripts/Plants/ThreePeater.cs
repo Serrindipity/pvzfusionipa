@@ -36,12 +36,12 @@ public class ThreePeater : Shooter
 
 	private void ShootUpper(float X, float Y, int row)
 	{
-		ApplyShotDamage(CreateBullet.Instance.SetBullet(X, Y, row, GetBulletType(), 4));
+		ApplyShotDamage(CreateBullet.Instance.SetBullet(X, Y, row, GetBulletType(), (int)BulletMoveWay.MoveRight_threePeater));
 	}
 
 	private void ShootLower(float X, float Y, int row)
 	{
-		ApplyShotDamage(CreateBullet.Instance.SetBullet(X, Y, row, GetBulletType(), 5));
+		ApplyShotDamage(CreateBullet.Instance.SetBullet(X, Y, row, GetBulletType(), (int)BulletMoveWay.MoveRight_threePeater));
 	}
 
 	private void ExtraBullet()
