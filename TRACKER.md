@@ -10,6 +10,7 @@
 | 3b | "GUI Size" seems to do nothing | Step fixed; else needs details | From the 110% default it skipped 115%. Otherwise no fault found. It only scales the seed bar and tools in a level, so nothing changes in the menu |
 | 4 | Almanac Gold, Iron and Tower filters show the wrong plants | Fixed in code | They searched translated names for Chinese characters |
 | 4b | Other Almanac buttons | Needs details | Which buttons fail has not been identified |
+| 5 | Starfruit stars fly in skewed directions (none straight left or down) | Fixed in code | Aim was measured from the plant's feet to each muzzle instead of read from the muzzle's rotation. Affected the starfruit family; Star Puff had its own wrong directions |
 
 ## How the screen is filled
 
@@ -26,6 +27,8 @@ Possible rough edges to look for:
 
 ## Still to verify on the device
 
+- Starfruit plants shoot up, down, left, up-right and down-right.
+- Star Puff's projectile: the code asks for bullet 30, which is registered as the Firekelp bullet. It may be the wrong one.
 - Press and hold a plant in the Almanac to see its recipes (it was right-click only).
 - Every zombie type shows, and sways, in the preview while picking seeds.
 - Winning (or having won) Chompzilla Challenge unlocks Chompzilla elsewhere.

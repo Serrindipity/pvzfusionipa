@@ -2,14 +2,17 @@ using UnityEngine;
 
 public class StarFruit : Shooter
 {
+    // In muzzle order, Shoot1 to Shoot5: up, down, left, up-right, down-right.
     private static readonly Vector2[] FallbackDirs = new Vector2[]
     {
-        new Vector2(-1f, 0f),
         new Vector2(0f, 1f),
         new Vector2(0f, -1f),
+        new Vector2(-1f, 0f),
         new Vector2(0.866f, 0.5f),
         new Vector2(0.866f, -0.5f),
     };
+
+    private const int LeftMuzzle = 2;
 
     protected override int GetBulletType()
     {
@@ -53,11 +56,9 @@ public class StarFruit : Shooter
         {
             Transform nozzle = transform.Find($"Shoot{i + 1}");
             Vector3 origin = nozzle != null ? nozzle.position : transform.position + (Vector3)(FallbackDirs[i] * 0.35f);
-            Vector2 dir = FallbackDirs[i];
-            if (nozzle != null && (nozzle.position - transform.position).sqrMagnitude > 0.01f)
-            {
-                dir = ((Vector2)(nozzle.position - transform.position)).normalized;
-            }
+            // The muzzle's rotation is the aim. Its position cannot be: the plant's origin is at its feet.
+            // Most prefabs leave the left muzzle unrotated, so that one is fixed.
+            Vector2 dir = nozzle != null && i != LeftMuzzle ? (Vector2)nozzle.right : FallbackDirs[i];
             last = SetBullet(origin, dir, bType, dmg);
         }
         return last;
