@@ -96,8 +96,8 @@ public static class Port41Round12SceneTests
                             "E15 the roof-support fixture must have a pot and no directed fusion.");
                         var supported = board.createPlant.SetPlant(0, 0, 32)?.GetComponent<Plant>();
                         Require(supported != null && supported.thePlantType == 32
-                            && Mathf.Abs(supported.shadow.transform.position.y - pot.shadow.transform.position.y - 0.25f) < 0.01f,
-                            "E15 existing roof support raises the non-fusing plant by 0.25 world units.");
+                            && Mathf.Abs(supported.shadow.transform.position.y - pot.shadow.transform.position.y - 0.4f) < 0.01f,
+                            "E15 a plant sits 0.4 world units above its pot, as in the original.");
                         break;
                     case SceneType.Pool:
                         Require(board.IsPool && board.roadType[2] == 1 && board.roadType[3] == 1

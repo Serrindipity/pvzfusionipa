@@ -98,8 +98,8 @@ internal static class Port41Round3Tests
 		Plant fly = Place(factory, col, row, Fly);
 		Require(factory.CheckBox(col, row, Main), "Pot with both overlays still accepts a main plant.");
 		Plant main = Place(factory, col, row, Main);
-		Require(Mathf.Approximately(main.shadow.transform.position.y - pot.shadow.transform.position.y, 0.25f),
-			"The main plant rests 0.25 world units above the pot.");
+		Require(Mathf.Approximately(main.shadow.transform.position.y - pot.shadow.transform.position.y, 0.4f),
+			"The main plant rests 0.4 world units above the pot.");
 		Require(Order(pot) < Order(main) && Order(main) < Order(pumpkin), "A later main plant renders between pot and pumpkin.");
 		foreach (int id in new[] { Main, Pot, Pumpkin, Fly })
 			Require(!factory.CheckBox(col, row, id), $"Duplicate layer for {id} must be blocked.");
