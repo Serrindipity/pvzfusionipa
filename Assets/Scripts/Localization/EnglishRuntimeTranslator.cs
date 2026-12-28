@@ -34,6 +34,8 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     // sprites (plants, zombies, bullets, which never have replacements) be rejected without
     // allocating texture.name strings.
     private readonly Dictionary<int, bool> textureHasReplacement = new Dictionary<int, bool>();
+    // Labels drawn with untranslated text this frame, blanked until LateUpdate translates them.
+    private readonly List<TMP_Text> pendingLabels = new List<TMP_Text>();
     private float nextTickTime;
     private bool spritePassNext;
 
@@ -53,12 +55,62 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Add(OnTextDrawn);
         TranslateActiveObjects();
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        TMPro_EventManager.TEXT_CHANGED_EVENT.Remove(OnTextDrawn);
+    }
+
+    // The periodic scan alone leaves new Chinese text on screen for up to a quarter second.
+    // TextMeshPro reports each mesh it builds before that mesh is rendered. Text cannot be
+    // changed from inside that callback, so blank the label and translate it next.
+    private void OnTextDrawn(Object drawn)
+    {
+        if (!(drawn is TMP_Text label)) return;
+        string current = label.text;
+        if (!EnglishLocalizationManager.ContainsCjk(current)) return;
+        // Already handled: either a translation that keeps some Chinese, or none exists.
+        if (lastTextById.TryGetValue(label.GetInstanceID(), out string handled) && handled == current) return;
+
+        SetBlank(label, true);
+        pendingLabels.Add(label);
+    }
+
+    private static void SetBlank(TMP_Text label, bool blank)
+    {
+        if (label is TextMeshProUGUI)
+        {
+            // Chinese glyphs usually come from a fallback font, drawn by child renderers.
+            // Clearing drops the mesh; marking the label dirty below builds it again.
+            if (blank)
+                foreach (var part in label.GetComponentsInChildren<CanvasRenderer>())
+                    if (part.gameObject == label.gameObject || part.TryGetComponent<TMP_SubMeshUI>(out _))
+                        part.Clear();
+            return;
+        }
+        foreach (var part in label.GetComponentsInChildren<Renderer>(true))
+            if (part.gameObject == label.gameObject || part.TryGetComponent<TMP_SubMesh>(out _))
+                part.enabled = !blank;
+    }
+
+    private void LateUpdate()
+    {
+        if (pendingLabels.Count == 0) return;
+        for (int i = 0; i < pendingLabels.Count; i++)
+        {
+            TMP_Text label = pendingLabels[i];
+            if (label == null) continue;
+            TranslateLabel(label);
+            SetBlank(label, false);
+            label.SetAllDirty();
+        }
+        pendingLabels.Clear();
+        // New Chinese text usually means a new screen, so swap its pictures now as well.
+        TranslateSprites();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -132,35 +184,7 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         TMP_Text[] tmpTexts = FindObjectsByType<TMP_Text>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
         for (int i = 0; i < tmpTexts.Length; i++)
         {
-            TMP_Text t = tmpTexts[i];
-            if (t == null) continue;
-            string current = t.text;
-            if (string.IsNullOrEmpty(current)) continue;
-
-            int id = t.GetInstanceID();
-            if (lastTextById.TryGetValue(id, out string prev) && prev == current)
-            {
-                continue;
-            }
-
-            if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
-            {
-                string translated = TranslateContextual(t, current);
-                if (translated != current && !t.richText)
-                {
-                    translated = AnyTag.Replace(translated, string.Empty);
-                }
-                if (translated != current)
-                {
-                    translated = StripSizeTagIfShortUi(translated);
-                    t.text = translated;
-                    FitTranslatedTmpText(t, current, translated);
-                    lastTextById[id] = translated;
-                    sourceTextById[id] = current;
-                    continue;
-                }
-            }
-            lastTextById[id] = current;
+            if (tmpTexts[i] != null) TranslateLabel(tmpTexts[i]);
         }
 
         // 2. Translate all active legacy UGUI Text components
@@ -198,6 +222,35 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             lastTextById[id] = current;
         }
 
+    }
+
+    private void TranslateLabel(TMP_Text t)
+    {
+        string current = t.text;
+        if (string.IsNullOrEmpty(current)) return;
+
+        int id = t.GetInstanceID();
+        if (lastTextById.TryGetValue(id, out string prev) && prev == current) return;
+
+        if (EnglishLocalizationManager.ContainsCjk(current) || EnglishLocalizationManager.IsLevelName(current))
+        {
+            string translated = TranslateContextual(t, current);
+            if (translated != current && !t.richText)
+            {
+                translated = AnyTag.Replace(translated, string.Empty);
+            }
+            if (translated != current)
+            {
+                translated = StripSizeTagIfShortUi(translated);
+                // Record first: assigning the text can report a new mesh straight away.
+                lastTextById[id] = translated;
+                sourceTextById[id] = current;
+                t.text = translated;
+                FitTranslatedTmpText(t, current, translated);
+                return;
+            }
+        }
+        lastTextById[id] = current;
     }
 
     private static string TranslateContextual(Component label, string current)
