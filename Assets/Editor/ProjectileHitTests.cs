@@ -63,8 +63,14 @@ public class ProjectileHitTests
                 error = (e is TargetInvocationException t ? t.InnerException : e)?.ToString();
             }
 
-            // Some projectiles deal their damage a little after touching.
-            for (int frame = 0; frame < 30; frame++) yield return null;
+            // Some projectiles deal their damage a little after touching. Batch-mode frames can be very
+            // short, so wait for game time as well as frames.
+            float until = Time.time + 1.5f;
+            for (int frame = 0; frame < 30 || Time.time < until; frame++)
+            {
+                if (zombie != null && Harmed(zombie, before)) break;
+                yield return null;
+            }
 
             if (zombie != null && !Harmed(zombie, before))
             {
