@@ -12,6 +12,7 @@ public partial class Board : MonoBehaviour
     private float _compatSeedRainTimer;
     private float _compatPresentTimer = 57f; // The first box arrives after 3 seconds.
     private float _compatRandomMixTimer;
+    private float _happyRandomCountDown = 180f;
     private readonly List<int> _compatSeedPool = new List<int>();
     [System.Serializable]
     internal struct SavedJigsaw
@@ -130,7 +131,7 @@ public partial class Board : MonoBehaviour
         {
             if (c != null)
             {
-                c.theSeedType = _compatSeedPool[Random.Range(0, _compatSeedPool.Count)];
+                c.ChangeCardSprite((PlantType)_compatSeedPool[Random.Range(0, _compatSeedPool.Count)]);
             }
         }
     }
@@ -248,9 +249,17 @@ public partial class Board : MonoBehaviour
     private void LevelUpUpdate()
     {
         if (GameAPP.theGameStatus != 0) return;
-        foreach (var go in plantArray)
-            if (go != null && go.TryGetComponent<Plant>(out var p) && p.thePlantHealth > 0) p.InitText();
-        if (boardTag.isHappyRandom && Mathf.FloorToInt(time) % 20 == 19) RefreshHappyRandomCards();
+        if (!boardTag.ultimateEndless && theMaxWave > 0)
+        {
+            // Zombies toughen over the level, up to ten times their health.
+            float progress = Mathf.Clamp01((float)theWave / theMaxWave);
+            if (progress > 0.3f && config != null) config.zombieHealthMultiplier = 1f + progress * 9f;
+        }
+        if (!boardTag.isHappyRandom) return;
+        _happyRandomCountDown -= Time.deltaTime;
+        if (_happyRandomCountDown >= 0f) return;
+        _happyRandomCountDown = theWave >= 60 ? 60f : 90f;
+        RefreshHappyRandomCards();
     }
 
     private void MeteoriteUpdate()
