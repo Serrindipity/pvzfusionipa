@@ -497,6 +497,34 @@ public partial class Zombie
         AdvantureMission.TryAddCount((AdvantureLevel)51);
     }
 
+    private GameObject butterSplat;
+
+    // The lump of butter on a buttered zombie's head, shown for as long as the stun lasts.
+    private void UpdateButterSplat()
+    {
+        bool stunned = theButterCountDown > 0f && theStatus != (int)ZombieStatus.Dying;
+        if (!stunned)
+        {
+            if (butterSplat != null) Destroy(butterSplat);
+            butterSplat = null;
+            return;
+        }
+        if (butterSplat != null || theButterCountDown <= 0.5f) return;
+        var prefab = Resources.Load<GameObject>("zombies/Cornpult_butter_splat");
+        if (prefab == null) return;
+        Transform head = transform;
+        foreach (Transform child in transform)
+            if (child.CompareTag("ZombieHead")) head = child;
+        Vector3 position = head == transform ? transform.position + Vector3.up * 0.9f : head.position + Vector3.up * 0.2f;
+        butterSplat = Instantiate(prefab, position, Quaternion.identity);
+        butterSplat.transform.SetParent(head, true);
+        if (butterSplat.TryGetComponent<SpriteRenderer>(out var renderer))
+        {
+            renderer.sortingLayerName = $"zombie{board?.VisualRow(theZombieRow) ?? theZombieRow}";
+            renderer.sortingOrder = baseLayer + 140;
+        }
+    }
+
     private readonly Dictionary<ZombieTimer, float> _compatTimerDict = new Dictionary<ZombieTimer, float>();
     private readonly Dictionary<ZombieFragile, float> _compatFragiles = new Dictionary<ZombieFragile, float>();
     private readonly Dictionary<ArmorBonus, float> _compatArmorBonuses = new Dictionary<ArmorBonus, float>();

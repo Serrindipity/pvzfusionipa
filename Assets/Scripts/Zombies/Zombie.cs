@@ -1640,6 +1640,7 @@ public partial class Zombie : MonoBehaviour
 		{
 			theButterCountDown = Mathf.Max(0f, theButterCountDown - deltaTime);
 		}
+		UpdateButterSplat();
 		if (_kelpedTimer > deltaTime)
 		{
 			_kelpedTimer -= deltaTime;
