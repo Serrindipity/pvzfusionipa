@@ -1,0 +1,46 @@
+# Refactoring notes
+
+Larger changes that would make bugs easier to find. Each one comes from a problem hit while fixing things; see `TRACKER.md` for the fixes. None of these has been started.
+
+## Do first
+
+### 1. Run tests in CI, starting with a prefab check
+Large value, medium effort.
+
+- **Problem:** there are 110 test files in `Assets/Editor`, and CI runs none of them. A build only proves the code compiles.
+- **What it cost:** all 25 star bullet prefabs were saved with `movingToCircle: 1`, so no star could hit. Nothing flagged it.
+- **Change:** add a `game-ci/unity-test-runner` step before the export. Add one test that instantiates every registered bullet, fires it at a zombie and asserts that health drops. Do the same later for plants and their animation events.
+
+### 2. Keep runtime state out of prefabs
+Large value, medium effort.
+
+- **Problem:** `Bullet` and its subclasses hold in-flight state (`movingToCircle`, `track`, `hasHitTarget`) in public fields, which Unity saves into prefabs. A value captured while the game was running becomes every new object's starting value.
+- **Change:** make state private or `[NonSerialized]` and set it in one reset method (`InitData`). Keep only tuning values serialized.
+
+### 3. Make a refused hit say why
+Medium value, small effort.
+
+- **Problem:** `CheckZombie` and `BulletHitFilter.CanHit*` just return when a hit is refused. A wrong lane, a wrong flag and an airborne target all look the same on screen.
+- **Change:** have one function decide hits and return a reason (`Orbiting`, `OtherLane`, `Airborne`, and so on). Log it in development builds.
+
+## Larger restructuring
+
+### 4. One way to spawn a projectile
+- **Problem:** `CreateBullet.SetBullet`, `Port41BulletHelper.SpawnBullet` (which instantiates prefabs on its own path), `SpawnDirectionalBullet` and `SpawnLobbedBullet` each set up a bullet slightly differently.
+- **Change:** one factory that takes a description (type, row, damage, source, movement) and does all of the setup.
+
+### 5. Replace the movement integer
+- **Problem:** `theMovingWay` is a bare integer (including `-1` for "something else moves me"), referenced about 110 times. Movement also depends on mover components added at run time and on the `FreeAim` flag, and the hit rules depend on all three. Homing stars fired in a direction can be moved by two of them at once.
+- **Change:** one movement object per bullet, which also states whether it may hit other lanes.
+
+### 6. One registry for plants and bullets
+- **Problem:** numeric IDs are registered in `ResourceCatalog`, in the JSON manifests and in `CreateBullet.AddUniqueComponent`, with priority rules between them. ID 30 meaning a different projectile than the code expected broke Star Puff.
+- **Change:** one table (or ScriptableObject per entry) and named IDs.
+
+### 7. Catch broken links between animations and code
+- **Problem:** animations call methods by name, and a missing method does nothing visible. Some special attacks have events with no code behind them, and Star Nut had firing code nothing called.
+- **Change:** a test that checks every animation event has a receiver (part of item 1), then delete the uncalled methods.
+
+### 8. Organize by feature, not by porting batch
+- **Problem:** code sits in folders such as `Port41_B3`, `Port41_W6` and `Port41_M11b_Helpers`, so one plant's code, its bullet and its helpers are far apart.
+- **Change:** move to `Plants/`, `Bullets/`, `Zombies/` and so on. Do this last and on its own, because it touches nearly every file (`.meta` files must move with them).
