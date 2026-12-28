@@ -205,50 +205,18 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 	protected virtual void Start()
 	{
 		slider = Child(2)?.GetComponent<Slider>();
-		if (GameAPP.theBoardType == 1)
+		// Cards dealt by a mode itself are exempt from the level's rules.
+		if (!IsEvolutionCard && LevelSeedRules.Bans(theSeedType, isExtra))
 		{
-			switch (GameAPP.theBoardLevel)
-			{
-			case 15:
-			case 17:
-				if (theSeedType != 256)
-				{
-					Object.Destroy(base.gameObject);
-				}
-				else
-				{
-					theSeedCost = isExtra ? 150 : 75;
-				}
-				break;
-			case 39:
-				if (theSeedType != 256)
-				{
-					Object.Destroy(base.gameObject);
-				}
-				else
-				{
-					theSeedCost = isExtra ? 400 : 200;
-				}
-				break;
-			case 25:
-			case 26:
-				if (theSeedType == 9)
-				{
-					Object.Destroy(base.gameObject);
-				}
-				break;
-			case 35:
-			case 36:
-			{
-				int num = theSeedType;
-				if (num == 1 || num == 8 || num == 256)
-				{
-					Object.Destroy(base.gameObject);
-				}
-				break;
-			}
-			}
+			Object.Destroy(base.gameObject);
+			return;
 		}
+		if (!IsEvolutionCard && LevelSeedRules.Price(theSeedType) is int levelPrice)
+		{
+			theSeedCost = levelPrice;
+			daytimePenaltyApplied = false; // The level's price still takes the daytime surcharge.
+		}
+		if (!IsEvolutionCard && LevelSeedRules.Recharge(theSeedType) is float recharge) fullCD = CD = recharge;
 		if (!daytimePenaltyApplied && Board.Instance != null && !Board.Instance.isNight)
 		{
 			int num2 = theSeedType;

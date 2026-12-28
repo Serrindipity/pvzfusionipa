@@ -79,3 +79,4 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Happy Random (not yet played): the hand refreshes after 3 minutes, then every 90 s (60 s from wave 60), with matching card art, and zombies toughen as the level goes on. The original's four separate levelled card slots are still missing.
 - Also: mind-controlled bites get their travel buff, and the lighting buff now carries to later boards.
 - Buttered zombies now show butter on their head (not yet seen on screen; size and position may need adjusting).
+- Challenge and survival seed bans and prices now follow the original's table (not yet played). Levels 15/17/39 offer all six present cards again; Seed Rain, Last Stand, Loon, Random Mix and the tower-defence levels ban cards. Shooting levels still use the port's own lists.
