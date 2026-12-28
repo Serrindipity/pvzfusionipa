@@ -77,3 +77,4 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Still open: several travel buffs/debuffs have no code (revive, price x3, wounds); challenge card bans; Happy Random re-rolls wrongly.
 - Also fixed (not yet played): true damage strips armor; Squash cannot outright kill leader zombies; travel revive, triple price, permanent wounds and +20% attack now work outside custom travel; frozen producers and Magnet-shroom stay frozen.
 - Happy Random (not yet played): the hand refreshes after 3 minutes, then every 90 s (60 s from wave 60), with matching card art, and zombies toughen as the level goes on. The original's four separate levelled card slots are still missing.
+- Also: mind-controlled bites get their travel buff, and the lighting buff now carries to later boards.
