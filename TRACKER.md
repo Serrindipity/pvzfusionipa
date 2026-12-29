@@ -92,6 +92,7 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Main menu tombstone: a tap could open the button above or below. Taps now follow each stone's outline.
 - Roof rows were spaced 1.67 apart; the original's and the painted tiles are about 1.45.
 - Straight shots flew through the roof. As in the original, a shot on the sloped half now hits the tiles once the roof has risen 0.3 under it (about 1.4 units of travel); lobbed shots are unaffected. Not yet played.
+- Two shots hung in the air because a bullet number had been passed as a movement: the hypno cattail girl's aimed shot (and its normal shots used the wrong projectile) and the little cabbage squash's throw. Both now use the original's projectile and movement. Not yet played.
 - A plant could not be put in a flower pot without fusing with the pot. A free layer now takes a normal planting, as in the original.
 
 ## Upstream bugs (the original has them too; candidates to fix)

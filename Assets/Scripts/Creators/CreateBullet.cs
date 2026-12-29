@@ -38,7 +38,9 @@ public class CreateBullet : MonoBehaviour
 		NormalTrack = 33,
 		IceTrack = 34,
 		FireTrack = 35,
-		CherrySquashBullet = 36
+		CherrySquashBullet = 36,
+		SquashCabbage = 203,
+		MagicTrackHypno = 228
 	}
 
 	public static CreateBullet Instance;

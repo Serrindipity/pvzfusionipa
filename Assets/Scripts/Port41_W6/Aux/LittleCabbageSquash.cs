@@ -29,14 +29,23 @@ public class LittleCabbageSquash : MonoBehaviour
                 z.TakeDamage(11, Mathf.Max(180, attackDamage));
         }
     }
+    private const float ThrowSpread = 0.3f;
+    private const float DefaultGravity = 9.81f;
+
+    /// <summary>Throws the next squash cabbage forward at half damage; the chain ends off the lawn.</summary>
     public virtual void AnimShoot()
     {
         if (board == null) return;
-        int dmg = Mathf.Max(60, attackDamage);
         Vector3 pos = shoot != null ? shoot.position : transform.position;
-        var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 28, 203, dmg);
+        var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, (int)CreateBullet.BulletType.SquashCabbage,
+            (int)BulletMoveWay.External, Mathf.Max(1, attackDamage / 2));
         if (go != null && go.TryGetComponent<Bullet>(out var b))
-            b.theMovingWay = 203;
+        {
+            if (b is Bullet_squashCabbage cabbage) cabbage.small = small + 1;
+            var velocity = new Vector2(x + Random.Range(-ThrowSpread, ThrowSpread), y + Random.Range(-ThrowSpread, ThrowSpread));
+            var fall = Vector2.down * (dy > 0f ? dy : DefaultGravity);
+            go.AddComponent<Port41LobbedBulletMover>().InitFragmentFlight(b, velocity, fall);
+        }
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
     }
     public virtual void Die()
