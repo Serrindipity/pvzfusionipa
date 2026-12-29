@@ -50,7 +50,7 @@ public class CreateBullet : MonoBehaviour
 		Instance = this;
 	}
 
-	public GameObject SetBullet(float theX, float theY, int theRow, int theBulletType, int theMovingWay)
+	public GameObject SetBullet(float theX, float theY, int theRow, int theBulletType, BulletMoveWay theMovingWay)
 	{
 		if (Board.Instance == null) return null;
 		GameObject prefab = GameAPP.bulletPrefab[theBulletType];
@@ -72,7 +72,7 @@ public class CreateBullet : MonoBehaviour
 			bullet.Damage = 80;
 		else if (Port41ContentBootstrap.TryGetBulletDefaultDamage(theBulletType, out int defaultDamage) && defaultDamage > 0)
 			bullet.theBulletDamage = defaultDamage;
-		if (bullet is Bullet_winterMelon_ultimate winterMelon && theMovingWay == (int)BulletMoveWay.Throw
+		if (bullet is Bullet_winterMelon_ultimate winterMelon && theMovingWay == BulletMoveWay.Throw
 			&& UltimateWinterCloud.Instance != null && Lawnf.TravelAdvanced(AdvBuff.永寂新星))
 		{
 			winterMelon.theStatus = BulletStatus.Raised;

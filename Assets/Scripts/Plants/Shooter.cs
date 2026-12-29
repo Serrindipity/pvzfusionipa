@@ -91,7 +91,7 @@ public class Shooter : Attacker
     }
 
     protected virtual int GetBulletType() => 0;
-    protected virtual int GetBulletMoveWay() => 0;
+    protected virtual BulletMoveWay GetBulletMoveWay() => BulletMoveWay.MoveRight;
 
     protected virtual Bullet Shoot1()
     {

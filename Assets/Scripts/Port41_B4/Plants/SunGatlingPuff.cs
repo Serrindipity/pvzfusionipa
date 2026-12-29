@@ -13,7 +13,7 @@ public class SunGatlingPuff : Shooter
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.4f, 0.25f, 0f));
         int damage = attackDamage > 0 ? attackDamage : this.CalculateAttackDamage(20);
-        GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y, thePlantRow, SunSpike, (int)BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y, thePlantRow, SunSpike, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet))
             return null;
 

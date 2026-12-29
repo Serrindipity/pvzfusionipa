@@ -74,7 +74,7 @@ public class DiamondImitater : Imitater
         Vector3 pos = transform.position;
         if (CreateBullet.Instance != null)
         {
-            var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, 1, (int)BulletMoveWay.MoveRight);
+            var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, 1, BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
                 b.Damage = 180;
         }

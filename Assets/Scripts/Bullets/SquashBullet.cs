@@ -17,7 +17,7 @@ public class SquashBullet : Bullet
 	{
 		Zombie component = zombie.GetComponent<Zombie>();
 		component.TakeSourcedDamage(DamageType.Normal, theBulletDamage, fromType);
-		theMovingWay = (int)BulletMoveWay.External;
+		theMovingWay = BulletMoveWay.External;
 		Vy *= -0.75f;
 		GetComponent<BoxCollider2D>().enabled = false;
 		originY = shadow.transform.position.y;
@@ -33,7 +33,7 @@ public class SquashBullet : Bullet
 	{
 		if (IsDestructionRequested) return;
 		base.Update();
-		if (theMovingWay == (int)BulletMoveWay.MoveRight_threePeater && Mouse.Instance != null)
+		if (theMovingWay == BulletMoveWay.MoveRight_threePeater && Mouse.Instance != null)
 		{
 			Vector3 position = transform.position;
 			float targetY = Mouse.Instance.GetLandY(position.x, theBulletRow) + 1f;
@@ -42,7 +42,7 @@ public class SquashBullet : Bullet
 			if (shadow != null)
 				shadow.transform.position = new Vector3(position.x, position.y - 0.7f, shadow.transform.position.z);
 		}
-		else if (theMovingWay == (int)BulletMoveWay.External)
+		else if (theMovingWay == BulletMoveWay.External)
 		{
 			PositionUpdate();
 		}

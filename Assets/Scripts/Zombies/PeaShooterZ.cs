@@ -49,7 +49,7 @@ public class PeaShooterZ : Zombie
 
 		Vector3 position = muzzle.position;
 		if (isMindControlled) position.x += 0.4f;
-		int movement = (int)(isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left);
+		BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
 		int type = ResolveShotType();
 		GameObject projectile = type == 153
 			? Port41BulletHelper.SpawnBullet(position.x, position.y, theZombieRow, type, movement)

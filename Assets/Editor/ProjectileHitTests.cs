@@ -77,7 +77,7 @@ public class ProjectileHitTests
                 before = zombie.CurrentAllHealth;
                 var collider = zombie.GetComponent<Collider2D>();
                 Vector3 at = collider.bounds.center;
-                var made = CreateBullet.Instance.SetBullet(at.x, at.y, 0, id, (int)BulletMoveWay.MoveRight);
+                var made = CreateBullet.Instance.SetBullet(at.x, at.y, 0, id, BulletMoveWay.MoveRight);
                 shot = made.GetComponent<Bullet>();
                 if (shot.theBulletDamage <= 0) shot.theBulletDamage = 20;
                 Touch(shot, zombie, collider);

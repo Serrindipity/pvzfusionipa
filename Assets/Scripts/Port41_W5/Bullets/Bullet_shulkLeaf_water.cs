@@ -20,7 +20,7 @@ public class Bullet_shulkLeaf_water : Bullet_shulkLeaf
     {
         if (zombie == null || !zombie.TryGetComponent<Zombie>(out var target)) return;
 
-        if (theMovingWay == (int)BulletMoveWay.Spin)
+        if (theMovingWay == BulletMoveWay.Spin)
         {
             KeepHiting(target);
             return;
@@ -43,7 +43,7 @@ public class Bullet_shulkLeaf_water : Bullet_shulkLeaf
 
         Vector3 position = transform.position;
         var shot = Port41BulletHelper.SpawnBullet(position.x + 0.5f, position.y, row, theBulletType,
-            (int)BulletMoveWay.Spin, theBulletDamage);
+            BulletMoveWay.Spin, theBulletDamage);
         if (shot == null || !shot.TryGetComponent<Bullet_shulkLeaf_water>(out var leaf)) return;
 
         leaf.theBulletDamage = theBulletDamage;

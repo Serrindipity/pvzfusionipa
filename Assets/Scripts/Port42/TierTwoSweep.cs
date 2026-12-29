@@ -26,7 +26,7 @@ internal static class TierTwoSweep
             GameObject shotObj;
             if (i == 0)
             {
-                shotObj = Port41BulletHelper.SpawnBullet(pos.x, pos.y, owner.thePlantRow, type, (int)BulletMoveWay.MoveRight, owner.attackDamage * damageMultiplier);
+                shotObj = Port41BulletHelper.SpawnBullet(pos.x, pos.y, owner.thePlantRow, type, BulletMoveWay.MoveRight, owner.attackDamage * damageMultiplier);
             }
             else
             {

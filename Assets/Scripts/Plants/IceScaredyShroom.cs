@@ -34,7 +34,7 @@ public class IceScaredyShroom : ScaredyShroom
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.Puff_snow, (int)BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Puff_snow, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

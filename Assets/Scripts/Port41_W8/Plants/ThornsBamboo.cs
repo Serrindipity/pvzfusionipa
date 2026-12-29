@@ -63,7 +63,7 @@ public class ThornsBamboo : Bamboo
             if (prefab == null || !prefab.TryGetComponent<Bullet_snowBall>(out _)) continue;
 
             GameObject projectile = Port41BulletHelper.SpawnBullet(
-                origin.x, origin.y, thePlantRow, bulletType, (int)BulletMoveWay.Free);
+                origin.x, origin.y, thePlantRow, bulletType, BulletMoveWay.Free);
             if (projectile == null || !projectile.TryGetComponent<Bullet_snowBall>(out var snowball)) continue;
 
             snowball.parentPlant = gameObject;

@@ -23,7 +23,7 @@ public class Bullet_firePea_super : Bullet_pierce
             if (row == theBulletRow) continue;
 
             GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, ultimateFirePea,
-                (int)BulletMoveWay.MoveRight_threePeater, theBulletDamage * 2);
+                BulletMoveWay.MoveRight_threePeater, theBulletDamage * 2);
             if (shot != null && shot.TryGetComponent<Bullet>(out var projectile))
             {
                 projectile.Damage = theBulletDamage * 2;

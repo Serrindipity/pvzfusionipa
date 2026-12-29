@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>Spawns an explicitly chosen flight component with a registered visual template.</summary>
 public static class BulletHelper
 {
-    public static T Spawn<T>(int registeredTemplateId, Vector3 position, int row, int movement = 0, int damage = -1)
+    public static T Spawn<T>(int registeredTemplateId, Vector3 position, int row, BulletMoveWay movement = 0, int damage = -1)
         where T : Bullet
     {
         var board = Board.Instance;

@@ -130,7 +130,7 @@ public class BigStar : MonoBehaviour
             var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             // Homing stars steer themselves; plain ones fly straight out.
             var go = lumos || emperor
-                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, bulletType, -1, damage)
+                ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, bulletType, BulletMoveWay.External, damage)
                 : Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, row, direction, bulletType,
                     damage, speedMultiplier > 0f ? 6f * speedMultiplier : 6f);
             if (go == null || !go.TryGetComponent<Bullet>(out var star)) continue;

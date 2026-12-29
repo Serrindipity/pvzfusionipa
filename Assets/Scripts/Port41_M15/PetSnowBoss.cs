@@ -120,7 +120,7 @@ public class PetSnowBoss : MiniPet
         if (CreateBullet.Instance == null || GameAPP.theGameStatus != 0)
             return null;
 
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePetRow, type, (int)BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePetRow, type, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet))
             return null;
 

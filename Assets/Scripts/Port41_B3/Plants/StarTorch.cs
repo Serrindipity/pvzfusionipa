@@ -39,7 +39,7 @@ public class StarTorch : TorchWood
 
     private void FireStar(Bullet_star original, int bulletType)
     {
-        int? moveWay = original.theMovingWay == (int)BulletMoveWay.Stable ? (int)BulletMoveWay.Track : null;
+        BulletMoveWay? moveWay = original.theMovingWay == BulletMoveWay.Stable ? BulletMoveWay.Track : null;
         JalaTorch.ConvertBullet(original, this, bulletType, 20, moveWay);
     }
 

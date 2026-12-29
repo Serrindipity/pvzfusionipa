@@ -126,7 +126,7 @@ public static class Port41Round97FireTests
         pellet.Die();
         puff.AnimShoot3();
         var missile = board.GetComponentsInChildren<Bullet>().LastOrDefault(b => b.parentPlant == puff.gameObject && b.theBulletType == 116);
-        Require(missile != null && missile.theMovingWay == (int)BulletMoveWay.Track, "R97 IFV launches the tracking air projectile.");
+        Require(missile != null && missile.theMovingWay == BulletMoveWay.Track, "R97 IFV launches the tracking air projectile.");
         missile.Die();
         puff.AnimShoot2();
         Require(ground.theHealth <= 10000 - 5 * puff.attackDamage && board.GetComponentsInChildren<LineRenderer>().Any(r => r.gameObject.name == "IFV sniper beam"),

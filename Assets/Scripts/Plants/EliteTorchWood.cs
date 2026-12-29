@@ -7,7 +7,7 @@ public class EliteTorchWood : Plant
 		if (board == null || board != Board.Instance || collision == null
 			|| !collision.TryGetComponent<Bullet>(out var bullet) || bullet.hasHitTarget
 			|| bullet.torchWood == gameObject || bullet.isZombieBullet
-			|| (bullet.theMovingWay != (int)BulletMoveWay.MoveRight_threePeater && bullet.theBulletRow != thePlantRow))
+			|| (bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater && bullet.theBulletRow != thePlantRow))
 			return;
 
 		if (bullet.theBulletType == (int)CreateBullet.BulletType.Pea

@@ -158,7 +158,7 @@ public class ZombieBoss : Zombie
         CreateParticle.SetParticle(77, transform.position, Mathf.Clamp(targetRow, 0, 5));
         if (CreateBullet.Instance != null)
         {
-            var go = CreateBullet.Instance.SetBullet(transform.position.x - 0.8f, transform.position.y + 0.5f, targetRow, ballType > 0 ? ballType : 10, (int)BulletMoveWay.MoveRight);
+            var go = CreateBullet.Instance.SetBullet(transform.position.x - 0.8f, transform.position.y + 0.5f, targetRow, ballType > 0 ? ballType : 10, BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
             {
                 b.isZombieBullet = true;

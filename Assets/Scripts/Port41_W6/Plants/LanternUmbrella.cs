@@ -62,7 +62,7 @@ public class LanternUmbrella : CornUmbrella
         {
             Bullet incoming = board.bulletArray[i];
             if (incoming == null || !incoming.isZombieBullet
-                || incoming.theMovingWay == (int)BulletMoveWay.Throw
+                || incoming.theMovingWay == BulletMoveWay.Throw
                 || Mathf.Abs(incoming.theBulletRow - thePlantRow) > 1
                 || ((Vector2)incoming.transform.position - center).sqrMagnitude > ShieldRadius * ShieldRadius) continue;
 

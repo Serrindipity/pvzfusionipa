@@ -7,7 +7,7 @@ public class MoneyMelon : Melonpult
     public void AnimSuperShoot()
     {
         var muzzle = transform.Find("Shoot");
-        var go = CreateBullet.Instance.SetBullet(muzzle.position.x, muzzle.position.y, thePlantRow, 83, (int)BulletMoveWay.Cannon);
+        var go = CreateBullet.Instance.SetBullet(muzzle.position.x, muzzle.position.y, thePlantRow, 83, BulletMoveWay.Cannon);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

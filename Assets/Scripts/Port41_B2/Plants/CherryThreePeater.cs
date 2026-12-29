@@ -10,8 +10,8 @@ public class CherryThreePeater : ThreePeater
         position.x += 0.1f;
         GameObject shot = SpawnCherryPea(position, thePlantRow, 0);
         GameAPP.PlaySound(Random.Range(3, 5));
-        if (thePlantRow > 0) SpawnCherryPea(position, thePlantRow - 1, 4);
-        if (thePlantRow < board.roadNum - 1) SpawnCherryPea(position, thePlantRow + 1, 5);
+        if (thePlantRow > 0) SpawnCherryPea(position, thePlantRow - 1, BulletMoveWay.Fly);
+        if (thePlantRow < board.roadNum - 1) SpawnCherryPea(position, thePlantRow + 1, BulletMoveWay.Free);
         if (thePlantRow == 0 || thePlantRow == board.roadNum - 1)
             Invoke(nameof(ExtraCherryPea), 0.2f);
         return shot;
@@ -25,7 +25,7 @@ public class CherryThreePeater : ThreePeater
         SpawnCherryPea(position, thePlantRow, 0);
     }
 
-    private GameObject SpawnCherryPea(Vector3 position, int row, int moveWay)
+    private GameObject SpawnCherryPea(Vector3 position, int row, BulletMoveWay moveWay)
     {
         GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, 178, moveWay);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))

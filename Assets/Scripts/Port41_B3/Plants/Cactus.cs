@@ -108,7 +108,7 @@ public class Cactus : Shooter
     private GameObject SpawnCactusShot(Vector3 position)
     {
         if (CreateBullet.Instance == null) return null;
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, GetBulletType(), (int)BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, GetBulletType(), BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

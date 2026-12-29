@@ -30,7 +30,7 @@ public class StarScaredyShroom : ScaredyShroom
             if (muzzle == null) continue;
             Vector3 origin = muzzle.position;
             var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow,
-                bulletType: StarProjectile, movingWay: (int)BulletMoveWay.Free);
+                bulletType: StarProjectile, movingWay: BulletMoveWay.Free);
             if (shot == null || !shot.TryGetComponent<Bullet_star>(out var bullet)) continue;
 
             shot.transform.rotation = muzzle.rotation;

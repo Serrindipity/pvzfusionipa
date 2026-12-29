@@ -69,7 +69,7 @@ public class GoldMagnet : Plant
         float laneY = Mouse.Instance.GetBoxYFromRow(thePlantRow) + 0.25f;
         foreach (Bullet b in board.bulletArray.ToArray())
         {
-            if (b == null || b.isZombieBullet || b.theMovingWay != (int)BulletMoveWay.MoveRight) continue;
+            if (b == null || b.isZombieBullet || b.theMovingWay != BulletMoveWay.MoveRight) continue;
             if (Mathf.Abs(b.theBulletRow - thePlantRow) == 1 && _pulledBullets.Add(b.GetInstanceID()))
             {
                 b.theBulletRow = thePlantRow;

@@ -18,7 +18,7 @@ public class BlackJackbox : JackboxZombie
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(-0.4f, 0.3f, 0f));
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow,
-            Bullet_jackbox_black.ProjectileType, (int)BulletMoveWay.Throw);
+            Bullet_jackbox_black.ProjectileType, BulletMoveWay.Throw);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 
         boxThrown = true;

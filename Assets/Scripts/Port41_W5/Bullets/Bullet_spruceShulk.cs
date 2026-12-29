@@ -30,7 +30,7 @@ public class Bullet_spruceShulk : Bullet_spruce
         float side = currentDireciton.x < 0f ? -1f : 1f;
         Vector3 origin = transform.position + Vector3.right * (side * 0.5f);
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, target.theZombieRow, leafType,
-            (int)BulletMoveWay.Spin, Mathf.Max(1, theBulletDamage / 80));
+            BulletMoveWay.Spin, Mathf.Max(1, theBulletDamage / 80));
         if (shot == null || !shot.TryGetComponent<Bullet_shulkLeaf>(out var projectile)) return;
 
         projectile.fromType = fromType;

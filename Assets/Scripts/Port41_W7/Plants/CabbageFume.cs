@@ -22,7 +22,7 @@ public class CabbageFume : Plant
     internal static void RelayLobImpact(Bullet incoming, Board field)
     {
         if (field == null || Board.Instance != field || GameAPP.theGameStatus != 0
-            || incoming.isZombieBullet || (incoming.theMovingWay != (int)BulletMoveWay.Throw
+            || incoming.isZombieBullet || (incoming.theMovingWay != BulletMoveWay.Throw
                 && !incoming.TryGetComponent<Port41LobbedBulletMover>(out _))) return;
 
         int impactColumn = Lawnf.GetColumnFromX(incoming.transform.position.x);
@@ -43,7 +43,7 @@ public class CabbageFume : Plant
         if (CreateBullet.Instance == null || GameAPP.bulletPrefab[incoming.theBulletType] == null) return;
         relayOrigin = incoming.transform.position;
         GameObject projectile = CreateBullet.Instance.SetBullet(relayOrigin.x, relayOrigin.y,
-            thePlantRow, incoming.theBulletType, -1);
+            thePlantRow, incoming.theBulletType, BulletMoveWay.External);
         if (projectile == null || !projectile.TryGetComponent(out relay)) return;
 
         relay.theBulletDamage = incoming.theBulletDamage;

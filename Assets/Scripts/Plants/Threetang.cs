@@ -20,13 +20,13 @@ public class Threetang : Tanglekelp
 		if (board == null || board != Board.Instance || !board.TryGetComponent<CreateBullet>(out var factory) || shoot1 == null) return;
 
 		Vector3 position = shoot1.transform.position;
-		FireAtRow(factory, position, thePlantRow + 1, 5);
+		FireAtRow(factory, position, thePlantRow + 1, BulletMoveWay.Free);
 		FireAtRow(factory, position, thePlantRow, 0);
-		FireAtRow(factory, position, thePlantRow - 1, 4);
+		FireAtRow(factory, position, thePlantRow - 1, BulletMoveWay.Fly);
 		GameAPP.PlaySound(Random.Range(3, 5));
 	}
 
-	private void FireAtRow(CreateBullet factory, Vector3 position, int row, int movement)
+	private void FireAtRow(CreateBullet factory, Vector3 position, int row, BulletMoveWay movement)
 	{
 		if (row < 0 || row >= board.roadNum) return;
 		GameObject projectile = factory.SetBullet(position.x, position.y, row, 29, movement);

@@ -10,7 +10,7 @@ public class SquashKelpBullet : SquashBullet
 		{
 			component.SetGrap(2f);
 		}
-		theMovingWay = (int)BulletMoveWay.External;
+		theMovingWay = BulletMoveWay.External;
 		Vy *= -0.75f;
 		GetComponent<BoxCollider2D>().enabled = false;
 		originY = shadow.transform.position.y;

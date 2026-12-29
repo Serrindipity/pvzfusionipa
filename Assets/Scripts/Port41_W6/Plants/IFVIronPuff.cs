@@ -94,7 +94,7 @@ public class IFVIronPuff : IronPuff
     {
         if (shoot_pult == null || board == null) return;
         var shot = Port41BulletHelper.SpawnBullet(shoot_pult.position.x, shoot_pult.position.y, thePlantRow,
-            116, (int)BulletMoveWay.Track, attackDamage);
+            116, BulletMoveWay.Track, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.fromType = (MixData.PlantType)thePlantType;
         bullet.parentPlant = gameObject;

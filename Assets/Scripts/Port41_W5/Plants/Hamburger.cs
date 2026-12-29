@@ -94,7 +94,7 @@ public class Hamburger : Shooter
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(.4f, .4f, 0f));
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x + .1f, origin.y, thePlantRow,
-            type, (int)BulletMoveWay.MoveRight, damage, thePlantType);
+            type, BulletMoveWay.MoveRight, damage, thePlantType);
         GameAPP.PlaySound(Random.Range(3, 5), .5f, 1f);
         return shot != null ? shot.GetComponent<Bullet>() : null;
     }

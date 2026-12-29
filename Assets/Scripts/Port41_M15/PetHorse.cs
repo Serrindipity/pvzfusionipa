@@ -53,7 +53,7 @@ public class PetHorse : MiniPet
         GetExperience(1);
 
         Vector3 muzzle = shoot != null ? shoot.position : transform.position;
-        GameObject projectile = CreateBullet.Instance?.SetBullet(muzzle.x, muzzle.y, thePetRow, 90, (int)BulletMoveWay.MoveRight);
+        GameObject projectile = CreateBullet.Instance?.SetBullet(muzzle.x, muzzle.y, thePetRow, 90, BulletMoveWay.MoveRight);
         if (projectile != null && projectile.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = (int)shotDamage;

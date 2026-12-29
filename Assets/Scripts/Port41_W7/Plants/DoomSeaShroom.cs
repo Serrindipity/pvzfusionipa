@@ -34,7 +34,7 @@ public class DoomSeaShroom : Plant
         }
 
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row,
-            bulletType: DoomProjectile, movingWay: (int)BulletMoveWay.Throw);
+            bulletType: DoomProjectile, movingWay: BulletMoveWay.Throw);
         if (shot == null || !shot.TryGetComponent<Bullet_doom_throw>(out var bullet)) return;
 
         bullet.Damage = attackDamage;

@@ -31,7 +31,7 @@ public class BlackHole : MonoBehaviour
 
     private sealed class PulledBullet
     {
-        public int movement;
+        public BulletMoveWay movement;
         public float speed;
         public bool freeAim;
         public Port41DirectionalBulletMover mover;
@@ -239,7 +239,7 @@ public class BlackHole : MonoBehaviour
                 bullet.orbitOwner = this;
                 if (motion.mover != null) motion.mover.enabled = false;
                 if (body != null) body.velocity = Vector2.zero;
-                bullet.theMovingWay = (int)BulletMoveWay.External;
+                bullet.theMovingWay = BulletMoveWay.External;
                 bullet.StraightSpeed = 0f;
                 bullet.FreeAim = true;
             }
@@ -290,7 +290,7 @@ public class BlackHole : MonoBehaviour
         if (bullet == null) return;
         bullet.orbitOwner = null;
         if (bullet.hasHitTarget) return;
-        if (bullet.theMovingWay == (int)BulletMoveWay.External)
+        if (bullet.theMovingWay == BulletMoveWay.External)
         {
             bullet.theMovingWay = motion.movement;
             bullet.FreeAim = motion.freeAim;

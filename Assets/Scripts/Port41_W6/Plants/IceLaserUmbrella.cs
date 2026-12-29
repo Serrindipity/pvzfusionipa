@@ -191,7 +191,7 @@ public class IceLaserUmbrella : CornUmbrella
 
             var shot = Port41BulletHelper.SpawnBullet(origin.x + Random.Range(-.1f, .1f),
                 origin.y + Random.Range(-.1f, .1f), thePlantRow, charged ? 198 : 34,
-                (int)BulletMoveWay.Track, damage, thePlantType);
+                BulletMoveWay.Track, damage, thePlantType);
             if (shot != null && shot.TryGetComponent(out Bullet projectile))
             {
                 projectile.zombie = target.gameObject;

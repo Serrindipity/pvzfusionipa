@@ -596,7 +596,7 @@ public class BejeweledManager : MonoBehaviour
             {
                 float rad = deg * Mathf.Deg2Rad;
                 Vector3 spawn = origin + new Vector3(Mathf.Cos(rad) * radius, Mathf.Sin(rad) * radius, 0f);
-                var go = CreateBullet.Instance.SetBullet(spawn.x, spawn.y, plant.thePlantRow, bulletType, (int)BulletMoveWay.MoveRight);
+                var go = CreateBullet.Instance.SetBullet(spawn.x, spawn.y, plant.thePlantRow, bulletType, BulletMoveWay.MoveRight);
                 if (go == null) continue;
                 go.transform.rotation = Quaternion.Euler(0f, 0f, deg);
                 if (go.TryGetComponent<Bullet>(out var bullet))
@@ -617,7 +617,7 @@ public class BejeweledManager : MonoBehaviour
             {
                 float rad = deg * Mathf.Deg2Rad;
                 Vector3 spawn = origin + new Vector3(Mathf.Cos(rad) * radius, Mathf.Sin(rad) * radius, 0f);
-                var go = CreateBullet.Instance.SetBullet(spawn.x, spawn.y, plant.thePlantRow, bulletType, (int)BulletMoveWay.MoveRight);
+                var go = CreateBullet.Instance.SetBullet(spawn.x, spawn.y, plant.thePlantRow, bulletType, BulletMoveWay.MoveRight);
                 if (go == null) continue;
                 go.transform.rotation = Quaternion.Euler(0f, 0f, deg);
                 if (go.TryGetComponent<Bullet>(out var bullet))

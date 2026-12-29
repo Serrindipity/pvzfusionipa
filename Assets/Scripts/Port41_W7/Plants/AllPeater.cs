@@ -172,7 +172,7 @@ public class AllPeater : Shooter
             float currentY = board.SceneLayout?.HeightAtX(thePlantRow, origin.x) ?? Lawnf.GetBoxYFromRow(thePlantRow);
             origin.y += targetY - currentY;
         }
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, 0, (int)BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, 0, BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = damage;

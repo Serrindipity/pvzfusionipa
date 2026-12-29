@@ -41,7 +41,7 @@ public class UltimateFireSeaShroom : Shooter, IChargeByFire
         int damage = (int)(attackDamage * (1f + this.GetAttributeCount() * chargeScale) * (1f + thisCount * .08f));
         if (Lawnf.TravelUltimate(UltiBuff.三昧真火)) damage *= 3;
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 180,
-            (int)BulletMoveWay.MoveRight, damage);
+            BulletMoveWay.MoveRight, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.fromType = (MixData.PlantType)thePlantType;

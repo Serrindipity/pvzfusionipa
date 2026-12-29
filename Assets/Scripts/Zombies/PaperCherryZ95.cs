@@ -165,7 +165,7 @@ public class PaperCherryZ95 : PaperZombie
 			return null;
 
 		Vector3 position = head.GetChild(0).position;
-		int movement = (int)(isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left);
+		BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
 		GameObject projectile = CreateBullet.Instance.SetBullet(position.x, position.y - 0.1f, theZombieRow, 3, movement);
 		if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet))
 			return null;

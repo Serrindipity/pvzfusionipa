@@ -24,7 +24,8 @@ public class ThreePot : Pot
             var shot = shooter.PublicShoot1();
             if (shot == null) continue;
             int row = Mathf.Clamp(shot.theBulletRow + offset, 0, board.roadNum - 1);
-            shot.theMovingWay = row == shot.theBulletRow ? 0 : offset < 0 ? 4 : 5;
+            shot.theMovingWay = row == shot.theBulletRow ? BulletMoveWay.MoveRight
+                : offset < 0 ? BulletMoveWay.Fly : BulletMoveWay.Free;
             shot.theBulletRow = row;
             shot.Damage = Mathf.Max(1, shot.Damage / 2);
         }

@@ -23,11 +23,11 @@ public class Bullet_shulkLeaf : Bullet_pierce
     {
         base.FixedUpdate();
         if (IsDestructionRequested || GameAPP.theGameStatus != 0) return;
-        if (theMovingWay == (int)BulletMoveWay.SmoothTrack)
+        if (theMovingWay == BulletMoveWay.SmoothTrack)
             SmoothTrackUpdate();
         if (leafVisual != null)
         {
-            float xSpeed = theMovingWay == (int)BulletMoveWay.Spin ? 0f : currentDireciton.x;
+            float xSpeed = theMovingWay == BulletMoveWay.Spin ? 0f : currentDireciton.x;
             float rotationSpeed = xSpeed > 0f ? -600f : 600f;
             leafVisual.Rotate(0f, 0f, rotationSpeed * Time.fixedDeltaTime);
         }

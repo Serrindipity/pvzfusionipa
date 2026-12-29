@@ -128,7 +128,7 @@ public class MagnetSquashNut : WallNut
             if (StoredBulletCount >= capacity) break;
             if (!hit.TryGetComponent<Bullet>(out var bullet) || !bullet.isActiveAndEnabled || bullet.hasHitTarget
                 || bullet.isZombieBullet || bullet.theBulletType == 165
-                || (bullet.theMovingWay != (int)BulletMoveWay.MoveRight && bullet.theMovingWay != (int)BulletMoveWay.MoveRight_threePeater))
+                || (bullet.theMovingWay != BulletMoveWay.MoveRight && bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater))
                 continue;
 
             GameObject visual = CreateProjectile(bullet);

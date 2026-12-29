@@ -56,7 +56,7 @@ public class ScaredyDoom : ScaredyShroom
 		}
 
 		Vector3 origin = (transform.Find("Shoot") ?? transform).position;
-		GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, 22, (int)BulletMoveWay.MoveRight);
+		GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, 22, BulletMoveWay.MoveRight);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 		bullet.fromType = (MixData.PlantType)thePlantType;
 		bullet.Damage = attackDamage;

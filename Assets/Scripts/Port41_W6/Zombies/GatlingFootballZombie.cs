@@ -27,7 +27,7 @@ public class GatlingFootballZombie : Zombie
         if (shoot == null || CreateBullet.Instance == null) return null;
         Vector3 origin = shoot.position;
         origin.x += isMindControlled ? 0.4f : -0.4f;
-        int movement = (int)(isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left);
+        BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
         GameObject projectile = bulletType == 229
             ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, theZombieRow, bulletType, movement)
             : CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, bulletType, movement);

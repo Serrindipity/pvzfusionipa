@@ -44,7 +44,7 @@ public class LanternCactus : Cactus
             return null;
         }
         var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, light == 1 ? 38 : 106,
-            airborne ? (int)BulletMoveWay.Fly : (int)BulletMoveWay.MoveRight, attackDamage);
+            airborne ? BulletMoveWay.Fly : BulletMoveWay.MoveRight, attackDamage);
         if (shot != null && shot.TryGetComponent(out Bullet bullet))
         {
             bullet.fromType = (MixData.PlantType)thePlantType;

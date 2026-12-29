@@ -42,7 +42,7 @@ public class ThreeSquash : ThreePeater
 
     private Bullet SpawnSquash(Vector3 position, int row, BulletMoveWay movement, bool assignDamage)
     {
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, (int)CreateBullet.BulletType.Squash, (int)movement);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, (int)CreateBullet.BulletType.Squash, movement);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         if (assignDamage)
         {

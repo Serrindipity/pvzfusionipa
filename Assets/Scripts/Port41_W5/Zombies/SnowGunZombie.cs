@@ -45,7 +45,7 @@ public class SnowGunZombie : Zombie
         if (travelTime <= 0f || GameAPP.bulletPrefab[SnowballType] == null) return;
 
         var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, theZombieRow, SnowballType,
-            (int)BulletMoveWay.Throw);
+            BulletMoveWay.Throw);
         if (shot == null || !shot.TryGetComponent<Bullet_snowBall>(out var snowball)) return;
 
         snowball.isZombieBullet = !isMindControlled;

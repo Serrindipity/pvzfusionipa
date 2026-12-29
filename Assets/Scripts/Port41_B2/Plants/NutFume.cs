@@ -30,7 +30,7 @@ public class NutFume : Shooter
     protected override Bullet Shoot1()
     {
         Vector3 origin = shoot != null ? shoot.position : transform.position;
-        var go = CreateBullet.Instance.SetBullet(origin.x + .1f, origin.y, thePlantRow, 171, (int)BulletMoveWay.MoveRight);
+        var go = CreateBullet.Instance.SetBullet(origin.x + .1f, origin.y, thePlantRow, 171, BulletMoveWay.MoveRight);
         if (go == null || !go.TryGetComponent<Bullet>(out var shot)) return null;
         shot.Damage = attackDamage + this.GetAttributeCount();
         shot.fromType = (MixData.PlantType)thePlantType;

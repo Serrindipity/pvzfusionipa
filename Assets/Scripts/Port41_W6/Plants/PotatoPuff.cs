@@ -24,7 +24,7 @@ public class PotatoPuff : SmallPuff
     protected GameObject FirePortBullet(int altOffsetY = 0)
     {
         const int potatoPuffProjectile = 92;
-        const int shortStraightFlight = 3;
+        const BulletMoveWay shortStraightFlight = BulletMoveWay.Track;
         if (board == null || GameAPP.bulletPrefab[potatoPuffProjectile] == null) return null;
 
         Transform muzzle = transform.Find("Shoot") ?? transform.Find("shoot");

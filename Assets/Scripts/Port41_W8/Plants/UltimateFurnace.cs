@@ -186,7 +186,7 @@ public class UltimateFurnace : SuperFurnace
 
         Vector3 origin = es2 != null ? es2.transform.position : transform.position;
         GameObject projectile = Port41BulletHelper.SpawnBullet(
-            origin.x, origin.y, thePlantRow, RecoveryBullet, (int)BulletMoveWay.Throw);
+            origin.x, origin.y, thePlantRow, RecoveryBullet, BulletMoveWay.Throw);
         if (projectile == null || !projectile.TryGetComponent<Bullet_iceBlock_recover>(out var bullet)) return;
 
         bullet.parentPlant = gameObject;

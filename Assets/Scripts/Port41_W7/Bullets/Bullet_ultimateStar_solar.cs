@@ -32,6 +32,6 @@ public class Bullet_ultimateStar_solar : Bullet_ultimateStar
 
     public virtual void UpdateMoveWay()
     {
-        theMovingWay = (int)BulletMoveWay.Left;
+        theMovingWay = BulletMoveWay.Left;
     }
 }

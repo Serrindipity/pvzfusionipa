@@ -79,7 +79,7 @@ public class GoldThreeTorch : TorchWood
         var token = this.GetCancellationTokenOnDestroy();
         if (await UniTask.Delay(60, cancellationToken: token).SuppressCancellationThrow()) return;
         float y = Mouse.Instance != null ? Mouse.Instance.GetBoxYFromRow(theRow) : (transform.position.y + offset * 0.5f);
-        GameObject go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.35f, y, theRow, (int)theBulletType, (int)theMoveWay, Mathf.RoundToInt(theDamage));
+        GameObject go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.35f, y, theRow, (int)theBulletType, theMoveWay, Mathf.RoundToInt(theDamage));
         if (go != null && go.TryGetComponent<Bullet>(out var nb))
         {
             nb.torchWood = gameObject;

@@ -17,14 +17,14 @@ public class MagnetNut : WallNut
     private const float BulletLifetime = 20f;
     private const int UltimateSunBullet = 165;
     private const int RogueBullet = 245;
-    private const int Stationary = -1;
+    private const BulletMoveWay Stationary = BulletMoveWay.External;
 
     private sealed class CapturedBullet
     {
         public Bullet Bullet;
         public float Angle;
         public int FireLevel;
-        public int OriginalMovement;
+        public BulletMoveWay OriginalMovement;
         public bool WasFreeAim;
         public Port41DirectionalBulletMover Mover;
     }
@@ -119,8 +119,8 @@ public class MagnetNut : WallNut
             Bullet bullet = hit.GetComponentInParent<Bullet>();
             if (bullet == null || !bullet.isActiveAndEnabled || bullet.hasHitTarget || bullet.orbitOwner != null
                 || bullet.theBulletType == UltimateSunBullet
-                || bullet.theMovingWay != (int)BulletMoveWay.MoveRight
-                    && bullet.theMovingWay != (int)BulletMoveWay.MoveRight_threePeater) continue;
+                || bullet.theMovingWay != BulletMoveWay.MoveRight
+                    && bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater) continue;
 
             Vector2 offset = bullet.transform.position - center;
             Capture(bullet, Mathf.Atan2(offset.y, offset.x));
@@ -203,7 +203,7 @@ public class MagnetNut : WallNut
     private void ShootOrbitBullet(Vector3 center, int type, int damage, float angle, bool aura)
     {
         GameObject shot = Port41BulletHelper.SpawnBullet(center.x, center.y, thePlantRow, type,
-            (int)BulletMoveWay.MoveRight, damage, thePlantType);
+            BulletMoveWay.MoveRight, damage, thePlantType);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         if (!Full) Capture(bullet, angle);
         if (aura)

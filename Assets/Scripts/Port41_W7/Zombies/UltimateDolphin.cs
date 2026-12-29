@@ -117,7 +117,7 @@ public class UltimateDolphin : Zombie
     {
         var factory = CreateBullet.Instance;
         if (factory == null) return null;
-        GameObject projectile = factory.SetBullet(position.x, position.y, row, (int)GetBulletType(), (int)movement);
+        GameObject projectile = factory.SetBullet(position.x, position.y, row, (int)GetBulletType(), movement);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = theAttackDamage;

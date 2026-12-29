@@ -37,7 +37,7 @@ public class CactusPuff : Shooter
         Transform nozzle = transform.Find("Shoot") ?? transform.Find("shoot") ?? transform.Find("S");
         Vector3 position = nozzle != null ? nozzle.position : transform.position + new Vector3(0.45f, 0.35f, 0f);
         // The port's built-in homing mode retargets across rows. Keep movement and acquisition together.
-        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, CactusBulletType, -1);
+        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, CactusBulletType, BulletMoveWay.External);
         if (shot == null || !shot.TryGetComponent<Bullet_cactus>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

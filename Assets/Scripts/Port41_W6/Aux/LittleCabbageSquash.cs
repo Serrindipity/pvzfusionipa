@@ -38,7 +38,7 @@ public class LittleCabbageSquash : MonoBehaviour
         if (board == null) return;
         Vector3 pos = shoot != null ? shoot.position : transform.position;
         var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, (int)CreateBullet.BulletType.SquashCabbage,
-            (int)BulletMoveWay.External, Mathf.Max(1, attackDamage / 2));
+            BulletMoveWay.External, Mathf.Max(1, attackDamage / 2));
         if (go != null && go.TryGetComponent<Bullet>(out var b))
         {
             if (b is Bullet_squashCabbage cabbage) cabbage.small = small + 1;

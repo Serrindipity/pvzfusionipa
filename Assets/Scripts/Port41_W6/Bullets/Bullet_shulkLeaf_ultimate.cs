@@ -20,7 +20,7 @@ public class Bullet_shulkLeaf_ultimate : Bullet_pierce
     protected override void Start()
     {
         base.Start();
-        if (theMovingWay == (int)BulletMoveWay.SmoothTrack && TryGetComponent<Collider2D>(out var collider))
+        if (theMovingWay == BulletMoveWay.SmoothTrack && TryGetComponent<Collider2D>(out var collider))
             collider.enabled = false;
     }
 
@@ -55,7 +55,7 @@ public class Bullet_shulkLeaf_ultimate : Bullet_pierce
     protected override void FixedUpdate()
     {
         if (IsDestructionRequested || GameAPP.theGameStatus != 0) return;
-        if (theMovingWay != (int)BulletMoveWay.SmoothTrack)
+        if (theMovingWay != BulletMoveWay.SmoothTrack)
         {
             base.FixedUpdate();
             return;
@@ -106,7 +106,7 @@ public class Bullet_shulkLeaf_ultimate : Bullet_pierce
 
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        if (theMovingWay != (int)BulletMoveWay.SmoothTrack)
+        if (theMovingWay != BulletMoveWay.SmoothTrack)
             base.OnTriggerEnter2D(collision);
     }
 }

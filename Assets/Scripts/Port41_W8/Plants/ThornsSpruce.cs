@@ -52,7 +52,7 @@ public class ThornsSpruce : Plant
         int bulletType = attackPlant ? Snowball : BlackSnowball;
         if (GameAPP.bulletPrefab[bulletType] == null) return;
         GameObject projectile = Port41BulletHelper.SpawnBullet(
-            origin.x, origin.y, thePlantRow, bulletType, (int)BulletMoveWay.Free);
+            origin.x, origin.y, thePlantRow, bulletType, BulletMoveWay.Free);
         if (projectile != null && projectile.TryGetComponent<Bullet_snowBall>(out var snowball))
         {
             snowball.parentPlant = gameObject;

@@ -26,7 +26,7 @@ public class SquashSpike : Caltrop
 
 		GameAPP.PlaySound(Random.Range(0, 3));
 		GameAPP.PlaySound(Random.Range(72, 74));
-		GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y + 0.5f, thePlantRow, 28, (int)BulletMoveWay.MoveRight);
+		GameObject shot = CreateBullet.Instance?.SetBullet(origin.x, origin.y + 0.5f, thePlantRow, 28, BulletMoveWay.MoveRight);
 		if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
 		{
 			bullet.Damage = attackDamage * 2;

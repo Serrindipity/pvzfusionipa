@@ -22,7 +22,7 @@ public class StarfruitMagnet : StarFruit
     {
         if (board == null || _transform == null) return;
         Vector3 origin = _transform.position;
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, GetBulletType(), (int)theMovingWay, attackDamage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, GetBulletType(), theMovingWay, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.transform.rotation = _transform.rotation;

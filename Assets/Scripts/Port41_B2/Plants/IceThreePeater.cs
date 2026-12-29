@@ -71,7 +71,8 @@ public class IceThreePeater : ThreePeater
         foreach (int row in rows)
         {
             int delta = row - thePlantRow;
-            int movement = delta == 0 ? 0 : delta < 0 ? 4 : 5;
+            BulletMoveWay movement = delta == 0 ? BulletMoveWay.MoveRight
+                : delta < 0 ? BulletMoveWay.Fly : BulletMoveWay.Free;
             int launchRow = row - System.Math.Sign(delta);
             float y = origin.y + Lawnf.GetBoxYFromRow(launchRow) - Lawnf.GetBoxYFromRow(thePlantRow);
             GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, y, row, type, movement);

@@ -10,7 +10,7 @@ public class IcePuff : PeaSmallPuff
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.3f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.IceSpark_small, (int)BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.IceSpark_small, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

@@ -89,7 +89,7 @@ public class UltimateJalaGatling : Shooter
                 b.transform.rotation = rot;
                 if (b.TryGetComponent<Rigidbody2D>(out var rb)) rb.rotation = angle;
                 b.theBulletDamage = dmg;
-                b.theMovingWay = (int)way;
+                b.theMovingWay = way;
                 BulletUpdate(b);
                 if (first == null) first = b;
             }

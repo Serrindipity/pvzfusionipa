@@ -50,7 +50,7 @@ public class Tower_cherryShooter : TowerPlant
         return shoot != null ? shoot.position : transform.position + new Vector3(0.45f, 0.35f, 0f);
     }
 
-    private GameObject SpawnCherry(Vector3 position, int moveWay, int damage)
+    private GameObject SpawnCherry(Vector3 position, BulletMoveWay moveWay, int damage)
     {
         GameObject projectile = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow,
             (int)CreateBullet.BulletType.SuperCherry, moveWay, damage);
@@ -65,7 +65,7 @@ public class Tower_cherryShooter : TowerPlant
     public override void AnimShoot()
     {
         if (board == null) return;
-        SpawnCherry(GetShootPosition(), (int)TowardsMoveWay, Damage);
+        SpawnCherry(GetShootPosition(), TowardsMoveWay, Damage);
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
     }
 }

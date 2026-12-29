@@ -74,7 +74,7 @@ public class FloatingFumeShroom : FumeShroom
                 float ground = Mouse.Instance != null ? Mouse.Instance.GetLandY(x, row) : Lawnf.GetBoxYFromRow(row);
                 float y = Mathf.Max(ground + 0.9f, cloudY + Random.Range(-0.08f, 0.08f));
                 GameObject shot = Port41BulletHelper.SpawnBullet(x, y, row, SporeBullet,
-                    (int)BulletMoveWay.Throw, damage, thePlantType);
+                    BulletMoveWay.Throw, damage, thePlantType);
                 if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
                 bullet.Damage = damage;
                 bullet.parentPlant = gameObject;

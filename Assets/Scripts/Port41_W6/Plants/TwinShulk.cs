@@ -33,7 +33,7 @@ public class TwinShulk : Shulkflower
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.35f, 0f));
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 94,
-            (int)BulletMoveWay.SmoothTrack, attackDamage * 2);
+            BulletMoveWay.SmoothTrack, attackDamage * 2);
         if (shot == null || !shot.TryGetComponent<Bullet_shulkLeaf>(out var leaf)) return null;
 
         shot.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(170, 190));

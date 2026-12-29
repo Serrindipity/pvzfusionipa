@@ -20,15 +20,15 @@ public class SuperThreePeater : ThreePeater
             for (int row = 0; row < board.roadNum; row++)
             {
                 float y = origin.y + Lawnf.GetBoxYFromRow(row) - Lawnf.GetBoxYFromRow(thePlantRow);
-                Bullet shot = SpawnShot(new Vector3(origin.x, y, origin.z), row, 2);
+                Bullet shot = SpawnShot(new Vector3(origin.x, y, origin.z), row, BulletMoveWay.MoveRight_threePeater);
                 if (first == null) first = shot;
             }
             return first;
         }
 
         Bullet center = SpawnShot(origin, thePlantRow, 0);
-        if (thePlantRow > 0) SpawnShot(origin, thePlantRow - 1, 4);
-        if (thePlantRow < board.roadNum - 1) SpawnShot(origin, thePlantRow + 1, 5);
+        if (thePlantRow > 0) SpawnShot(origin, thePlantRow - 1, BulletMoveWay.Fly);
+        if (thePlantRow < board.roadNum - 1) SpawnShot(origin, thePlantRow + 1, BulletMoveWay.Free);
         if (thePlantRow == 0 || thePlantRow == board.roadNum - 1) Invoke(nameof(FireExtraCenterShot), 0.2f);
         return center;
     }
@@ -57,7 +57,7 @@ public class SuperThreePeater : ThreePeater
             SpawnShot(GetShotOrigin(), thePlantRow, 0);
     }
 
-    private Bullet SpawnShot(Vector3 origin, int row, int movement)
+    private Bullet SpawnShot(Vector3 origin, int row, BulletMoveWay movement)
     {
         if (CreateBullet.Instance == null) return null;
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, row, ProjectileType, movement);

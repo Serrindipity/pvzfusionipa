@@ -22,7 +22,7 @@ public class BlackFootballZombie_c2 : BlackFootballZombie_b
         if (shoot == null || CreateBullet.Instance == null) return;
         Vector3 origin = shoot.position;
         origin.x += isMindControlled ? 0.4f : -0.4f;
-        int movement = (int)(isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left);
+        BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
         GameObject projectile = CreateBullet.Instance.SetBullet(
             origin.x, origin.y, theZombieRow, (int)CreateBullet.BulletType.IronPea, movement);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;

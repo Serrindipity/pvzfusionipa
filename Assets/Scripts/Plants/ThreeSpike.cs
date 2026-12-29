@@ -62,7 +62,7 @@ public class ThreeSpike : Caltrop
 	private void LaunchSpike(float x, float y, int row, BulletMoveWay moveWay)
 	{
 		Port41BulletHelper.SpawnBullet(x, y, row, (int)CreateBullet.BulletType.ThreeSpike,
-			(int)moveWay, 5, thePlantType);
+			moveWay, 5, thePlantType);
 	}
 
 	private void ExtraBullet()

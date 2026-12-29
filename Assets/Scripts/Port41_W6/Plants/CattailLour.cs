@@ -6,7 +6,7 @@ public class CattailLour : CattailPlant
 {
     private const int DefaultBullet = 91;
     private const int AlternateBullet = 185;
-    private const int TrackMovement = 6;
+    private const BulletMoveWay TrackMovement = BulletMoveWay.Left;
     private const int FlyShotLimit = 60;
     private const float FlyVolleyInterval = 0.15f;
     private readonly HashSet<GameObject> supplyFlies = new HashSet<GameObject>();
@@ -52,12 +52,12 @@ public class CattailLour : CattailPlant
         Transform muzzle = fly.transform.childCount > 0 ? fly.transform.GetChild(0) : fly.transform;
         int multiplier = Lawnf.TravelAdvanced(16) ? 3 : 1;
         SpawnShot(muzzle.position, 0, multiplier);
-        SpawnShot(muzzle.position, (int)BulletMoveWay.Stable, multiplier)?.LaunchFromSupply(1f);
-        SpawnShot(muzzle.position, (int)BulletMoveWay.Stable, multiplier)?.LaunchFromSupply(-1f);
+        SpawnShot(muzzle.position, BulletMoveWay.Stable, multiplier)?.LaunchFromSupply(1f);
+        SpawnShot(muzzle.position, BulletMoveWay.Stable, multiplier)?.LaunchFromSupply(-1f);
         shootCount += 3;
     }
 
-    private Bullet_lourCactus SpawnShot(Vector3 origin, int movement, int multiplier)
+    private Bullet_lourCactus SpawnShot(Vector3 origin, BulletMoveWay movement, int multiplier)
     {
         int damage = (int)System.Math.Min((long)attackDamage * multiplier, int.MaxValue);
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow,

@@ -9,19 +9,19 @@ public class Bullet_jackbox_black : Bullet
 
     protected override void Update()
     {
-        if (theMovingWay != (int)BulletMoveWay.Throw) base.Update();
+        if (theMovingWay != BulletMoveWay.Throw) base.Update();
     }
 
     protected override void FixedUpdate()
     {
         if (IsDestructionRequested || GameAPP.theGameStatus != 0) return;
-        if (theMovingWay == (int)BulletMoveWay.Throw) JumpUpdate();
+        if (theMovingWay == BulletMoveWay.Throw) JumpUpdate();
         base.FixedUpdate();
     }
 
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
-        if (theMovingWay != (int)BulletMoveWay.Throw) base.OnTriggerEnter2D(collision);
+        if (theMovingWay != BulletMoveWay.Throw) base.OnTriggerEnter2D(collision);
     }
 
     protected override bool Blocked(Plant plant)

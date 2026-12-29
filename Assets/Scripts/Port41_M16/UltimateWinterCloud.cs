@@ -61,7 +61,7 @@ public class UltimateWinterCloud : MonoBehaviour
             int row = i % board.roadNum;
             float x = target != null ? target.shadow.transform.position.x + Random.Range(-2f, 2f)
                 : transform.position.x + Random.Range(Lawnf.GetBoxXFromColumn(0), Lawnf.GetBoxXFromColumn(board.columnNum - 1));
-            var go = CreateBullet.Instance?.SetBullet(x, transform.position.y, row, 176, (int)BulletMoveWay.Throw);
+            var go = CreateBullet.Instance?.SetBullet(x, transform.position.y, row, 176, BulletMoveWay.Throw);
             if (go == null || !go.TryGetComponent<Bullet_winterMelon_ultimate>(out var melon)) continue;
             melon.Damage = 300;
             melon.fromType = MixData.PlantType.UltimateWinterMelon;

@@ -75,7 +75,7 @@ public class FlyingThreePeater : ThreePeater
         if (GameAPP.bulletPrefab[superFirePea] == null) return null;
 
         // Legacy threepeater movement modes 4 and 5 carry shots into the neighbouring lane.
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, superFirePea, (int)movement, attackDamage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, superFirePea, movement, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
             bullet.fromType = (MixData.PlantType)thePlantType;
         return shot;

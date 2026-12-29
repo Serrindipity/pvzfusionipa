@@ -9,7 +9,7 @@ public class SuperHypno : PeaShooter
 		if (board == null || CreateBullet.Instance == null) return null;
 
 		Vector3 origin = (transform.Find("Shoot") ?? transform).position;
-		GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, 14, (int)BulletMoveWay.MoveRight);
+		GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, 14, BulletMoveWay.MoveRight);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
 		bullet.fromType = (MixData.PlantType)thePlantType;

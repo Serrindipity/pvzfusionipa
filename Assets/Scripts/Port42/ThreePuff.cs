@@ -29,7 +29,7 @@ public class ThreePuff : Shooter
     {
         if (muzzle == null || board == null || CreateBullet.Instance == null) return null;
         Vector3 pos = muzzle.position;
-        GameObject obj = CreateBullet.Instance.SetBullet(pos.x + 0.1f, pos.y, thePlantRow, (int)CreateBullet.BulletType.PuffPea, (int)BulletMoveWay.MoveRight);
+        GameObject obj = CreateBullet.Instance.SetBullet(pos.x + 0.1f, pos.y, thePlantRow, (int)CreateBullet.BulletType.PuffPea, BulletMoveWay.MoveRight);
         if (obj == null || !obj.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

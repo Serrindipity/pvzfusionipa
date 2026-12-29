@@ -48,9 +48,9 @@ public class UltimatePresentKelp : ThreePeater
 
         int rowCount = board.roadNum;
         if (thePlantRow > 0)
-            SpawnKelp(origin, thePlantRow - 1, 4);
+            SpawnKelp(origin, thePlantRow - 1, BulletMoveWay.Fly);
         if (thePlantRow < rowCount - 1)
-            SpawnKelp(origin, thePlantRow + 1, 5);
+            SpawnKelp(origin, thePlantRow + 1, BulletMoveWay.Free);
         if (thePlantRow == 0 || thePlantRow == rowCount - 1)
             Invoke(nameof(ExtraKelp), 0.2f);
         return bullet;
@@ -69,7 +69,7 @@ public class UltimatePresentKelp : ThreePeater
             SpawnKelp(GetMuzzlePosition(), thePlantRow, 0);
     }
 
-    private Bullet SpawnKelp(Vector2 position, int row, int movingWay)
+    private Bullet SpawnKelp(Vector2 position, int row, BulletMoveWay movingWay)
     {
         if (GameAPP.bulletPrefab[GoldSquashKelpType] == null) return null;
         var projectile = Port41BulletHelper.SpawnBullet(

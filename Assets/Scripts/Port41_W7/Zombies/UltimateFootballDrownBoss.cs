@@ -1131,7 +1131,7 @@ public class UltimateFootballDrownBoss : Zombie
         if (board == null || theStatus == (int)ZombieStatus.Dying || CreateBullet.Instance == null) return;
 
         Vector3 origin = shoot != null ? shoot.position : transform.position;
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, 0, (int)BulletMoveWay.Left);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, 0, BulletMoveWay.Left);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.isZombieBullet = true;

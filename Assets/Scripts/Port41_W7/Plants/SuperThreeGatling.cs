@@ -99,7 +99,7 @@ public class SuperThreeGatling : ThreePeater
         bool adjacent = row != thePlantRow;
         float x = origin.x + Random.Range(-0.1f, 0.1f);
         float y = origin.y + Random.Range(-0.1f, 0.1f);
-        int movement = adjacent ? (int)BulletMoveWay.MoveRight_threePeater : (int)BulletMoveWay.MoveRight;
+        BulletMoveWay movement = adjacent ? BulletMoveWay.MoveRight_threePeater : BulletMoveWay.MoveRight;
         GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Pea, movement);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 

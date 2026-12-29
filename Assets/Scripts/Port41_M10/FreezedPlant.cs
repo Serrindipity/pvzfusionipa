@@ -61,7 +61,7 @@ public class FreezedPlant : GridItem, IDamageable
     {
         if (IsRetiring || collision == null || !collision.TryGetComponent<Bullet>(out var bullet)
             || bullet.hasHitTarget || bullet.theBulletRow != Row || bullet.Damage <= 0) return;
-        if (!bullet.isHot && bullet.theMovingWay != (int)BulletMoveWay.MoveRight && bullet.theMovingWay != (int)BulletMoveWay.MoveRight_threePeater) return;
+        if (!bullet.isHot && bullet.theMovingWay != BulletMoveWay.MoveRight && bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater) return;
         bullet.hitTimes++;
         bullet.hasHitTarget = true;
         Hit(bullet.Damage, bullet.isZombieBullet ? Team.AI : Team.Player);

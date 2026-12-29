@@ -77,7 +77,7 @@ public class LanternStarFruit : StarFruit
             if (muzzle == null) continue;
 
             Vector3 position = muzzle.position;
-            GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, bulletType, -1);
+            GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, bulletType, BulletMoveWay.External);
             if (shot == null || !shot.TryGetComponent<Bullet_star>(out var star)) continue;
             star.Damage = attackDamage;
             star.fromType = (MixData.PlantType)thePlantType;
@@ -93,7 +93,7 @@ public class LanternStarFruit : StarFruit
     {
         if (board == null || _transform == null) return;
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
-        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, 30, (int)theMovingWay, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, 30, theMovingWay, dmg);
         if (go != null && go.TryGetComponent<Bullet>(out var b))
             b.transform.rotation = _transform.rotation;
     }

@@ -107,7 +107,8 @@ public class ThreeScaredy : ThreePeater
 
     private Bullet CreatePea(Vector3 origin, int row)
     {
-        var go = CreateBullet.Instance.SetBullet(origin.x + .1f, origin.y, row, GetBulletType(), row == thePlantRow ? 0 : row < thePlantRow ? 4 : 5);
+        var go = CreateBullet.Instance.SetBullet(origin.x + .1f, origin.y, row, GetBulletType(), row == thePlantRow ? BulletMoveWay.MoveRight
+            : row < thePlantRow ? BulletMoveWay.Fly : BulletMoveWay.Free);
         if (go == null || !go.TryGetComponent<Bullet>(out var shot)) return null;
         shot.Damage = attackDamage;
         shot.fromType = (MixData.PlantType)thePlantType;

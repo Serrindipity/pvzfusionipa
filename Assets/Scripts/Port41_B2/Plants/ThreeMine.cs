@@ -104,7 +104,7 @@ public class ThreeMine : ThreePeater
 
     private GameObject SpawnShot(Vector3 origin, int row, BulletMoveWay moveWay, int damage, float angle = 0f)
     {
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), (int)moveWay);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), moveWay);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return shot;
 
         bullet.Damage = damage;

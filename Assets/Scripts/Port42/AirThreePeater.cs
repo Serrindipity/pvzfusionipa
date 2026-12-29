@@ -25,7 +25,7 @@ public class AirThreePeater : ThreePeater
 
     private Bullet SpawnAirPea(Vector3 origin, int row, BulletMoveWay moveWay)
     {
-        GameObject obj = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), (int)moveWay);
+        GameObject obj = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), moveWay);
         if (obj == null || !obj.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

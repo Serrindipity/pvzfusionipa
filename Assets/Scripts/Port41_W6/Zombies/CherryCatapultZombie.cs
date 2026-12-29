@@ -56,7 +56,7 @@ public class CherryCatapultZombie : CatapultZombie
         Vector2 origin = shoot.position;
         int bulletType = basketballNum > CherryAmmo ? BasketballProjectile : CherryProjectile;
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y + 1f, theZombieRow,
-            bulletType, (int)BulletMoveWay.Throw, 60);
+            bulletType, BulletMoveWay.Throw, 60);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 
         basketballNum--;

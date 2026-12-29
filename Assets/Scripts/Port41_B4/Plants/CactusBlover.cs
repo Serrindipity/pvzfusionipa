@@ -25,7 +25,7 @@ public class CactusBlover : Shooter
         if (GameAPP.bulletPrefab[bulletType] == null) return null;
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.55f, 0f));
         GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.Fly, attackDamage);
+            BulletMoveWay.Fly, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.fromType = (MixData.PlantType)thePlantType;
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);

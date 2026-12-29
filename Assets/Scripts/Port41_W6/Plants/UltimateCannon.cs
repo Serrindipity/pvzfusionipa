@@ -27,7 +27,7 @@ public class UltimateCannon : CobCannon
     public void AnimSubShoot()
     {
         Vector3 muzzle = transform.GetChild(1).position;
-        var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y, thePlantRow, 85, (int)BulletMoveWay.MoveRight);
+        var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y, thePlantRow, 85, BulletMoveWay.MoveRight);
         if (go != null && go.TryGetComponent<Bullet>(out var shot))
         {
             shot.Damage = Mathf.FloorToInt(attackDamage * .2f);

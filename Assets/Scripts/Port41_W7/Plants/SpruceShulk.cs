@@ -32,7 +32,7 @@ public class SpruceShulk : Shooter
             new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f));
         position.x += muzzleOffset;
         GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.MoveRight, attackDamage);
+            BulletMoveWay.MoveRight, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var projectile)) return shot;
 
         projectile.Damage = attackDamage;

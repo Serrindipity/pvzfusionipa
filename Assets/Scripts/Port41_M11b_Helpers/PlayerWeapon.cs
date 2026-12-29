@@ -107,12 +107,12 @@ public class PlayerWeapon : MonoBehaviour, IDamageMaker
             var direction = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
             if (star)
             {
-                var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, projectile, 23, AttackDamage);
+                var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, projectile, BulletMoveWay.Free, AttackDamage);
                 if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
                 {
                     bullet.currentDireciton = direction;
+                    bullet.FreeAim = true;
                     shot.transform.right = direction;
-                    if (shot.TryGetComponent<Rigidbody2D>(out var body)) body.velocity = direction * 6f;
                 }
             }
             else

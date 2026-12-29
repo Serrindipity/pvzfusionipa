@@ -154,7 +154,7 @@ public class PeaMelon : Melonpult
     private Bullet SpawnProjectile(Vector3 origin, int type)
     {
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, type,
-            (int)BulletMoveWay.Throw, attackDamage, thePlantType);
+            BulletMoveWay.Throw, attackDamage, thePlantType);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.parentPlant = gameObject;

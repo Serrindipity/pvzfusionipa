@@ -42,7 +42,7 @@ public class IFVWingman : MonoBehaviour
             Vector3 origin = muzzle.position;
             Vector2 aim = (ground + Vector2.up * 0.35f - (Vector2)origin).normalized;
             GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, targetGrid.y, 90,
-                (int)BulletMoveWay.Throw, damage);
+                BulletMoveWay.Throw, damage);
             if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
             bullet.parentPlant = from.gameObject;

@@ -25,7 +25,7 @@ public class HypnoCattailGirl : CattailGirl, ITouchSkillTarget
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override GameObject FireShot() { if (board == null) return null; int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); var _portGo = Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, HypnoTrackBullet, (int)BulletMoveWay.Track, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); return _portGo; }
+    protected override GameObject FireShot() { if (board == null) return null; int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); var _portGo = Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, HypnoTrackBullet, BulletMoveWay.Track, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); return _portGo; }
 
     public override void DieEventMustExecute(DieReason reason = DieReason.Default)
     {
@@ -80,12 +80,12 @@ public class HypnoCattailGirl : CattailGirl, ITouchSkillTarget
                 EffectManager.SetEffect(z, (int)EffectType.Love, 4f);
         }
     }
-    public virtual void Shoot1() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, HypnoTrackBullet, (int)BulletMoveWay.Track, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
+    public virtual void Shoot1() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, HypnoTrackBullet, BulletMoveWay.Track, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
     public virtual Bullet Shoot2()
     {
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 60);
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, transform.Find("Shoot"), new Vector3(0.4f, 0.45f, 0f));
-        GameObject go = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, HypnoTrackBullet, (int)BulletMoveWay.Track, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, HypnoTrackBullet, BulletMoveWay.Track, dmg);
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
         return go != null ? go.GetComponent<Bullet>() : null;
     }
@@ -128,7 +128,7 @@ public class HypnoCattailGirl : CattailGirl, ITouchSkillTarget
             var origin = transform.position + new Vector3(0.45f, 0.35f, 0f);
             int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 300);
             var go = Port41BulletHelper.SpawnBullet(origin.x, origin.y, manualAimTarget.theZombieRow,
-                HypnoTrackBullet, (int)BulletMoveWay.Track, dmg);
+                HypnoTrackBullet, BulletMoveWay.Track, dmg);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
                 b.zombie = manualAimTarget.gameObject;
         }

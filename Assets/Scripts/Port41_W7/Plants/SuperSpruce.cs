@@ -22,7 +22,7 @@ public class SuperSpruce : WaterSpruce
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, muzzle, new Vector3(0.45f, 0.35f, 0f));
         int damage = attackDamage * (iceShot ? 2 : 1);
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.MoveRight, damage);
+            BulletMoveWay.MoveRight, damage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var projectile))
         {
             projectile.Damage = damage;

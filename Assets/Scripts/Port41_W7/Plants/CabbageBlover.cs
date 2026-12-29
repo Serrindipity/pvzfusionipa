@@ -36,7 +36,7 @@ public class CabbageBlover : Shooter
         for (int horizontalSpeed = -2; horizontalSpeed <= 2; horizontalSpeed += 2)
         {
             int type = GetBulletType();
-            var shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, type, -1);
+            var shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, type, BulletMoveWay.External);
             if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
             bullet.Damage = attackDamage + (type == 55 ? 20 : 0);

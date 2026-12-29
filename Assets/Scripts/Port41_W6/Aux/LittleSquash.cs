@@ -103,7 +103,7 @@ public class LittleSquash : MonoBehaviour
             int dmg = Mathf.Max(1, theDamage / 15);
             for (int angle = 0; angle < 360; angle += 72)
             {
-                var shotGo = CreateBullet.Instance.SetBullet(pos.x, pos.y + 0.5f, theRow, 39, (int)BulletMoveWay.Free);
+                var shotGo = CreateBullet.Instance.SetBullet(pos.x, pos.y + 0.5f, theRow, 39, BulletMoveWay.Free);
                 if (shotGo != null && shotGo.TryGetComponent<Bullet>(out var bullet))
                 {
                     bullet.Damage = dmg;

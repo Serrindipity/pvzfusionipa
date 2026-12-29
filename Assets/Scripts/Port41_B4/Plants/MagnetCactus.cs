@@ -25,7 +25,7 @@ public class MagnetCactus : Cactus
         if (GameAPP.bulletPrefab[bulletType] == null) return null;
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, muzzle, new Vector3(0.45f, 0.35f, 0f));
         GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow,
-            bulletType, (int)movement, attackDamage);
+            bulletType, movement, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.fromType = (MixData.PlantType)thePlantType;

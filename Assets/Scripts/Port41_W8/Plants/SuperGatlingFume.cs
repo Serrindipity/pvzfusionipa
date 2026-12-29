@@ -63,7 +63,7 @@ public class SuperGatlingFume : PeaFume
         {
             b.transform.Rotate(0f, 0f, angle);
             b.theBulletDamage = dmg;
-            b.theMovingWay = (int)mw;
+            b.theMovingWay = mw;
         }
     }
 

@@ -20,7 +20,7 @@ public class Bullet_puff_green : Bullet
         if (await UniTask.Delay(500, delayTiming: PlayerLoopTiming.FixedUpdate,
                 cancellationToken: token).SuppressCancellationThrow())
             return;
-        if (this == null || IsDestructionRequested || theMovingWay != (int)BulletMoveWay.External) return;
+        if (this == null || IsDestructionRequested || theMovingWay != BulletMoveWay.External) return;
 
         var mover = GetComponent<Port41DirectionalBulletMover>();
         if (mover != null)
@@ -30,7 +30,7 @@ public class Bullet_puff_green : Bullet
         }
         var hitbox = GetComponent<Collider2D>();
         if (hitbox != null) hitbox.enabled = false;
-        theMovingWay = (int)BulletMoveWay.SmoothTrack;
+        theMovingWay = BulletMoveWay.SmoothTrack;
         trackSpeed = 10f;
         smoothTracking = true;
     }

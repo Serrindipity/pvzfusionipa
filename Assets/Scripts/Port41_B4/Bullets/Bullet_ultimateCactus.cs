@@ -81,7 +81,7 @@ public class Bullet_ultimateCactus : IceDoomBullet
     protected override void OnTriggerEnter2D(Collider2D collision)
     {
         if (IsDestructionRequested || !BulletHitFilter.TryResolveZombie(collision, out var target) || !target.CompareTag("Zombie")
-            || !BulletHitFilter.CanHitZombie(this, target, sameLane: theMovingWay == (int)BulletMoveWay.MoveRight, allowAirborne: true)
+            || !BulletHitFilter.CanHitZombie(this, target, sameLane: theMovingWay == BulletMoveWay.MoveRight, allowAirborne: true)
             || !TryRecordDistinctHit(target.gameObject))
             return;
 

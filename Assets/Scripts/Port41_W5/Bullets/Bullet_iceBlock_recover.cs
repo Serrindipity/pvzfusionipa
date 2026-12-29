@@ -13,7 +13,7 @@ public class Bullet_iceBlock_recover : Bullet_cabbage
         if (source.board == null || GameAPP.theGameStatus != 0 || GameAPP.bulletPrefab[projectile] == null) return;
 
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, source.thePlantRow,
-            bulletType: projectile, movingWay: (int)BulletMoveWay.Throw);
+            bulletType: projectile, movingWay: BulletMoveWay.Throw);
         if (shot == null || !shot.TryGetComponent<Bullet_iceBlock_recover>(out var bullet)) return;
 
         bullet.parentPlant = source.gameObject;

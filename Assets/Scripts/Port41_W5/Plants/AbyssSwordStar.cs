@@ -140,7 +140,7 @@ public class AbyssSwordStar : SwordStarfruit
         for (int i = 0; i < count; i++)
         {
             // The Live base bullet uses movement 5 for a right-moving arc. This shot supplies its own motion.
-            var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 244, -1, attackDamage / 2);
+            var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 244, BulletMoveWay.External, attackDamage / 2);
             if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
             float angle = i * spacing;
@@ -160,11 +160,11 @@ public class AbyssSwordStar : SwordStarfruit
 
         var token = bullet.GetCancellationTokenOnDestroy();
         float radius = 0f;
-        while (bullet != null && body != null && bullet.theMovingWay == (int)BulletMoveWay.External)
+        while (bullet != null && body != null && bullet.theMovingWay == BulletMoveWay.External)
         {
             if (await UniTask.Yield(PlayerLoopTiming.Update, token).SuppressCancellationThrow())
                 return;
-            if (bullet == null || body == null || bullet.theMovingWay != (int)BulletMoveWay.External)
+            if (bullet == null || body == null || bullet.theMovingWay != BulletMoveWay.External)
                 return;
             if (GameAPP.theGameStatus != 0) continue;
 

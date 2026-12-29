@@ -24,7 +24,7 @@ public partial class Bullet : MonoBehaviour
         {
             var movement = (BulletMoveWay)theMovingWay;
             if (movement == configuredMoveWay) return movement;
-            if (theMovingWay == (int)BulletMoveWay.External && TryGetComponent<Port41LobbedBulletMover>(out _))
+            if (theMovingWay == BulletMoveWay.External && TryGetComponent<Port41LobbedBulletMover>(out _))
                 return BulletMoveWay.Throw;
             // The original iOS project used 3 for short shots and 6 for homing shots.
             if (movement == BulletMoveWay.Track && isShort)
@@ -181,7 +181,7 @@ public partial class Bullet : MonoBehaviour
     public void OnMoveWayChanged(BulletMoveWay moveWay)
     {
         configuredMoveWay = moveWay;
-        theMovingWay = (int)moveWay;
+        theMovingWay = moveWay;
         FreeAim = moveWay is BulletMoveWay.Free or BulletMoveWay.Track or BulletMoveWay.SmoothTrack;
     }
 
@@ -393,7 +393,7 @@ public partial class Bullet : MonoBehaviour
         flightTimer = 0f;
         usesJumpArc = true;
         throwing = true;
-        theMovingWay = (int)BulletMoveWay.Throw;
+        theMovingWay = BulletMoveWay.Throw;
     }
 
     public void ThrowTo(Plant plant, Vector2? pos = null, float? duration = null)

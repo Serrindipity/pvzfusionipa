@@ -27,7 +27,7 @@ public class IcePeach : Shooter
         if (!CanLaunch()) return null;
         Vector3 origin = GetPeachOrigin(altOffsetY);
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow,
-            IcePeachBulletType, (int)BulletMoveWay.MoveRight);
+            IcePeachBulletType, BulletMoveWay.MoveRight);
         ConfigureShot(shot, angled: false);
         return shot;
     }

@@ -66,7 +66,7 @@ namespace GameLevel.RogueShooting
                 Vector3 position = zombie.transform.position;
                 int damage = Mathf.Max(100, Lawnf.ToInt(Lawnf.MultiplyPercent((long)zombie.theAttackDamage, 50f)));
                 var projectile = Port41BulletHelper.SpawnBullet(position.x, position.y + 0.7f,
-                    zombie.theZombieRow, CurseProjectile, (int)BulletMoveWay.Left, damage);
+                    zombie.theZombieRow, CurseProjectile, BulletMoveWay.Left, damage);
                 if (projectile != null && projectile.TryGetComponent<Bullet>(out var bullet))
                     bullet.isZombieBullet = true;
             });

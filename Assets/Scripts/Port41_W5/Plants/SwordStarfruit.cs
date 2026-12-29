@@ -30,7 +30,7 @@ public class SwordStarfruit : StarFruit
     {
         if (board == null || _transform == null) return;
         int dmg = attackDamage;
-        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, GetBulletType(), (int)theMovingWay, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, GetBulletType(), theMovingWay, dmg);
         if (go != null && go.TryGetComponent<Bullet>(out var b))
         {
             b.transform.rotation = _transform.rotation;

@@ -23,7 +23,7 @@ public class CattailGirl : Shooter
 
         // Legacy iOS bullet movement mode 6 implements the PC Track movement.
         Vector3 origin = muzzle.position;
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, projectileType, 6);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, projectileType, BulletMoveWay.Left);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

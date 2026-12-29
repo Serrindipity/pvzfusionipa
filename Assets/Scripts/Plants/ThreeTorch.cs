@@ -26,12 +26,12 @@ public class ThreeTorch : Plant
 				if (thePlantRow == 0)
 					LaunchFirePea(bullet, origin.x + 0.5f, origin.y, thePlantRow, 0);
 				else
-					LaunchFirePea(bullet, origin.x, origin.y, thePlantRow - 1, 4);
+					LaunchFirePea(bullet, origin.x, origin.y, thePlantRow - 1, BulletMoveWay.Fly);
 
 				if (thePlantRow == board.roadNum - 1)
 					LaunchFirePea(bullet, origin.x + 0.5f, origin.y, thePlantRow, 0);
 				else
-					LaunchFirePea(bullet, origin.x, origin.y, thePlantRow + 1, 5);
+					LaunchFirePea(bullet, origin.x, origin.y, thePlantRow + 1, BulletMoveWay.Free);
 			}
 		}
 
@@ -39,7 +39,7 @@ public class ThreeTorch : Plant
 		bullet.Die();
 	}
 
-	private void LaunchFirePea(Bullet source, float x, float y, int row, int moveWay)
+	private void LaunchFirePea(Bullet source, float x, float y, int row, BulletMoveWay moveWay)
 	{
 		// The stock board attaches the type-25 flame visual to its pea projectile.
 		GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Pea, moveWay);

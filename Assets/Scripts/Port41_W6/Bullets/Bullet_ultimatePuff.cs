@@ -30,7 +30,7 @@ public class Bullet_ultimatePuff : Bullet_ultimateMelon
         int id = (int)type;
         if (id < 0 || GameAPP.bulletPrefab[id] == null) return;
 
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, id, -1);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, id, BulletMoveWay.External);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var fragment)) return;
 
         fragment.Damage = damage;

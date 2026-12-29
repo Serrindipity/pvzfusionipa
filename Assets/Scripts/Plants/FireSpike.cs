@@ -16,7 +16,7 @@ public class FireSpike : Plant
 		if (GameAPP.theGameStatus != 0 || !this.IsPlantActive() || board == null
 			|| !collision.TryGetComponent<Bullet>(out var bullet) || bullet.torchWood == gameObject
 			|| bullet.hasHitTarget || bullet.isZombieBullet
-			|| (bullet.theMovingWay != (int)BulletMoveWay.Free && bullet.theBulletRow != thePlantRow)) return;
+			|| (bullet.theMovingWay != BulletMoveWay.Free && bullet.theBulletRow != thePlantRow)) return;
 
 		bool converted;
 		switch (bullet.theBulletType)

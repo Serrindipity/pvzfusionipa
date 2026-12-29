@@ -38,7 +38,7 @@ public class HelmetGatling : Shooter
         var muzzle = transform.Find("GatlingPea_head/Shoot");
         var position = Port41BulletHelper.GetShootOrigin(transform, muzzle,
             new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f));
-        var shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow, type, (int)BulletMoveWay.MoveRight);
+        var shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow, type, BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

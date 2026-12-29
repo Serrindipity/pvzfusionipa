@@ -40,7 +40,7 @@ public class UltimateStarTorch : UltimateTorch
             };
             var (output, bonus, scale, charges) = conversion;
             if (output < 0 || !JalaTorch.ConvertBullet(bullet, this, output,
-                    bonus + scale * bullet.Damage, output == 145 ? (int)BulletMoveWay.Track : null))
+                    bonus + scale * bullet.Damage, output == 145 ? BulletMoveWay.Track : null))
                 return;
             credit = charges;
         }
@@ -65,7 +65,7 @@ public class UltimateStarTorch : UltimateTorch
             251 => 254,
             _ => 144
         };
-        return output >= 0 && JalaTorch.ConvertBullet(bullet, this, output, bullet.theBulletDamage, (int)BulletMoveWay.Track);
+        return output >= 0 && JalaTorch.ConvertBullet(bullet, this, output, bullet.theBulletDamage, BulletMoveWay.Track);
     }
 
     protected override bool SummonPlant(int dmg = 300)

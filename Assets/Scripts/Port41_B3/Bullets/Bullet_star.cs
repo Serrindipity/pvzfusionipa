@@ -56,7 +56,7 @@ public class Bullet_star : Bullet
         angularSpeed = 0f;
         if (TryGetComponent(out Collider2D hitbox)) hitbox.enabled = false;
         movingToCircle = true;
-        theMovingWay = (int)BulletMoveWay.External;
+        theMovingWay = BulletMoveWay.External;
         var dirMover = GetComponent<Port41DirectionalBulletMover>();
         if (dirMover != null) Destroy(dirMover);
     }
@@ -73,7 +73,7 @@ public class Bullet_star : Bullet
         movingToCircle = false;
         track = true;
         IsLanternShot = false;
-        theMovingWay = (int)BulletMoveWay.External;
+        theMovingWay = BulletMoveWay.External;
         hasHitTarget = false;
         var col = GetComponent<Collider2D>();
         if (col != null) col.enabled = true;
@@ -108,7 +108,7 @@ public class Bullet_star : Bullet
             StarTrackUpdate();
             return;
         }
-        if (scaredyShot && theMovingWay == (int)BulletMoveWay.Free)
+        if (scaredyShot && theMovingWay == BulletMoveWay.Free)
         {
             theExistTime += Time.deltaTime;
             transform.position += (Vector3)(currentDireciton * (StraightSpeed * Time.deltaTime));

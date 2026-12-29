@@ -13,7 +13,7 @@ public class SuperStarfruit : LanternStarFruit
     {
         int magnetCount = ThreeMagnetshroom.NetworkWeight(board, MagnetSystem.GetPlants(this));
         int boosted = (int)(damage * Mathf.Min(2f, 1f + magnetCount * .05f));
-        var obj = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, bulletType, -1, boosted);
+        var obj = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, bulletType, BulletMoveWay.External, boosted);
         if (obj != null && obj.TryGetComponent<Bullet_star>(out var bullet))
         {
             bullet.fromType = (MixData.PlantType)thePlantType;

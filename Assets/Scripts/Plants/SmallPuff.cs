@@ -31,7 +31,7 @@ public class SmallPuff : Shooter
         Vector3 position = (transform.Find("Shoot") ?? transform).position;
         // The legacy bullet mover uses 3 for its straight shot with a short lifetime.
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.Puff, (int)BulletMoveWay.Track);
+            (int)CreateBullet.BulletType.Puff, BulletMoveWay.Track);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

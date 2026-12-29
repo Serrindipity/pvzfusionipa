@@ -76,7 +76,7 @@ public class CobCannon : Plant
         int row = board.SceneLayout?.NearestRow(aimPosition) ?? Lawnf.GetRowFromY(aimPosition.x, aimPosition.y);
         if (row < 0 || row >= board.roadNum) return;
         Vector3 muzzle = transform.childCount > 0 ? transform.GetChild(0).position : transform.position;
-        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y + .24f, row, bulletType, -1, attackDamage);
+        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y + .24f, row, bulletType, BulletMoveWay.External, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var shell)) return;
         shell.Damage = attackDamage;
         shell.fromType = (MixData.PlantType)thePlantType;

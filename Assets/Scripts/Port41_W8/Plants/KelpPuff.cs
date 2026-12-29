@@ -48,7 +48,7 @@ public class KelpPuff : Plant
             {
                 Vector2 offset = Random.insideUnitCircle * 0.25f;
                 GameObject shot = Port41BulletHelper.SpawnBullet(origin.x + offset.x, origin.y + offset.y,
-                    thePlantRow, bulletType, (int)BulletMoveWay.Throw, attackDamage);
+                    thePlantRow, bulletType, BulletMoveWay.Throw, attackDamage);
                 if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
                 bullet.fromType = (MixData.PlantType)thePlantType;

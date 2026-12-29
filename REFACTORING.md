@@ -31,9 +31,9 @@ Medium value, small effort.
 - **Problem:** `CreateBullet.SetBullet`, `Port41BulletHelper.SpawnBullet` (which instantiates prefabs on its own path), `SpawnDirectionalBullet` and `SpawnLobbedBullet` each set up a bullet slightly differently.
 - **Change:** one factory that takes a description (type, row, damage, source, movement) and does all of the setup.
 
-### 5. Replace the movement integer (step 1 done)
-- **Done:** the bare numbers are now `BulletMoveWay` names, including `External` for -1. Behavior is unchanged. The field is still an `int`, and two values (20 in `HypnoCattailGirl`, 203 in `LittleCabbageSquash`) have no name.
-- **Problem:** `theMovingWay` is a bare integer (including `-1` for "something else moves me"), referenced about 110 times. Movement also depends on mover components added at run time and on the `FreeAim` flag, and the hit rules depend on all three. Homing stars fired in a direction can be moved by two of them at once.
+### 5. Replace the movement integer (steps 1 and 2 done)
+- **Done:** `theMovingWay`, `SetBullet` and `SpawnBullet` take `BulletMoveWay`, so a bullet type can no longer be passed as a movement. Making it so exposed three shots using numbers no movement has (20, 23, 203).
+- **Problem:** movement also depends on mover components added at run time and on the `FreeAim` flag, and the hit rules depend on all three. Homing stars fired in a direction can be moved by two of them at once.
 - **Change:** one movement object per bullet, which also states whether it may hit other lanes.
 
 ### 6. One registry for plants and bullets

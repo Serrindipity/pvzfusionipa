@@ -37,7 +37,7 @@ public class CactusStar : StarFruit
     protected override GameObject SetBullet(Vector3 origin, Vector2 direction, int bulletType, int damage)
     {
         if (CreateBullet.Instance == null) return null;
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, bulletType, -1);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, bulletType, BulletMoveWay.External);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

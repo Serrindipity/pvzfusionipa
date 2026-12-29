@@ -5,7 +5,7 @@ public partial class Bullet : MonoBehaviour
 {
 	public int theBulletType;
 
-	[System.NonSerialized] public int theMovingWay;
+	[System.NonSerialized] public BulletMoveWay theMovingWay;
 
 	[System.NonSerialized] public bool isZombieBullet;
 
@@ -133,7 +133,7 @@ public partial class Bullet : MonoBehaviour
 			shadow.transform.position = new Vector3(base.transform.position.x, base.transform.position.y - 0.3f);
 			return;
 		}
-		if (theMovingWay is (int)BulletMoveWay.MoveRight or (int)BulletMoveWay.Puff or (int)BulletMoveWay.Track
+		if (theMovingWay is BulletMoveWay.MoveRight or BulletMoveWay.Puff or BulletMoveWay.Track
 			&& Mouse.Instance != null)
 		{
 			shadow.transform.position = new Vector3(shadow.transform.position.x, Mouse.Instance.GetBoxYFromRow(theBulletRow) + 0.2f);
@@ -229,7 +229,7 @@ public partial class Bullet : MonoBehaviour
 		if (continuingLob || throwing) return;
 		BulletMoveWay movement = HitMoveWay;
 		if (theExistTime > 0.75f && movement == BulletMoveWay.Puff
-			&& (theMovingWay == (int)BulletMoveWay.Track || configuredMoveWay == BulletMoveWay.Puff))
+			&& (theMovingWay == BulletMoveWay.Track || configuredMoveWay == BulletMoveWay.Puff))
 		{
 			Die();
 			return;
@@ -248,40 +248,40 @@ public partial class Bullet : MonoBehaviour
 		{
 			switch (theMovingWay)
 			{
-			case 0:
-			case 3:
+			case BulletMoveWay.MoveRight:
+			case BulletMoveWay.Track:
 				base.transform.Translate(StraightSpeed * dt * Vector3.right);
 				break;
-			case (int)BulletMoveWay.MoveRight_threePeater:
+			case BulletMoveWay.MoveRight_threePeater:
 				base.transform.Translate(StraightSpeed * dt * Vector3.right);
 				DriftIntoLane(dt);
 				break;
-			case 1:
+			case BulletMoveWay.Puff:
 				RollingUpdate();
 				break;
-			case 4:
+			case BulletMoveWay.Fly:
 				if (theExistTime < 0.5f)
 				{
 					base.transform.Translate(5.5f * (1f - theExistTime) * (1f - theExistTime) * dt * Vector3.up);
 				}
 				base.transform.Translate(6f * dt * Vector3.right);
 				break;
-			case 5:
+			case BulletMoveWay.Free:
 				if (theExistTime < 0.5f)
 				{
 					base.transform.Translate(5.5f * (1f - theExistTime) * (1f - theExistTime) * dt * Vector3.down);
 				}
 				base.transform.Translate(6f * dt * Vector3.right);
 				break;
-			case (int)BulletMoveWay.Left:
-			case (int)BulletMoveWay.Split_left:
+			case BulletMoveWay.Left:
+			case BulletMoveWay.Split_left:
 				transform.Translate(StraightSpeed * dt * Vector3.left);
 				break;
-			case (int)BulletMoveWay.Sin:
+			case BulletMoveWay.Sin:
 				transform.position += new Vector3(1f, Mathf.Sin(2f * Mathf.PI * theExistTime), 0f)
 					* (StraightSpeed * dt);
 				break;
-			case -1:
+			case BulletMoveWay.External:
 				break;
 			}
 		}
@@ -556,7 +556,7 @@ public partial class Bullet : MonoBehaviour
 			}
 			component.parentPlant = shooter.gameObject;
 			component.transform.Translate(0.2f, 0f, 0f);
-			if (component.theMovingWay != (int)BulletMoveWay.Puff)
+			if (component.theMovingWay != BulletMoveWay.Puff)
 			{
 				if (AllowUp(shooter.thePlantType))
 				{
@@ -576,7 +576,7 @@ public partial class Bullet : MonoBehaviour
 		var factory = CreateBullet.Instance;
 		if (factory == null) return;
 		var position = source.transform.position;
-		var crossShot = factory.SetBullet(position.x, position.y, source.theBulletRow, source.theBulletType, (int)BulletMoveWay.MoveRight_threePeater);
+		var crossShot = factory.SetBullet(position.x, position.y, source.theBulletRow, source.theBulletType, BulletMoveWay.MoveRight_threePeater);
 		if (crossShot == null || !crossShot.TryGetComponent<Bullet>(out var bullet)) return;
 		crossShot.transform.Translate(-0.5f, 0f, 0f);
 		Rotate(crossShot, angle);

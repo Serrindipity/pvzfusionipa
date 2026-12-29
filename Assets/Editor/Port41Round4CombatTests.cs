@@ -234,7 +234,7 @@ internal static class Port41Round4CombatTests
         var shot = melon.AnimShoot();
         Require(shot != null, "Winter Melon must launch a projectile.");
         var lob = shot.GetComponent<Bullet_winterMelon>();
-        Require(lob != null && lob.theBulletType == 60 && lob.theMovingWay == -1 && lob.zombie == target.gameObject
+        Require(lob != null && lob.theBulletType == 60 && lob.theMovingWay == BulletMoveWay.External && lob.zombie == target.gameObject
             && lob.parentPlant == melon.gameObject && lob.theBulletDamage > 0
             && shot.GetComponent<Port41LobbedBulletMover>() != null && !shot.GetComponent<Collider2D>().enabled,
             "Real WinterMelon shot must start a targeted arc with its collision temporarily disabled.");

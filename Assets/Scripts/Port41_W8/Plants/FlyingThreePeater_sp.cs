@@ -68,7 +68,7 @@ public class FlyingThreePeater_sp : SuperThreePeater_sp
                     ? Mouse.Instance.GetLandY(x, row)
                     : Lawnf.GetBoxYFromRow(row);
                 GameObject projectile = CreateBullet.Instance?.SetBullet(x, ground + 0.7f, row,
-                    SuperFirePea, (int)BulletMoveWay.MoveRight_threePeater);
+                    SuperFirePea, BulletMoveWay.MoveRight_threePeater);
                 if (projectile != null && projectile.TryGetComponent<Bullet>(out var bullet))
                 {
                     bullet.Damage = damage;

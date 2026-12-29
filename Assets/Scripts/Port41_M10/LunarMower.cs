@@ -30,7 +30,7 @@ public class LunarMower : SolarMower
             return;
         Vector3 position = transform.position + Vector3.up * 0.35f;
         int damage = Lawnf.TravelAdvanced(2010) ? Lawnf.MultiplyPercent(80, 150f) : 80;
-        var shot = factory.SetBullet(position.x + 0.3f, position.y, theMowerRow, ShotType, (int)BulletMoveWay.MoveRight);
+        var shot = factory.SetBullet(position.x + 0.3f, position.y, theMowerRow, ShotType, BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.theBulletDamage = damage;
@@ -63,7 +63,7 @@ public class LunarMower : SolarMower
 
             Vector3 position = plant.transform.position;
             var shot = factory.SetBullet(position.x, position.y + LunarEssenceHeight, plant.thePlantRow,
-                LunarEssenceType, (int)BulletMoveWay.Throw);
+                LunarEssenceType, BulletMoveWay.Throw);
             if (shot != null && shot.TryGetComponent<Bullet_lunarEssence>(out var essence))
             {
                 essence.theBulletDamage = damage;

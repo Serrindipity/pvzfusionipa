@@ -61,7 +61,7 @@ public class IceSpark : IceDoomBullet
     {
         Vector3 origin = source.transform.position;
         var instance = CreateBullet.Instance?.SetBullet(origin.x, origin.y, source.theBulletRow,
-            source.theBulletType, (int)BulletMoveWay.Free);
+            source.theBulletType, BulletMoveWay.Free);
         if (instance == null || !instance.TryGetComponent<Bullet>(out var fragment)) return;
 
         fragment.OnMoveWayChanged(BulletMoveWay.Free);

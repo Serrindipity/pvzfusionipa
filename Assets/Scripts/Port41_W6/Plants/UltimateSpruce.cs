@@ -35,7 +35,7 @@ public class UltimateSpruce : Shooter
             damage += Mathf.Min(Lawnf.MultiplyPercent(shieldHealth, 0.6f), 3 * damage);
 
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow,
-            LeafBulletType, (int)BulletMoveWay.SmoothTrack, damage);
+            LeafBulletType, BulletMoveWay.SmoothTrack, damage);
         if (shot != null && shot.TryGetComponent<Bullet_shulkLeaf_ultimate>(out var leaf))
         {
             leaf.Damage = damage;

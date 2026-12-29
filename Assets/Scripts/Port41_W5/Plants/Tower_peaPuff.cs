@@ -33,7 +33,7 @@ public class Tower_peaPuff : TowerPlant
         bool firePea = upgradeType == TowerUpgradeType.BranchA;
         int bulletType = firePea ? (GameAPP.bulletPrefab[50] != null ? 50 : 19) : (int)CreateBullet.BulletType.PuffPea;
         var projectile = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.MoveRight, Damage);
+            BulletMoveWay.MoveRight, Damage);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;
 
         bullet.Damage = Damage;

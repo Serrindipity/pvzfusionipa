@@ -52,7 +52,7 @@ public class SunThreePeater : ThreePeater
 
     private Bullet SpawnLaneBullet(Vector3 origin, int row, BulletMoveWay moveWay)
     {
-        GameObject obj = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), (int)moveWay);
+        GameObject obj = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GetBulletType(), moveWay);
         if (obj == null || !obj.TryGetComponent<Bullet>(out var bullet)) return null;
         ConfigureThreePeaterBullet(bullet);
         return bullet;

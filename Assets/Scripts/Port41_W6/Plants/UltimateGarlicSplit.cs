@@ -45,7 +45,7 @@ public class UltimateGarlicSplit : Shooter
     {
         if (muzzle == null || CreateBullet.Instance == null) return null;
         var position = muzzle.position;
-        var go = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, GetBulletType(), (int)BulletMoveWay.SmoothTrack);
+        var go = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, GetBulletType(), BulletMoveWay.SmoothTrack);
         if (go == null || !go.TryGetComponent<Bullet>(out var shell)) return null;
         shell.Damage = attackDamage;
         shell.fromType = (MixData.PlantType)thePlantType;

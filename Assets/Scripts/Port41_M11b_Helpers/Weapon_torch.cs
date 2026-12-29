@@ -10,7 +10,7 @@ public class Weapon_torch : PlayerWeapon
         for (int i = 0; i < count; i++)
         {
             float spread = (i - (count - 1) * 0.5f) * 14f;
-            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 2, 2, AttackDamage);
+            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 2, BulletMoveWay.MoveRight_threePeater, AttackDamage);
             if (go != null)
             {
                 go.transform.rotation = Quaternion.Euler(0f, 0f, spread);

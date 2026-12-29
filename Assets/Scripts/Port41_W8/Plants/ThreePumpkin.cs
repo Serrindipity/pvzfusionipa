@@ -57,7 +57,7 @@ public class ThreePumpkin : Pumpkin
 
         Vector2 at = zombie.Position + 0.7f * Vector2.up;
         var made = CreateBullet.Instance.SetBullet(at.x, at.y, zombie.theZombieRow,
-            (int)CreateBullet.BulletType.Pea, (int)BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Pea, BulletMoveWay.MoveRight);
         if (made == null || !made.TryGetComponent<Bullet>(out var pea)) return;
         pea.theBulletDamage = (int)Math.Min(damage, int.MaxValue);
         pea.fromType = (MixData.PlantType)thePlantType;

@@ -114,7 +114,7 @@ public class Bullet_ultimateMelon : Bullet_superMelon
     {
         if (GameAPP.bulletPrefab[type] == null) return;
 
-        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, type, -1, damage);
+        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row, type, BulletMoveWay.External, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var fragment)) return;
 
         fragment.fromType = fromType;

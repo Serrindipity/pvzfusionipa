@@ -27,7 +27,7 @@ public class SuperKelp : SquashKelp
     private void FireKelpShot(Vector3 muzzle, int projectile, int row)
     {
         bool hasRow = row >= 0 && row < board.roadNum;
-        int moveWay = (int)BulletMoveWay.MoveRight;
+        BulletMoveWay moveWay = BulletMoveWay.MoveRight;
         if (!hasRow)
         {
             muzzle.x += 0.5f;
@@ -35,7 +35,7 @@ public class SuperKelp : SquashKelp
         }
         else if (row != thePlantRow)
         {
-            moveWay = (int)BulletMoveWay.MoveRight_threePeater;
+            moveWay = BulletMoveWay.MoveRight_threePeater;
         }
 
         GameObject shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, row, projectile, moveWay);

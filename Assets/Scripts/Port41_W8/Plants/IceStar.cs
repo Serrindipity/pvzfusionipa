@@ -83,7 +83,7 @@ public class IceStar : StarFruit
         Bullet first = null;
         for (int angle = 0; angle < 360; angle += 72)
         {
-            GameObject instance = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, 243, -1, attackDamage);
+            GameObject instance = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, 243, BulletMoveWay.External, attackDamage);
             if (instance == null || !instance.TryGetComponent<Bullet>(out var bullet))
                 continue;
 

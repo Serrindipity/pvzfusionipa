@@ -185,7 +185,7 @@ public class BoardAction
             return null;
 
         Vector3 point = original.transform.position;
-        int movement = original.theMovingWay;
+        BulletMoveWay movement = original.theMovingWay;
         Vector2 launchVelocity = Vector2.zero;
         if (original is SuperCherryBullet cherry && cherry.TryGetBallisticVelocity(out var ballisticVelocity))
             launchVelocity = ballisticVelocity;
@@ -206,15 +206,15 @@ public class BoardAction
         nuclear.FreeAim = original.FreeAim;
         nuclear.currentDireciton = original.currentDireciton;
         nuclear.isLand = original.isLand;
-        if (movement == -1 && launchVelocity.sqrMagnitude > 0f)
+        if (movement == BulletMoveWay.External && launchVelocity.sqrMagnitude > 0f)
         {
             var mover = spawned.AddComponent<Port41DirectionalBulletMover>();
             mover.direction = launchVelocity.normalized;
             mover.speed = launchVelocity.magnitude;
         }
-        else if (movement == -1)
+        else if (movement == BulletMoveWay.External)
         {
-            nuclear.theMovingWay = (int)BulletMoveWay.MoveRight;
+            nuclear.theMovingWay = BulletMoveWay.MoveRight;
         }
 
         if (sound) GameAPP.PlaySound(61);

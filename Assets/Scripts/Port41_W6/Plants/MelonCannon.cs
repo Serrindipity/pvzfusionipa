@@ -73,7 +73,7 @@ public class MelonCannon : CobCannon
         if (!CanOperate || !GameAPP.bulletPrefab.TryGetValue(CannonBulletType, out var prefab) || prefab == null) return;
 
         Vector3 muzzle = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.35f, 0f));
-        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, cannonTargetRow, CannonBulletType, -1, attackDamage);
+        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, cannonTargetRow, CannonBulletType, BulletMoveWay.External, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet_cannon>(out var cannon))
         {
             cannon.Damage = attackDamage;

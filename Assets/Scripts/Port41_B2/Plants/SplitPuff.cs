@@ -18,7 +18,7 @@ public class SplitPuff : SplitPea
     {
         if (board == null || GameAPP.theGameStatus != 0 || CreateBullet.Instance == null) return null;
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, ProjectileType, (int)BulletMoveWay.Track);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, ProjectileType, BulletMoveWay.Track);
         GameAPP.PlaySound(Random.Range(3, 5));
         return ConfigureShot(shot);
     }

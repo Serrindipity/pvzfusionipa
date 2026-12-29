@@ -157,7 +157,7 @@ public class UltimateCactus : Cactus
             float shotTime = Time.time + Time.fixedDeltaTime * i / shotCount;
             float angle = Mathf.Sin(shotTime * (2f * Mathf.PI)) * 45f;
             GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, GetBulletType(),
-                (int)BulletMoveWay.Free, attackDamage, thePlantType);
+                BulletMoveWay.Free, attackDamage, thePlantType);
             if (TrackShot(shot) != null && shot.TryGetComponent<Bullet>(out var bullet))
             {
                 shot.transform.rotation = Quaternion.Euler(0f, 0f, angle);

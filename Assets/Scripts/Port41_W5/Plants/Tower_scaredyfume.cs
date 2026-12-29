@@ -55,7 +55,7 @@ public class Tower_scaredyfume : TowerPlant
         Vector3 offset = new Vector3(shootLeft ? -0.45f : 0.45f, 0.35f);
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, transform.Find("shoot"), offset);
         var projectile = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow,
-            (int)CreateBullet.BulletType.Puff, (int)BulletMoveWay.MoveRight, Damage);
+            (int)CreateBullet.BulletType.Puff, BulletMoveWay.MoveRight, Damage);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;
 
         bullet.Damage = Damage;

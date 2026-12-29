@@ -31,7 +31,7 @@ public class Bullet_shadow_poison : Bullet_pierce
 
         Vector2 previousPosition = transform.position;
         base.Update();
-        if (theMovingWay == (int)BulletMoveWay.SmoothTrack)
+        if (theMovingWay == BulletMoveWay.SmoothTrack)
             SmoothTrackUpdate();
         else if (freeAfterTracking)
             FreeUpdate();
@@ -46,11 +46,11 @@ public class Bullet_shadow_poison : Bullet_pierce
 
     protected override void HitZombie(GameObject target)
     {
-        if (theMovingWay != (int)BulletMoveWay.SmoothTrack) return;
+        if (theMovingWay != BulletMoveWay.SmoothTrack) return;
 
         freeAfterTracking = true;
         // Live base movement uses 5 for its three-way down shot.
-        theMovingWay = (int)BulletMoveWay.External;
+        theMovingWay = BulletMoveWay.External;
         FreeAim = true;
         zombie = null;
     }

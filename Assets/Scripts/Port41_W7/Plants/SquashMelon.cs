@@ -34,7 +34,7 @@ public class SquashMelon : Melonpult
         float ground = Mouse.Instance != null ? Mouse.Instance.GetLandY(x, thePlantRow) : Lawnf.GetBoxYFromRow(thePlantRow);
         int damage = attackDamage;
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, type,
-            (int)BulletMoveWay.Throw, damage);
+            BulletMoveWay.Throw, damage);
         if (shot == null || !shot.TryGetComponent<Bullet_squashMelon>(out var projectile)) return shot;
 
         projectile.Damage = damage;

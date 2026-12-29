@@ -93,7 +93,7 @@ public class CatapultZombie : Zombie
         if (bGo != null && bGo.TryGetComponent<Bullet>(out var b))
         {
             b.isZombieBullet = !isMindControlled;
-            b.theMovingWay = (int)BulletMoveWay.External;
+            b.theMovingWay = BulletMoveWay.External;
             b.StraightSpeed = 0f;
             var dirMover = bGo.GetComponent<Port41DirectionalBulletMover>();
             if (dirMover == null) dirMover = bGo.AddComponent<Port41DirectionalBulletMover>();

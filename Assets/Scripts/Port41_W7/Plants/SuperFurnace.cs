@@ -55,7 +55,7 @@ public class SuperFurnace : AdvancedFurnuce
     {
         if (board == null || shadow == null) return;
         Vector3 origin = shoot != null ? shoot.position : transform.position;
-        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 137, (int)BulletMoveWay.Throw);
+        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 137, BulletMoveWay.Throw);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.parentPlant = gameObject;
         bullet.fromType = (PlantType)thePlantType;

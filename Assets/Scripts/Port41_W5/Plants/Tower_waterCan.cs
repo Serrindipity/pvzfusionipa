@@ -61,7 +61,7 @@ public class Tower_waterCan : TowerPlant
         if (nearest != null && GameAPP.bulletPrefab[WaterCanBullet] != null)
         {
             var projectile = Port41BulletHelper.SpawnBullet(origin.x, origin.y, nearest.theZombieRow,
-                WaterCanBullet, (int)BulletMoveWay.Throw, Damage);
+                WaterCanBullet, BulletMoveWay.Throw, Damage);
             if (projectile != null && projectile.TryGetComponent<Bullet_watercan>(out var drop))
             {
                 drop.BeginTowerShot(this, nearest, upgradeType == TowerUpgradeType.BranchB);

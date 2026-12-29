@@ -35,9 +35,9 @@ public class GarlicThreePeater : ThreePeater
         GameObject shot = FireGarlicPea(origin, thePlantRow, 0);
         GameAPP.PlaySound(Random.Range(3, 5));
         if (thePlantRow > 0)
-            FireGarlicPea(origin, thePlantRow - 1, 4);
+            FireGarlicPea(origin, thePlantRow - 1, BulletMoveWay.Fly);
         if (thePlantRow + 1 < board.roadNum)
-            FireGarlicPea(origin, thePlantRow + 1, 5);
+            FireGarlicPea(origin, thePlantRow + 1, BulletMoveWay.Free);
         if (thePlantRow == 0 || thePlantRow == board.roadNum - 1)
             Invoke(nameof(FireExtraGarlicPea), 0.2f);
         return shot;
@@ -54,7 +54,7 @@ public class GarlicThreePeater : ThreePeater
         FireGarlicPea(origin, thePlantRow, 0);
     }
 
-    private GameObject FireGarlicPea(Vector3 origin, int row, int movingWay)
+    private GameObject FireGarlicPea(Vector3 origin, int row, BulletMoveWay movingWay)
     {
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, row, GarlicPeaType, movingWay);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))

@@ -61,7 +61,7 @@ public class SplitPea : PeaShooter
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot2, new Vector3(-0.4f, 0.4f, 0f));
         bool classic = thePlantType == (int)MixData.PlantType.SplitPea;
         GameObject obj = Port41BulletHelper.SpawnBullet(pos.x - (classic ? 0f : 0.1f), pos.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.Split_left, damage);
+            BulletMoveWay.Split_left, damage);
         if (classic && obj != null && obj.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = damage;

@@ -43,7 +43,7 @@ public class StarHypno : Plant
             float angle = 20f * (step + 3 * ray);
             Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
             GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, zombie.theZombieRow,
-                StarProjectile, (int)BulletMoveWay.Free);
+                StarProjectile, BulletMoveWay.Free);
             if (shot == null || !shot.TryGetComponent<Bullet_star>(out var star)) continue;
             shot.transform.rotation = rotation;
             star.BeginScaredyShot(rotation * Vector3.right);

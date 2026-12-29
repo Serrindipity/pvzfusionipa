@@ -26,7 +26,7 @@ public class Bullet_ultimateStar : Bullet_star
 
     public virtual void UpdateMoveWay()
     {
-        theMovingWay = (int)BulletMoveWay.Left;
+        theMovingWay = BulletMoveWay.Left;
     }
 
     public virtual bool TryGetAirProjectile(out AirProjectile airProjectile)
@@ -37,7 +37,7 @@ public class Bullet_ultimateStar : Bullet_star
 
     protected override void StarTrackUpdate()
     {
-        if (theMovingWay == (int)BulletMoveWay.External && TryGetComponent<Port41DirectionalBulletMover>(out var mover)
+        if (theMovingWay == BulletMoveWay.External && TryGetComponent<Port41DirectionalBulletMover>(out var mover)
             && mover.isActiveAndEnabled)
             return;
 

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public static class Port41BulletHelper
 {
-    public static GameObject SpawnBullet(float x, float y, int row, int bulletType, int movingWay, int damage = -1, int fromPlantType = -1)
+    public static GameObject SpawnBullet(float x, float y, int row, int bulletType, BulletMoveWay movingWay, int damage = -1, int fromPlantType = -1)
     {
         if (Board.Instance == null || CreateBullet.Instance == null)
         {
@@ -20,14 +20,14 @@ public static class Port41BulletHelper
 
     public static GameObject SpawnLobbedBullet(float x, float y, int row, GameObject targetZombie, int bulletType, int damage = -1, float arcHeight = 1.6f, float flightTime = 0.8f, int fromPlantType = -1)
     {
-        GameObject go = SpawnBullet(x, y, row, bulletType, -1, damage, fromPlantType);
+        GameObject go = SpawnBullet(x, y, row, bulletType, BulletMoveWay.External, damage, fromPlantType);
         if (go == null)
         {
             return null;
         }
         if (go.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = (int)BulletMoveWay.External;
+            b.theMovingWay = BulletMoveWay.External;
             b.zombie = targetZombie;
         }
         Port41LobbedBulletMover mover = go.GetComponent<Port41LobbedBulletMover>();
@@ -50,14 +50,14 @@ public static class Port41BulletHelper
 
     public static GameObject SpawnDirectionalBullet(float x, float y, int row, Vector2 direction, int bulletType, int damage = -1, float speed = 6f, bool rotateRoot = false)
     {
-        GameObject go = SpawnBullet(x, y, row, bulletType, -1, damage);
+        GameObject go = SpawnBullet(x, y, row, bulletType, BulletMoveWay.External, damage);
         if (go == null)
         {
             return null;
         }
         if (go.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = (int)BulletMoveWay.External;
+            b.theMovingWay = BulletMoveWay.External;
         }
         Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector2.right;
         // A shot that leaves its lane must be able to hit what it meets in other lanes.
@@ -90,7 +90,7 @@ public static class Port41BulletHelper
         }
         if (bulletObj.TryGetComponent<Bullet>(out var b))
         {
-            b.theMovingWay = (int)BulletMoveWay.External;
+            b.theMovingWay = BulletMoveWay.External;
         }
         Port41SplitReverseMover mover = bulletObj.GetComponent<Port41SplitReverseMover>();
         if (mover == null)
@@ -163,7 +163,7 @@ public class Port41SplitReverseMover : MonoBehaviour
                 transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
                 if (_bullet != null)
                 {
-                    _bullet.theMovingWay = (int)BulletMoveWay.MoveRight;
+                    _bullet.theMovingWay = BulletMoveWay.MoveRight;
                 }
                 Destroy(this);
             }
@@ -358,7 +358,7 @@ public class Port41DirectionalBulletMover : MonoBehaviour
         {
             return;
         }
-        if (_bullet != null && (_bullet.theMovingWay == (int)BulletMoveWay.MoveRight_threePeater || _bullet.theMovingWay == (int)BulletMoveWay.Left))
+        if (_bullet != null && (_bullet.theMovingWay == BulletMoveWay.MoveRight_threePeater || _bullet.theMovingWay == BulletMoveWay.Left))
         {
             Destroy(this);
             return;

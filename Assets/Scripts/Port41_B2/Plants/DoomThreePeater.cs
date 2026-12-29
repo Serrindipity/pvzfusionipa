@@ -13,8 +13,8 @@ public class DoomThreePeater : ThreePeater
         Vector3 position = GetLaunchPosition();
         Bullet shot = SpawnDoomPea(position, thePlantRow, 0);
         GameAPP.PlaySound(Random.Range(3, 5));
-        if (thePlantRow > 0) SpawnDoomPea(position, thePlantRow - 1, (int)BulletMoveWay.MoveRight_threePeater);
-        if (thePlantRow < board.roadNum - 1) SpawnDoomPea(position, thePlantRow + 1, (int)BulletMoveWay.MoveRight_threePeater);
+        if (thePlantRow > 0) SpawnDoomPea(position, thePlantRow - 1, BulletMoveWay.MoveRight_threePeater);
+        if (thePlantRow < board.roadNum - 1) SpawnDoomPea(position, thePlantRow + 1, BulletMoveWay.MoveRight_threePeater);
         if (thePlantRow == 0 || thePlantRow == board.roadNum - 1)
             Invoke(nameof(ExtraBullet), 0.2f);
         return shot;
@@ -33,7 +33,7 @@ public class DoomThreePeater : ThreePeater
         return position;
     }
 
-    private Bullet SpawnDoomPea(Vector3 position, int row, int moveWay)
+    private Bullet SpawnDoomPea(Vector3 position, int row, BulletMoveWay moveWay)
     {
         bool large = _volleyCount % 7 == 0;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, large ? 126 : 123, moveWay);

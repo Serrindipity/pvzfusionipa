@@ -78,7 +78,7 @@ public class UltimateCattail : CattailPlant, IChargeByFire
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, muzzle, new Vector3(0.45f, 0.35f, 0f));
         if (muzzle != null) origin.y += 0.1f;
         // The managed bullet controller uses movement 6 for homing.
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, UltimateCattailSpike, 6, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, UltimateCattailSpike, BulletMoveWay.Left, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.fromType = (MixData.PlantType)thePlantType;
         return bullet;

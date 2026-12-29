@@ -62,7 +62,7 @@ public class EndoFlame : Plant
     {
         if (retired || board == null || GameAPP.theGameStatus != 0 || !this.IsPlantActive() || isAshy
             || bullet.hasHitTarget
-            || (bullet.theBulletRow != thePlantRow && bullet.theMovingWay != (int)BulletMoveWay.MoveRight_threePeater))
+            || (bullet.theBulletRow != thePlantRow && bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater))
             return;
 
         bullet.hasHitTarget = true;

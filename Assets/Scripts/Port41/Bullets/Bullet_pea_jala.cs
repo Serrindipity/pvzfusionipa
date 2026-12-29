@@ -7,7 +7,7 @@ public class Bullet_pea_jala : Pea
         if (zombie != null && zombie.TryGetComponent<Zombie>(out var z))
         {
             z.SetJalaed();
-            DamageType type = theMovingWay == (int)BulletMoveWay.Split_left ? DamageType.Shieldless : DamageType.Normal;
+            DamageType type = theMovingWay == BulletMoveWay.Split_left ? DamageType.Shieldless : DamageType.Normal;
             z.TakeSourcedDamage(type, Damage, fromType);
             ParticleManager.Instance?.SetParticle(ParticleType.LightRedSplat, transform.position, theBulletRow);
             PlaySound(z);

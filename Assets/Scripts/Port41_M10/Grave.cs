@@ -47,10 +47,10 @@ public class Grave : GridItem, IDamageable
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (IsRetiring || !collision.TryGetComponent<Bullet>(out var bullet)
-            || bullet.hasHitTarget || bullet.isZombieBullet || bullet.theMovingWay == (int)BulletMoveWay.Throw)
+            || bullet.hasHitTarget || bullet.isZombieBullet || bullet.theMovingWay == BulletMoveWay.Throw)
             return;
 
-        bool crossLane = bullet.FreeAim || bullet.theMovingWay == (int)BulletMoveWay.SuperGatling;
+        bool crossLane = bullet.FreeAim || bullet.theMovingWay == BulletMoveWay.SuperGatling;
         if (!crossLane && bullet.theBulletRow != Row)
             return;
 

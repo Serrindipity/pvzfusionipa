@@ -46,7 +46,7 @@ public class SquashCorn : Cornpult
             ? point.x : board.SceneLayout?.CellToWorld(board.SceneLayout.Columns - 1, thePlantRow).x ?? origin.x + 6f;
         float ground = board.SceneLayout?.HeightAtX(thePlantRow, x) ?? Lawnf.GetBoxYFromRow(thePlantRow);
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, bulletType,
-            (int)BulletMoveWay.Throw, attackDamage);
+            BulletMoveWay.Throw, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet_kernal_squash>(out var projectile))
         {
             projectile.Damage = attackDamage;

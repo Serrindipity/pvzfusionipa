@@ -143,7 +143,7 @@ public class Tower_threeMine : TowerPlant
     private void SpawnPotato(Vector3 origin, int row, int damage)
     {
         var projectile = Port41BulletHelper.SpawnBullet(origin.x, origin.y, row,
-            (int)CreateBullet.BulletType.Potato, (int)BulletMoveWay.MoveRight, damage);
+            (int)CreateBullet.BulletType.Potato, BulletMoveWay.MoveRight, damage);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.Damage = damage;
         bullet.fromType = (MixData.PlantType)thePlantType;

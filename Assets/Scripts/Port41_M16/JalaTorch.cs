@@ -34,7 +34,8 @@ public class JalaTorch : TorchWood
         bullet = null;
         return collision != null && collision.enabled && collision.TryGetComponent(out bullet) &&
             bullet.torchWood != torch.gameObject && !bullet.isZombieBullet &&
-            (bullet.theBulletRow == torch.thePlantRow || bullet.theMovingWay is (int)BulletMoveWay.Track or 5 or 12 or 16 || bullet.FreeAim);
+            (bullet.theBulletRow == torch.thePlantRow || bullet.theMovingWay is BulletMoveWay.Track or BulletMoveWay.Free
+                or BulletMoveWay.SmoothTrack or BulletMoveWay.SuperGatling || bullet.FreeAim);
     }
 
     internal static int TorchBulletType(Bullet bullet)
@@ -44,10 +45,10 @@ public class JalaTorch : TorchWood
         return bullet.fireLevel >= 1 ? 24 + Mathf.Min(bullet.fireLevel, 3) : 0;
     }
 
-    internal static bool ConvertBullet(Bullet original, Plant torch, int type, int bonus, int? moveWay = null)
+    internal static bool ConvertBullet(Bullet original, Plant torch, int type, int bonus, BulletMoveWay? moveWay = null)
         => ConvertBullet(original, torch, type, bonus, out _, moveWay);
 
-    internal static bool ConvertBullet(Bullet original, Plant torch, int type, int bonus, out Bullet replacement, int? moveWay = null)
+    internal static bool ConvertBullet(Bullet original, Plant torch, int type, int bonus, out Bullet replacement, BulletMoveWay? moveWay = null)
     {
         replacement = null;
         if (GameAPP.bulletPrefab[type] == null) return false;
@@ -84,7 +85,7 @@ public class JalaTorch : TorchWood
         if (replacement is Bullet_star toStar)
         {
             if (original is Bullet_star fromStar) StarTorch.InheritStarState(toStar, fromStar);
-            if (moveWay == (int)BulletMoveWay.Track) toStar.track = true;
+            if (moveWay == BulletMoveWay.Track) toStar.track = true;
         }
 
         if (type >= 25 && type <= 27)

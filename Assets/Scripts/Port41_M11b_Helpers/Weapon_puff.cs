@@ -10,11 +10,11 @@ public class Weapon_puff : PlayerWeapon
         for (int i = 0; i < count; i++)
         {
             float spread = (i - (count - 1) * 0.5f) * 10f;
-            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 9, 2, AttackDamage);
+            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 9, BulletMoveWay.MoveRight_threePeater, AttackDamage);
             if (go != null)
             {
                 go.transform.rotation = Quaternion.Euler(0f, 0f, spread);
-                if (go.TryGetComponent<Bullet>(out var b)) { b.theBulletDamage = AttackDamage; b.theMovingWay = (int)BulletMoveWay.MoveRight_threePeater; }
+                if (go.TryGetComponent<Bullet>(out var b)) { b.theBulletDamage = AttackDamage; b.theMovingWay = BulletMoveWay.MoveRight_threePeater; }
             }
         }
         GameAPP.PlaySound((int)SoundType.Puff, 0.5f, 1.0f);

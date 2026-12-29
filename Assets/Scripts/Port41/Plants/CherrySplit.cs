@@ -34,7 +34,7 @@ public class CherrySplit : SplitPea
     {
         if (board == null) return null;
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot2, new Vector3(-0.4f, 0.4f, 0f));
-        GameObject first = Port41BulletHelper.SpawnBullet(pos.x - 0.1f, pos.y, thePlantRow, 1, -1, 40);
+        GameObject first = Port41BulletHelper.SpawnBullet(pos.x - 0.1f, pos.y, thePlantRow, 1, BulletMoveWay.External, 40);
         Port41BulletHelper.MakeSplitBounceLeft(first);
         Bullet b = first != null ? first.GetComponent<Bullet>() : null;
         if (b != null)
