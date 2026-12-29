@@ -142,7 +142,7 @@ namespace GameLevel.Scene
 
             // On the slope the original counts row 0 as everything above this line, one
             // row higher than the flat section's formula would give.
-            if (Rows == 6) step = RoofSlopeRowStep;
+            step = RoofSlopeRowStep;
             top = rowCenters[0] + RoofSlopeTopAboveFeet + x * RoofSlope;
         }
 

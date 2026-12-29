@@ -27,7 +27,7 @@ public static class Port41Round22BBoardTests
                 Vector2 foot = layout.CellToWorld(column, row);
                 if (type != SceneType.Roof)
                 {
-                    float expectedY = 2.30f - row * (type == SceneType.Pool ? 1.45f : 1.67f);
+                    float expectedY = 2.30f - row * (type == SceneType.Day ? 1.67f : 1.45f);
                     Require(Mathf.Abs(foot.y - expectedY) < 0.0001f,
                         $"E25B keeps {type} actor feet at ({column}, {row}) Y={expectedY}.");
                 }
@@ -173,7 +173,7 @@ public static class Port41Round22BBoardTests
         {
             // Flat to the right of 1.5; on the slope row 0 reaches one tile above 2.1 + 0.22x.
             top = x > 1.5f ? 4.0f : 3.5f + 0.22f * x;
-            step = 1.67f;
+            step = x > 1.5f ? 1.45f : 1.4f;
         }
         else
         {

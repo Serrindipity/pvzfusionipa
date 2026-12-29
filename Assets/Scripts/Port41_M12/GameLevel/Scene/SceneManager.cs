@@ -109,7 +109,11 @@ namespace GameLevel.Scene
             bool midMap = type == SceneType.MidMap || type == SceneType.BilliardBallMidDay;
             int rows = midMap ? 8 : Mathf.Clamp(floors.Length == 0 ? 5 : floors.Max(floor => floor.theFloorRow) + 1, 1, 32);
             float width = DefaultColumnWidth;
-            float height = rows == 6 ? 1.45f : DefaultRowHeight;
+            bool roof = type == SceneType.Roof || type == SceneType.NightRoof || type == SceneType.Travel_roof
+                || type == SceneType.Travel_roof_dusk || type == SceneType.Travel_roof_night
+                || type == SceneType.Roof_Pool || type == SceneType.RoofPool_dusk || type == SceneType.RoofPool_night;
+            // The roof's tiles are as close as a six-row lawn's, even with five rows.
+            float height = roof || rows == 6 ? 1.45f : DefaultRowHeight;
             var corners = background.GetComponentsInChildren<Corner>(true).Where(corner => corner.HasLayoutCell).ToArray();
             bool broad = type == SceneType.LongMap || type == SceneType.LongMap_rhy
                 || type == SceneType.SuperDay || type == SceneType.SuperPool
@@ -137,9 +141,6 @@ namespace GameLevel.Scene
             for (int row = 0; row < rows; row++)
                 rowCenters[row] = firstY - row * height;
 
-            bool roof = type == SceneType.Roof || type == SceneType.NightRoof || type == SceneType.Travel_roof
-                || type == SceneType.Travel_roof_dusk || type == SceneType.Travel_roof_night
-                || type == SceneType.Roof_Pool || type == SceneType.RoofPool_dusk || type == SceneType.RoofPool_night;
             bool night = type == SceneType.Night || type == SceneType.Night_6 || type == SceneType.NightPool
                 || type == SceneType.NightRoof || type == SceneType.Travel_roof_night
                 || type == SceneType.NightSnow || type == SceneType.NightWinter

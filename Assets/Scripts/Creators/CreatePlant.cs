@@ -269,13 +269,9 @@ public partial class CreatePlant : MonoBehaviour
 		var grid = board.gridSystem.GetGrid(column, row);
 		if (grid.boxType == BoxType.Lava && PlaceManager.GetLayer(seedType) != Layer.Fly)
 			return false;
-		if (seedType == (int)PlantType.UltimatePresentKelp && grid.boxType == BoxType.Dirt)
-			return false;
-
-		foreach (var plant in grid.plants)
-			if (plant != null && plant.gameObject != glovePlant && TryResolveMix(column, row, plant, seedType, out _))
-				return false;
-		return true;
+		// As in the original, a free layer takes a normal planting even if the seed could fuse with a
+		// plant on another layer, such as the flower pot under it. Fusion is for when this returns false.
+		return seedType != (int)PlantType.UltimatePresentKelp || grid.boxType != BoxType.Dirt;
 	}
 
 	public bool IsWaterPlant(int theSeedType) => PlaceManager.IsWaterPlantCompat(theSeedType);

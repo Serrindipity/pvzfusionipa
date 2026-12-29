@@ -90,6 +90,8 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Ultimate Fume and Hypno Emperor had no plant behaviour: their prefabs pointed at settings classes with the same names. Fixed; not played.
 - I, Zombie levels showed the shovel and glove; they are hidden now, as in the original.
 - Main menu tombstone: a tap could open the button above or below. Taps now follow each stone's outline.
+- Roof rows were spaced 1.67 apart; the original's and the painted tiles are about 1.45.
+- A plant could not be put in a flower pot without fusing with the pot. A free layer now takes a normal planting, as in the original.
 
 ## Upstream bugs (the original has them too; candidates to fix)
 
