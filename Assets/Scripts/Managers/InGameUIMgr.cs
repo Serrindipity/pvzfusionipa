@@ -360,6 +360,11 @@ public class InGameUIMgr : MonoBehaviour
 		FitAuthoredHud();
 	}
 
+	// How much larger than the desktop HUD the phone's seed bank and plant picker are drawn.
+	private const float BankEnlargement = 1.65f;
+	private const float MaxBankScale = 1.8f;
+	private const float MaxLibraryScale = 1.75f;
+
 	private void FitAuthoredHud()
 	{
 		if (authoredHud == null || !(transform is RectTransform rect)) return;
@@ -404,13 +409,12 @@ public class InGameUIMgr : MonoBehaviour
 			UISafeAreaAdapter.EnsureTouchTarget(control.GetComponent<Graphic>());
 			rowEnd -= toolGap;
 		}
-		float maxToolWidth = Mathf.Max(toolWidth * maxToolScale, minTouchPx / canvasScale);
-		float maxToolStride = Mathf.Max(toolWidth * maxToolScale + toolGap, (minTouchPx + 4f) / canvasScale);
-		float toolsWidth = activeToolCount > 0 ? (activeToolCount - 1) * maxToolStride + maxToolWidth : 0f;
 		float hudUserScale = EffectiveHudScale;
 		float minBankScale = switchCount == 0 ? 0.5f : Mathf.Clamp((rowEnd - toolOffset) / bankWidth, 0.1f, 0.5f);
-		float maxFitBankScale = Mathf.Clamp((rowEnd - toolOffset - toolsWidth) / bankWidth, minBankScale, 1.45f);
-		float bankScale = Mathf.Clamp(hudUserScale, minBankScale, maxFitBankScale);
+		// Seed packets are the smallest thing tapped mid-game, so the bank gets the whole top
+		// row; the tools move out of its way below. The HUD size setting still scales it.
+		float maxFitBankScale = Mathf.Clamp((rowEnd - toolOffset) / bankWidth, minBankScale, MaxBankScale);
+		float bankScale = Mathf.Clamp(hudUserScale * BankEnlargement, minBankScale, maxFitBankScale);
 		const float bankInset = 6f;
 		InGameHudControls.Pin(SeedBank, transform, topLeft, new Vector2(8, -bankInset), bankScale);
 		InGameHudControls.Pin(authoredHud.ConveyorBelt, transform, topLeft, new Vector2(8, -bankInset), bankScale);
@@ -421,26 +425,20 @@ public class InGameUIMgr : MonoBehaviour
 			menuRect.sizeDelta = new Vector2(125f, 52f);
 		InGameHudControls.Pin(SlowTrigger, transform, topRight, new Vector2(-150, -10));
 
-		// Pack active 4.1 battle tools (铲子 / 手套 / 锤子 / 小推车) cleanly beside SeedBank / ConveyorBelt.
-		float toolStartX = toolOffset + bankWidth * bankScale;
+		// Shovel, glove, hammer and wheel (铲子 / 手套 / 锤子 / 小推车) sit beside the bank when
+		// there is room, otherwise in a column down the left edge, clear of the lawn.
 		float toolScale = Mathf.Clamp(hudUserScale * 1.05f, 0.85f, maxToolScale);
 		float toolStride = Mathf.Max(toolWidth * toolScale + toolGap, (minTouchPx + 4f) / canvasScale);
 		float lastToolWidth = Mathf.Max(toolWidth * toolScale, minTouchPx / canvasScale);
-		float toolY = -bankInset;
-		if (activeToolCount > 0 && toolStartX + (activeToolCount - 1) * toolStride + lastToolWidth > rowEnd + 0.01f)
+		var toolPosition = new Vector2(toolOffset + bankWidth * bankScale, -bankInset);
+		var toolStep = new Vector2(toolStride, 0f);
+		if (activeToolCount > 0 && toolPosition.x + (activeToolCount - 1) * toolStride + lastToolWidth > rowEnd + 0.01f)
 		{
-			toolStartX = 8f;
-			toolScale = 0.85f;
-			toolStride = Mathf.Max(toolWidth * toolScale + toolGap, (minTouchPx + 6f) / canvasScale);
-			float upwardPad = Mathf.Max(0f, (minTouchPx / canvasScale - 70f * toolScale) * 0.5f);
-			toolY = -bankInset - bankHeightUnscaled * bankScale - upwardPad - 14f;
+			toolPosition = new Vector2(8f, -bankInset - bankHeightUnscaled * bankScale - 14f);
+			toolStep = new Vector2(0f, -toolStride);
 		}
-		float toolX = toolStartX;
 		for (int i = 0; i < activeToolCount; i++)
-		{
-			InGameHudControls.Pin(activeTools[i], transform, topLeft, new Vector2(toolX, toolY), toolScale);
-			toolX += toolStride;
-		}
+			InGameHudControls.Pin(activeTools[i], transform, topLeft, toolPosition + i * toolStep, toolScale);
 		if (authoredHud.MoneyBank != null)
 		{
 			InGameHudControls.Pin(authoredHud.MoneyBank, transform, Vector2.zero, new Vector2(18f, 10f), 1.35f);
@@ -469,7 +467,7 @@ public class InGameUIMgr : MonoBehaviour
 		}
 		float heightScale = (rect.rect.height - 180f) / 513f;
 		float widthScale = (rect.rect.width - 24f) / 1020f;
-		float libraryScale = Mathf.Clamp(Mathf.Min(heightScale, widthScale), 0.55f, 1.35f);
+		float libraryScale = Mathf.Clamp(Mathf.Min(heightScale, widthScale), 0.55f, MaxLibraryScale);
 		InGameHudControls.Pin(Bottom, transform, Vector2.zero, new Vector2(12, 10), libraryScale);
 		if (authoredHud.Inputs != null)
 		{

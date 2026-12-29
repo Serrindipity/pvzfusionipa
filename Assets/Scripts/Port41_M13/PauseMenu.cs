@@ -91,7 +91,21 @@ public class PauseMenu : BaseMenu
         BindConfirmation(checkQuit, UIMgr.EnterMainMenu);
         BindConfirmation(checkRestart, UIMgr.RestartCurrentLevel);
         Confirm(null);
+        AddBugReportButton();
         RefreshActions(GameAPP.theGameStatus);
+    }
+
+    // A copy of the save button, one place above it.
+    private void AddBugReportButton()
+    {
+        if (save == null) return;
+        var button = Instantiate(save, save.transform.parent);
+        button.name = "BugReport";
+        button.SetActive(true);
+        ((RectTransform)button.transform).anchoredPosition = new Vector2(292f, 6f);
+        foreach (var label in button.GetComponentsInChildren<TMPro.TextMeshProUGUI>(true))
+            label.text = "Report Bug";
+        Bind(button, BugReport.Capture);
     }
 
     private void Start()

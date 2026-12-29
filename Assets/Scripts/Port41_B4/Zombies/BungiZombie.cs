@@ -16,12 +16,12 @@ public class BungiZombie : Zombie
         theSetZombieType = Lawnf.GetRandomBungiType();
     }
 
-    private const int BossDescent = 23;
-    private const int BossAscent = 24;
+    private const int Descending = 23;
+    private const int Ascending = 24;
     private bool _bossPayload;
     private bool izTargetSet;
     private IZECard placementCard;
-    private float _bossGroundY;
+    private float _groundY;
     private bool _finished;
 
     internal void SetBossTarget(ZombieBoss source, int column)
@@ -34,8 +34,6 @@ public class BungiZombie : Zombie
         theZombieRow = targets.Count == 0 ? Random.Range(0, source.board.roadNum)
             : targets[Random.Range(0, targets.Count)].thePlantRow;
     }
-
-    private float _descendTimer = 2.0f;
 
     protected override void Awake()
     {
@@ -78,81 +76,29 @@ public class BungiZombie : Zombie
     {
         base.Tick(dt);
         if (GameAPP.theGameStatus != 0 || theStatus == 1) return;
-        if (_bossPayload || izTargetSet)
-        {
-            UpdateTargetedDescent(dt);
-            return;
-        }
-
-        if (_finished) return;
-        _descendTimer -= dt;
-        if (_descendTimer <= 0f)
-        {
-            _finished = true;
-            if (FindUmbrellaNearby())
-            {
-                Blocked();
-            }
-            else
-            {
-                if (anim != null) anim.SetTrigger("steal");
-                AnimCatch();
-            }
-        }
+        UpdateDescent(dt);
     }
 
-    private void UpdateTargetedDescent(float dt)
+    private void UpdateDescent(float dt)
     {
         var position = transform.position;
-        if (theStatus == BossDescent && !_finished)
+        if (theStatus == Descending && !_finished)
         {
-            position.y = Mathf.MoveTowards(position.y, _bossGroundY + 0.5f, 10.8f * dt);
+            position.y = Mathf.MoveTowards(position.y, _groundY + 0.5f, 10.8f * dt);
             transform.position = position;
-            if (izTargetSet) BungeeTargetPositonUpdate();
-            if (position.y > _bossGroundY + 0.5f) return;
-            foreach (var nearby in Lawnf.Get3x3Plants(targetColumn, theZombieRow))
-            {
-                if (nearby == null || nearby.thePlantHealth <= 0) continue;
-                if (nearby is BloverUmbrella blover && nearby.thePlantColumn == targetColumn && nearby.thePlantRow == theZombieRow)
-                {
-                    GameAPP.PlaySound(106, 0.5f, 1f);
-                    blover.BlockBungi(this);
-                    return;
-                }
-                if (nearby is Umbrellaleaf umbrella && umbrella.thePlantSpeed > 0f)
-                {
-                    umbrella.Block();
-                    Blocked();
-                    return;
-                }
-            }
+            if (!_bossPayload) BungeeTargetPositonUpdate();
+            if (position.y > _groundY + 0.5f) return;
+            if (FindUmbrella()) return;
 
             _finished = true;
             if (anim != null) anim.SetTrigger("steal");
             if (izTargetSet || anim == null) AnimCatch();
         }
-        else if (theStatus == BossAscent)
+        else if (theStatus == Ascending)
         {
             transform.position += Vector3.up * (15.6f * dt);
             if (transform.position.y > 10f) Die(2);
         }
-    }
-
-    private bool FindUmbrellaNearby()
-    {
-        if (Board.Instance == null || Board.Instance.plantArray == null) return false;
-        foreach (GameObject pGo in Board.Instance.plantArray)
-        {
-            if (pGo != null && pGo.TryGetComponent<Umbrellaleaf>(out var u))
-            {
-                if (Mathf.Abs(u.thePlantRow - theZombieRow) <= 1 && Vector2.Distance(pGo.transform.position, transform.position) <= 2.6f)
-                {
-                    u.Block();
-                    return true;
-                }
-            }
-        }
-        return false;
     }
 
     public void Blocked()
@@ -166,9 +112,10 @@ public class BungiZombie : Zombie
 
     public void AnimCatch()
     {
-        if (_bossPayload || izTargetSet)
+        if (theStatus != Descending || !_finished) return;
+        if (setZombie) AnimPutZombie();
+        else
         {
-            if (theStatus != BossDescent || !_finished) return;
             var victims = Lawnf.Get1x1Plants(targetColumn, theZombieRow);
             victims.RemoveAll(p => !Stealable(p) || p.thePlantHealth <= 0);
             if (victims.Count > 0)
@@ -176,44 +123,10 @@ public class BungiZombie : Zombie
                 victims[Random.Range(0, victims.Count)].Die(5);
                 GameAPP.PlaySound(62, 0.5f, 1f);
             }
-            if (TryGetComponent<Collider2D>(out var collider)) collider.enabled = false;
-            bungeeTarget?.SetActive(false);
-            theStatus = BossAscent;
-            return;
         }
-
-        if (FindUmbrellaNearby())
-        {
-            Blocked();
-            return;
-        }
-        if (Board.Instance != null && Board.Instance.plantArray != null)
-        {
-            Plant victim = null;
-            float bestD = float.MaxValue;
-            foreach (GameObject pGo in Board.Instance.plantArray)
-            {
-                if (pGo != null && pGo.TryGetComponent<Plant>(out var p) && p.thePlantRow == theZombieRow)
-                {
-                    float d = Vector2.Distance(pGo.transform.position, transform.position);
-                    if (d <= 1.2f && (p.isPumpkin || d < bestD))
-                    {
-                        bestD = d;
-                        victim = p;
-                        if (p.isPumpkin) break;
-                    }
-                }
-            }
-            if (victim != null)
-            {
-                victim.Die();
-            }
-        }
-        if (setZombie && CreateZombie.Instance != null)
-        {
-            CreateZombie.Instance.SetZombie(0, theZombieRow, (int)theSetZombieType, transform.position.x, false);
-        }
-        Die(2);
+        if (TryGetComponent<Collider2D>(out var collider)) collider.enabled = false;
+        bungeeTarget?.SetActive(false);
+        theStatus = Ascending;
     }
 
     public virtual void Scream()
@@ -240,13 +153,26 @@ public class BungiZombie : Zombie
         return plant != null && !TypeMgr.IsCaltrop((MixData.PlantType)plant.thePlantType);
     }
 
+    /// <summary>Lets an umbrella in the 3x3 around the target turn the bungee away.</summary>
     public virtual bool FindUmbrella()
     {
-        if (this == null) return default;
-        if (theZombieRow < 0) theZombieRow = 0;
-        theZombieAttackCountDown = Mathf.Max(0f, theZombieAttackCountDown);
-        if (theStatus != 1 && Board.Instance != null) theButterCountDown = Mathf.Max(0f, theButterCountDown);
-        return FindUmbrellaNearby();
+        foreach (var nearby in Lawnf.Get3x3Plants(targetColumn, theZombieRow))
+        {
+            if (nearby == null || nearby.thePlantHealth <= 0) continue;
+            if (nearby is BloverUmbrella blover && nearby.thePlantColumn == targetColumn && nearby.thePlantRow == theZombieRow)
+            {
+                GameAPP.PlaySound(106, 0.5f, 1f);
+                blover.BlockBungi(this);
+                return true;
+            }
+            if (nearby is Umbrellaleaf umbrella && umbrella.thePlantSpeed > 0f)
+            {
+                umbrella.Block();
+                Blocked();
+                return true;
+            }
+        }
+        return false;
     }
 
     public virtual void SetTarget()
@@ -259,7 +185,10 @@ public class BungiZombie : Zombie
             var picked = stealable[Random.Range(0, stealable.Count)];
             targetColumn = picked.thePlantColumn;
             theZombieRow = picked.thePlantRow;
-            MoveToTarget();
+        }
+        else
+        {
+            GetZombiePlace();
         }
     }
 
@@ -267,16 +196,6 @@ public class BungiZombie : Zombie
     {
         targetColumn = Random.Range(3, 8);
         theZombieRow = Random.Range(0, Mathf.Max(1, board != null ? board.roadNum : 5));
-        MoveToTarget();
-    }
-
-    public virtual void MoveToTarget()
-    {
-        float x = Lawnf.GetBoxXFromColumn(targetColumn);
-        float y = Mouse.Instance != null ? Mouse.Instance.GetLandY(x, theZombieRow) : Lawnf.GetBoxYFromRow(theZombieRow);
-        transform.position = new Vector3(x, y + 4f, transform.position.z);
-        UnitVisualEffectBridge.GetOrAdd(gameObject).SetSortingLayerAndOrder($"zombie{Mathf.Clamp(theZombieRow, 0, 5)}", 200);
-        AdjustPosition();
     }
 
     public virtual void BungeeTargetPositonUpdate()
@@ -298,38 +217,23 @@ public class BungiZombie : Zombie
         }
     }
 
-    public virtual void PositionUpdate()
-    {
-        float landY = Mouse.Instance != null ? Mouse.Instance.GetLandY(transform.position.x, theZombieRow) : Lawnf.GetBoxYFromRow(theZombieRow);
-        if (transform.position.y > landY)
-        {
-            transform.position += Vector3.down * (6f * Time.deltaTime);
-            if (transform.position.y <= landY)
-            {
-                if (!FindUmbrella()) AnimCatch();
-                else Die(2);
-            }
-        }
-    }
-
     protected override void Start()
     {
         base.Start();
         ReleasePlacementCard();
         Scream();
-        if (_bossPayload || izTargetSet)
+        if (!_bossPayload && !izTargetSet)
         {
-            theStatus = BossDescent;
-            bungeeTarget?.SetActive(izTargetSet);
-            float x = Lawnf.GetBoxXFromColumn(targetColumn);
-            _bossGroundY = board?.SceneLayout?.HeightAtX(theZombieRow, x)
-                ?? (Mouse.Instance != null ? Mouse.Instance.GetLandY(x, theZombieRow) : Lawnf.GetBoxYFromRow(theZombieRow));
-            transform.position = new Vector3(x, 10f, transform.position.z);
-            if (izTargetSet) BungeeTargetPositonUpdate();
-            UnitVisualEffectBridge.GetOrAdd(gameObject).SetSortingLayerAndOrder($"zombie{board?.VisualRow(theZombieRow) ?? theZombieRow}", 200);
-            return;
+            if (setZombie) GetZombiePlace();
+            else SetTarget();
         }
-        if (setZombie) GetZombiePlace();
-        else SetTarget();
+        theStatus = Descending;
+        float x = Lawnf.GetBoxXFromColumn(targetColumn);
+        _groundY = board?.SceneLayout?.HeightAtX(theZombieRow, x)
+            ?? (Mouse.Instance != null ? Mouse.Instance.GetLandY(x, theZombieRow) : Lawnf.GetBoxYFromRow(theZombieRow));
+        transform.position = new Vector3(x, 10f, transform.position.z);
+        bungeeTarget?.SetActive(!_bossPayload);
+        if (!_bossPayload) BungeeTargetPositonUpdate();
+        UnitVisualEffectBridge.GetOrAdd(gameObject).SetSortingLayerAndOrder($"zombie{board?.VisualRow(theZombieRow) ?? theZombieRow}", 200);
     }
 }

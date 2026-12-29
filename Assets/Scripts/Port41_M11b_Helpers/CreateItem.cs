@@ -32,9 +32,9 @@ public class CreateItem : MonoBehaviour
         }
 
         if (CreateCoin.Instance == null) return null;
-        GameObject coin = CreateCoin.Instance.SetCoin(theColumn, theRow, theItemType, theMoveType, pos);
+        GameObject coin = CreateCoin.Instance.SetCoin(theColumn, theRow, theItemType, theMoveType, pos, freeSet);
         if (coin == null) return null;
-        if (!freeSet && pos == default && Mouse.Instance != null)
+        if (pos == default && Mouse.Instance != null)
         {
             float x = Mouse.Instance.GetBoxXFromColumn(theColumn);
             float y = Mouse.Instance.GetLandY(x, theRow);

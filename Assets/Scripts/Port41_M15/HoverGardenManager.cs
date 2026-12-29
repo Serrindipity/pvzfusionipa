@@ -780,7 +780,7 @@ public class HoverGardenManager : MonoBehaviour
         if (data == null || board == null || board != Board.Instance || CreateCoin.Instance == null) return;
         var cfg = HoverGardenConfig.Instance;
         int sunType = data.amount >= (cfg != null && cfg.largeSunThreshold > 0 ? cfg.largeSunThreshold : 50) ? 1 : 0;
-        var go = CreateCoin.Instance.SetCoin(column, row, sunType, 0, data.position);
+        var go = CreateCoin.Instance.SetCoin(column, row, sunType, 0, data.position, freeSet: true);
         if (go == null) return;
 
         var sun = go.GetComponent<CoinSun>() ?? go.AddComponent<CoinSun>();

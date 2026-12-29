@@ -109,7 +109,7 @@ public class Shovel : InGameTool
             if ((AdvantureData.Instance?.CheckTalent(TalentType.人工栽培) ?? false)
                 && PlantDataManager.GetPlantData((PlantType)plant.thePlantType).cardPrice > 0)
             {
-                var item = CreateItem.Instance?.SetCoin(plant.thePlantColumn, plant.thePlantRow, (int)ItemType.LittleSun, 0);
+                var item = CreateItem.Instance?.SetCoin(plant.thePlantColumn, plant.thePlantRow, (int)ItemType.LittleSun, 0, freeSet: true);
                 if (item != null && item.TryGetComponent<Coin>(out var sun))
                     sun.sunPrice = Lawnf.TravelAdvanced(1002) ? 15 : 5;
             }

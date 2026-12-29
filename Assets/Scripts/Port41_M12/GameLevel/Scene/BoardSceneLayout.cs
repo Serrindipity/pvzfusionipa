@@ -10,7 +10,9 @@ namespace GameLevel.Scene
         // The original's roof: flat to the right of RoofPivot, falling away to the left of it.
         internal const float RoofPivot = 1.5f;
         internal const float RoofSlope = 0.22f;
-        private const float RoofTopAboveFeet = 1.7f;
+        // Where the flat section's painted tile starts. The original's tap zones sit half a
+        // tile higher, so touching a tile planted on the one below it.
+        private const float RoofTopAboveFeet = 1.22f;
         private const float RoofSlopeTopAboveFeet = 1.2f;
         private const float RoofSlopeRowStep = 1.4f;
 

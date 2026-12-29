@@ -55,11 +55,14 @@ public class PeaMine : PotatoMine
 		Vector3 origin = shadow != null ? shadow.transform.position : transform.position;
 		for (int angle = 0; angle < 360; angle += 10)
 		{
-			// Live mode 2 advances along the projectile's rotated local X axis.
-			GameObject shot = factory.SetBullet(origin.x, origin.y, thePlantRow, 7, BulletMoveWay.MoveRight_threePeater);
+			// Free flight, as in the original: each pea keeps its own heading and hits any lane.
+			// The threepeater mode used here before pulled the whole ring back into the mine's lane.
+			GameObject shot = factory.SetBullet(origin.x, origin.y, thePlantRow, 7, BulletMoveWay.Free);
 			if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
 			shot.transform.rotation = Quaternion.AngleAxis(angle - 90f, Vector3.forward);
+			bullet.currentDireciton = shot.transform.right;
+			bullet.FreeAim = true;
 			bullet.Damage = attackDamage;
 			bullet.fromType = (MixData.PlantType)thePlantType;
 		}

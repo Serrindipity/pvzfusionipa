@@ -95,6 +95,19 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 - Two shots hung in the air because a bullet number had been passed as a movement: the hypno cattail girl's aimed shot (and its normal shots used the wrong projectile) and the little cabbage squash's throw. Both now use the original's projectile and movement. Not yet played.
 - A plant could not be put in a flower pot without fusing with the pot. A free layer now takes a normal planting, as in the original.
 
+## Round of 2026-12-29 (not yet played on the phone)
+
+- Letters missing from buttons ("esume", "estart"): the fonts draw glyphs on demand into sheets holding about 70 each, and those on a second sheet never appeared. Sheets are now 2048 px.
+- Statistics screen blank: the cards were placed off the left edge of the screen. They now fill the list; an empty list says so.
+- Roof flat section: tapping a tile planted one row down. Tap rows now follow the painted tiles.
+- Basketball catapult shots sank off the board on the bottom row: they now lob at the target, as in the original.
+- Bungee zombies: drop, grab and leave like the original, and always ask the umbrella leaf first.
+- Sun was produced in I, Zombie and other no-sun levels: blocked at the one place sun is created, with the original's exceptions.
+- Potato mine + peashooter death burst curved back into one lane: the peas now fly outward.
+- Seed bank and plant picker are larger; shovel, glove and hammer move to the left edge.
+- New "Report Bug" button in the pause menu (or a three-finger tap anywhere): saves a report and screenshot to `bug-reports/` and copies the text.
+- Ice starfruit (five spiralling stars, x4 on frozen zombies) matches the original's code. Its damage and fire rate could not be compared: the original's data is compressed.
+
 ## Upstream bugs (the original has them too; candidates to fix)
 
 - The big Gatling (`Ulti_bigGatling`) has ultimate-move animations with no code behind them, so the move never happens. Fixing it means designing the attack from its Almanac text.

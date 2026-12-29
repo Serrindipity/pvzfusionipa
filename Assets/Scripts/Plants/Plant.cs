@@ -868,7 +868,7 @@ public partial class Plant : MonoBehaviour
 			_ => board.config?.izDropCount ?? 0
 		};
 		for (int i = 0; i < count; i++)
-			CreateCoin.Instance.SetCoin(thePlantColumn, thePlantRow, 0, 0);
+			CreateCoin.Instance.SetCoin(thePlantColumn, thePlantRow, 0, 0, freeSet: true);
 	}
 
 	protected virtual bool SearchUniqueZombie(Zombie zombie)

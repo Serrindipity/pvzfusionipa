@@ -30,7 +30,7 @@ public class UltimateSunflower : Producer
         CreateParticle.SetParticle(63, shadow.transform.position, thePlantRow);
         GameAPP.PlaySound(Random.Range(3, 5), .3f, 1f);
         GameAPP.PlaySound(61);
-        CreateItem.Instance?.SetCoin(thePlantColumn, thePlantRow, (int)ItemType.BigSun, 0);
+        CreateItem.Instance?.SetCoin(thePlantColumn, thePlantRow, (int)ItemType.BigSun, 0, freeSet: true);
         Transform muzzle = transform.Find("Shoot") ?? transform;
         ConsumeBullets(muzzle, bullet =>
         {

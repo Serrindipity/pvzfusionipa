@@ -455,7 +455,7 @@ public class ScratchOffMenu : BaseMenu
             if (CreateItem.Instance != null)
             {
                 for (int i = 0; i < 100; i++)
-                    CreateItem.Instance.SetCoin(0, 0, (int)ItemType.NormalSun, 1, Vector3.zero);
+                    CreateItem.Instance.SetCoin(0, 0, (int)ItemType.NormalSun, 1, Vector3.zero, freeSet: true);
             }
             else
             {

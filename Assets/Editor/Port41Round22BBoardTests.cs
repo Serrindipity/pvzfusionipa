@@ -172,7 +172,7 @@ public static class Port41Round22BBoardTests
         if (type == SceneType.Roof)
         {
             // Flat to the right of 1.5; on the slope row 0 reaches one tile above 2.1 + 0.22x.
-            top = x > 1.5f ? 4.0f : 3.5f + 0.22f * x;
+            top = x > 1.5f ? 3.52f : 3.5f + 0.22f * x;
             step = x > 1.5f ? 1.45f : 1.4f;
         }
         else

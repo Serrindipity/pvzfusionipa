@@ -9,11 +9,14 @@ public class CreateCoin : MonoBehaviour
 		Instance = this;
 	}
 
-	public GameObject SetCoin(int theColumn, int theRow, int theCoinType, int theMoveType, Vector3 pos = default(Vector3))
+	public GameObject SetCoin(int theColumn, int theRow, int theCoinType, int theMoveType, Vector3 pos = default(Vector3), bool freeSet = false)
 	{
 		Board owner = GetComponentInParent<Board>();
 		if (owner == null) owner = Board.Instance;
 		if (owner == null) return null;
+		// As in the original: these levels hand out sun only when something asks for it
+		// outright (an eaten plant, a refund), so nothing on the lawn can make its own.
+		if (!freeSet && IsSun((ItemType)theCoinType) && BlocksSunProduction(owner)) return null;
 
 		GameObject gameObject = GameAPP.coinPrefab[theCoinType];
 		if (gameObject == null && theCoinType == (int)ItemType.LittleSun)
@@ -36,6 +39,17 @@ public class CreateCoin : MonoBehaviour
 		coin.theMoveType = theMoveType;
 		ApplyUiSortingLayer(gameObject2, 5 * owner.theTotalNumOfCoin);
 		return gameObject2;
+	}
+
+	private static bool IsSun(ItemType type) =>
+		type == ItemType.NormalSun || type == ItemType.BigSun || type == ItemType.SmallSun
+		|| type == ItemType.LittleSun || type == ItemType.BlueSun || type == ItemType.SmallBlueSun;
+
+	private static bool BlocksSunProduction(Board board)
+	{
+		var tag = board.boardTag;
+		return board.isIZ || tag.isIZ || tag.disableNormalSun || tag.isIndestructible
+			|| tag.isChess || tag.isHappyRandom || tag.ultimateEndless;
 	}
 
 	internal static void ApplyUiSortingLayer(GameObject coin, int orderOffset)

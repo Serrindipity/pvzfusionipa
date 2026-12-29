@@ -89,16 +89,13 @@ public class CatapultZombie : Zombie
                 theFreezeCountDown > 0f || theButterCountDown > 0f || !CanTargetPlant(_target)))) return;
         basketballNum--;
         Vector3 pos = _shootPos != null ? _shootPos.position : transform.position + new Vector3(-0.4f, 0.8f, 0f);
-        GameObject bGo = Port41BulletHelper.SpawnBullet(pos.x, pos.y, theZombieRow, 58, 0, 60);
+        // Lobbed onto the plant, as the original does; a straight shot sank through the lawn.
+        GameObject bGo = Port41BulletHelper.SpawnBullet(pos.x, pos.y, theZombieRow, 58, BulletMoveWay.Throw, 60);
         if (bGo != null && bGo.TryGetComponent<Bullet>(out var b))
         {
             b.isZombieBullet = !isMindControlled;
-            b.theMovingWay = BulletMoveWay.External;
-            b.StraightSpeed = 0f;
-            var dirMover = bGo.GetComponent<Port41DirectionalBulletMover>();
-            if (dirMover == null) dirMover = bGo.AddComponent<Port41DirectionalBulletMover>();
-            dirMover.direction = (_target.transform.position - pos).normalized;
-            dirMover.speed = 6.5f;
+            b.ThrowTo(_target, pos, 2f);
+            bGo.AddComponent<CherryCatapultLob>().Begin(b);
         }
         if (IsBaseCatapult)
         {
