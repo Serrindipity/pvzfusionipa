@@ -370,6 +370,28 @@ public partial class Bullet : MonoBehaviour
 		return target;
 	}
 
+	private const float RoofSlopeEnd = 1.5f;
+	private const float RoofSlopePerUnit = 0.22f;
+	private float roofClearance = 0.3f;
+	private float? lastRoofX;
+
+	/// <summary>
+	/// As in the original, flat shots do not climb the roof: the tiles rise under them
+	/// while they travel right on the slope, and they land once their clearance is used up.
+	/// </summary>
+	private void HitRoofSlope()
+	{
+		float x = transform.position.x;
+		float travelled = x - (lastRoofX ?? x);
+		lastRoofX = x;
+		BulletMoveWay movement = HitMoveWay;
+		if (continuingLob || throwing || x >= RoofSlopeEnd || Mathf.Abs(travelled) > 1f
+			|| movement == BulletMoveWay.Throw || movement == BulletMoveWay.Cannon)
+			return;
+		roofClearance -= travelled * RoofSlopePerUnit;
+		if (roofClearance < 0f) HitLand();
+	}
+
 	protected virtual void FixedUpdate()
 	{
 		if (destructionRequested) return;
@@ -380,6 +402,8 @@ public partial class Bullet : MonoBehaviour
 			if (destructionRequested) return;
 		}
 		var field = owningBoard != null ? owningBoard : Board.Instance;
+		if (field != null && field.boardTag.isRoof) HitRoofSlope();
+		if (destructionRequested) return;
 		var layout = field != null ? field.SceneLayout : null;
 		if (layout != null)
 		{
