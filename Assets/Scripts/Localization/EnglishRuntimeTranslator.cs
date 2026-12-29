@@ -80,16 +80,23 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
         pendingLabels.Add(label);
     }
 
-    private static void SetBlank(TMP_Text label, bool blank)
+    // Hidden renderers and the opacity to give each one back.
+    private readonly List<(CanvasRenderer part, float alpha)> blanked = new List<(CanvasRenderer, float)>();
+
+    private void SetBlank(TMP_Text label, bool blank)
     {
         if (label is TextMeshProUGUI)
         {
-            // Chinese glyphs usually come from a fallback font, drawn by child renderers.
-            // Clearing drops the mesh; marking the label dirty below builds it again.
+            // Glyphs from a fallback font or a second font sheet are drawn by child renderers.
+            // Make them transparent rather than clearing them: Clear() also drops a child's
+            // material, which is not set again, and those letters stayed invisible.
             if (blank)
                 foreach (var part in label.GetComponentsInChildren<CanvasRenderer>())
                     if (part.gameObject == label.gameObject || part.TryGetComponent<TMP_SubMeshUI>(out _))
-                        part.Clear();
+                    {
+                        blanked.Add((part, part.GetAlpha()));
+                        part.SetAlpha(0f);
+                    }
             return;
         }
         foreach (var part in label.GetComponentsInChildren<Renderer>(true))
@@ -109,6 +116,10 @@ public sealed class EnglishRuntimeTranslator : MonoBehaviour
             label.SetAllDirty();
         }
         pendingLabels.Clear();
+        // Backwards, so a renderer hidden twice ends on its first recorded opacity.
+        for (int i = blanked.Count - 1; i >= 0; i--)
+            if (blanked[i].part != null) blanked[i].part.SetAlpha(blanked[i].alpha);
+        blanked.Clear();
         // New Chinese text usually means a new screen, so swap its pictures now as well.
         TranslateSprites();
     }

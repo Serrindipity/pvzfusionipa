@@ -97,13 +97,13 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 
 ## Round of 2026-12-29 (not yet played on the phone)
 
-- Letters missing from buttons ("esume", "estart"): the fonts draw glyphs on demand into sheets holding about 70 each, and those on a second sheet never appeared. Sheets are now 2048 px.
+- Letters missing from buttons ("esume", "estart"): the translator hid each label for a frame by clearing its mesh, which also dropped the material of letters on a second font sheet. It now makes them transparent.
 - Statistics screen blank: the cards were placed off the left edge of the screen. They now fill the list; an empty list says so.
 - Roof flat section: tapping a tile planted one row down. Tap rows now follow the painted tiles.
 - Basketball catapult shots sank off the board on the bottom row: they now lob at the target, as in the original.
 - Bungee zombies: drop, grab and leave like the original, and always ask the umbrella leaf first.
 - Sun was produced in I, Zombie and other no-sun levels: blocked at the one place sun is created, with the original's exceptions.
-- Potato mine + peashooter death burst curved back into one lane: the peas now fly outward.
+- Potato mine + peashooter death burst flew in the wrong mode: the peas now keep their own heading (tested). Statistics percentages read ten times too large.
 - Seed bank and plant picker are larger; shovel, glove and hammer move to the left edge.
 - New "Report Bug" button in the pause menu (or a three-finger tap anywhere): saves a report and screenshot to `bug-reports/` and copies the text.
 - Ice starfruit (five spiralling stars, x4 on frozen zombies) matches the original's code. Its damage and fire rate could not be compared: the original's data is compressed.

@@ -52,6 +52,32 @@ public class ProjectileHitTests
     }
 
     [UnityTest]
+    public IEnumerator PeaMineBurstFliesOutInEveryDirection()
+    {
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        yield return new EnterPlayMode();
+        PrepareBattle();
+        var scene = new Port41Round8BattleFixture();
+        var mine = CreatePlant.Instance.SetPlant(2, 2, (int)MixData.PlantType.PeaMine).GetComponent<PeaMine>();
+        Vector2 origin = mine.shadow.transform.position;
+        mine.DieEvent();
+
+        var peas = Object.FindObjectsOfType<Bullet>();
+        Assert.That(peas.Length, Is.EqualTo(36));
+        foreach (var pea in peas) pea.Tick(0.25f);
+        foreach (var pea in peas)
+        {
+            Vector2 travel = (Vector2)pea.transform.position - origin;
+            Vector2 heading = pea.transform.right;
+            Assert.That(Vector2.Distance(travel, heading * 1.5f), Is.LessThan(0.05f),
+                $"pea heading {heading} moved {travel}");
+        }
+        foreach (var pea in peas) Object.Destroy(pea.gameObject);
+        scene.Dispose();
+        yield return new ExitPlayMode();
+    }
+
+    [UnityTest]
     public IEnumerator EveryProjectileDamagesAZombieItTouches()
     {
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

@@ -62,7 +62,7 @@ public class PeaMine : PotatoMine
 
 			shot.transform.rotation = Quaternion.AngleAxis(angle - 90f, Vector3.forward);
 			bullet.currentDireciton = shot.transform.right;
-			bullet.FreeAim = true;
+			bullet.OnMoveWayChanged(BulletMoveWay.Free);
 			bullet.Damage = attackDamage;
 			bullet.fromType = (MixData.PlantType)thePlantType;
 		}

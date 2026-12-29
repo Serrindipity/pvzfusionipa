@@ -88,7 +88,7 @@ private void InitCards()
             if (txt != null)
             {
                 double pct = damageReporter.totalDamage > 0 ? (100.0 * kv.Value / damageReporter.totalDamage) : 0.0;
-                txt.text = $"{AlmanacMgr.GetPlantName((int)kv.Key)}  {kv.Value:N0} ({pct:0.1}%)";
+                txt.text = $"{AlmanacMgr.GetPlantName((int)kv.Key)}  {kv.Value:N0} ({pct:0.0}%)";
             }
             var slider = go.GetComponentInChildren<Slider>(true);
             if (slider != null) slider.value = (float)((double)kv.Value / maxDmg);
