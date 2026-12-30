@@ -20,7 +20,11 @@ public class Imitater : Present
     protected override void Start()
     {
         base.Start();
+        // When this runs out AttributeEvent starts the transformation, as in the original.
+        this.SetAttributeCountdown(TransformDelay);
     }
+
+    private const float TransformDelay = 1.5f;
 
     public virtual void AnimExplode()
     {

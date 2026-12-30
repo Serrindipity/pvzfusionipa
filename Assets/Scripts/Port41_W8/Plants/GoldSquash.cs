@@ -92,14 +92,6 @@ public class GoldSquash : Squash
     {
         shadowClones.RemoveAll(c => c == null);
     }
-    public virtual bool SuperSkill()
-    {
-        if (!this.IsPlantActive() || board == null) return false;
-        CreateParticle.SetParticle(69, transform.position, thePlantRow);
-        GameAPP.PlaySound(66, 0.5f, 1f);
-        AnimSuperShoot();
-        return true;
-    }
     public virtual void UpdateZombieList()
     {
         if (!this.IsPlantActive()) return;

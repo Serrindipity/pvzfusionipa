@@ -120,6 +120,14 @@ public sealed class BoardViewportController : MonoBehaviour
             var sprite = owner.transform.Find("GardenBattle/background_chess_1")?.GetComponent<SpriteRenderer>();
             if (sprite != null) area = Include(area, sprite.bounds);
         }
+        else if (owner.SceneLayout.Type == SceneType.BigPool)
+        {
+            // The lanes reach the painting's lower edge, so framing them alone leaves a black
+            // strip below and pushes the top lane under the seed bar. Frame the painting instead.
+            foreach (var sprite in owner.transform.root.GetComponentsInChildren<SpriteRenderer>())
+                if (sprite.sprite != null && sprite.sprite.name == "BigPool_land")
+                    area = Rect.MinMaxRect(area.xMin, sprite.bounds.min.y, area.xMax, sprite.bounds.max.y);
+        }
         else if (owner.SceneLayout.Type == SceneType.PVPScaryPot)
         {
             foreach (var label in owner.GetComponentsInChildren<TextMeshPro>())

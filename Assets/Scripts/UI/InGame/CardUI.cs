@@ -105,9 +105,13 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		return true;
 	}
 
+	/// <summary>A card the level deals for nothing, as the conveyor belt does.</summary>
+	internal bool IsFree { get; set; }
+
 	internal void ConfigureEvolution(int id, InGameUIMgr owner, Sprite portrait)
 	{
 		IsEvolutionCard = true;
+		IsFree = false;
 		thisUI = owner;
 		parent = null;
 		theSeedType = id;
@@ -217,7 +221,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 			daytimePenaltyApplied = false; // The level's price still takes the daytime surcharge.
 		}
 		if (!IsEvolutionCard && LevelSeedRules.Recharge(theSeedType) is float recharge) fullCD = CD = recharge;
-		if (!daytimePenaltyApplied && Board.Instance != null && !Board.Instance.isNight)
+		if (!IsFree && !daytimePenaltyApplied && Board.Instance != null && !Board.Instance.isNight)
 		{
 			int num2 = theSeedType;
 			if ((uint)(num2 - 6) <= 5u)
@@ -461,7 +465,7 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 		else if (lastDisplayedCost == theSeedCost && lastDisplayedLock == locked) return;
 		lastDisplayedCost = theSeedCost;
 		lastDisplayedLock = locked;
-		costLabel.text = locked ? "未解锁" : theSeedCost.ToString();
+		costLabel.text = locked ? "未解锁" : IsFree ? "" : theSeedCost.ToString();
 	}
 
 	private void SetMask(bool visible)

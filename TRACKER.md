@@ -123,3 +123,17 @@ bound at (the lawn's centre, behind the seed picker). Confirmed on the iPhone by
 
 - The big Gatling (`Ulti_bigGatling`) has ultimate-move animations with no code behind them, so the move never happens. Fixing it means designing the attack from its Almanac text.
 - The other animation gaps allowed in `AnimationEventTests` appear harmless: those plants and zombies act from other code. Judged from the code, not played.
+
+## Third round of 2026-12-29
+
+Fixed
+- Conveyor cards were charged the daytime mushroom surcharge (`CardUI.IsFree`).
+- BigPool: five water lanes over one grass lane, framed to the painting so the top lane is visible.
+- Imitater never transformed (its timer was never started).
+- Torch-converted shots froze: Ice Star's spiral is now `SpiralBulletMover`, which torches hand on; a straight shot no longer also homes.
+- Golden bean: prices for 923/1142/1148 match the original; four skills hid `Plant.SuperSkill` instead of overriding it.
+- Star Threepeater threw when firing (muzzle path). Pause button null reference. Two untranslated messages.
+
+Open
+- Zen Garden: no plant shop, no way to obtain plants, money counter reads the wrong wallet, plants drawn as one sprite, Hover Garden unreachable.
+- Challenge menu tile labels overflow.

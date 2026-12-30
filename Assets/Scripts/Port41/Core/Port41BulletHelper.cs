@@ -339,6 +339,68 @@ public class Port41LobbedBulletMover : MonoBehaviour
     }
 }
 
+/// <summary>
+/// Flies a shot outwards in a widening circle. It is a component, like the other movers, so that a torch
+/// replacing the shot can hand the flight on to the replacement.
+/// </summary>
+public class SpiralBulletMover : MonoBehaviour
+{
+    private const float TurnPerSecond = 360f, GrowthPerSecond = 2f, Lifetime = 8f;
+
+    private Bullet _bullet;
+    private Rigidbody2D _body;
+    private Vector2 _center;
+    private float _angle, _radius, _life;
+
+    public static void Attach(Bullet bullet)
+    {
+        var mover = bullet.gameObject.AddComponent<SpiralBulletMover>();
+        mover._center = bullet.transform.position;
+        mover._angle = bullet.transform.eulerAngles.z;
+    }
+
+    /// <summary>Continues this flight on another shot.</summary>
+    public void HandTo(Bullet replacement)
+    {
+        var mover = replacement.gameObject.AddComponent<SpiralBulletMover>();
+        mover._center = _center;
+        mover._angle = _angle;
+        mover._radius = _radius;
+        mover._life = _life;
+    }
+
+    private void Awake()
+    {
+        _bullet = GetComponent<Bullet>();
+        TryGetComponent(out _body);
+    }
+
+    private void FixedUpdate()
+    {
+        if (_bullet == null || _bullet.hasHitTarget || GameAPP.theGameStatus != 0) return;
+        _life += Time.fixedDeltaTime;
+        if (_life > Lifetime)
+        {
+            _bullet.Die();
+            return;
+        }
+        _angle = Mathf.Repeat(_angle + TurnPerSecond * Time.fixedDeltaTime, 360f);
+        _radius += GrowthPerSecond * Time.fixedDeltaTime;
+        float radians = _angle * Mathf.Deg2Rad;
+        Vector2 position = _center + _radius * new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
+        if (_body != null)
+        {
+            _body.MovePosition(position);
+            _body.MoveRotation(_angle + 90f);
+        }
+        else
+        {
+            transform.SetPositionAndRotation(new Vector3(position.x, position.y, transform.position.z),
+                Quaternion.Euler(0f, 0f, _angle + 90f));
+        }
+    }
+}
+
 public class Port41DirectionalBulletMover : MonoBehaviour
 {
     public Vector2 direction = Vector2.right;

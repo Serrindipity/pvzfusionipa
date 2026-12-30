@@ -104,7 +104,7 @@ public static class Port41Round12SceneTests
                             && board.roadType.Count(lane => lane == 1) == 2, "E15 two water lanes.");
                         break;
                     case SceneType.BigPool:
-                        Require(board.boardTag.freeCamera && board.IsPool && board.roadType.Count(lane => lane == 1) == 4,
+                        Require(board.boardTag.freeCamera && board.IsPool && board.roadType.Count(lane => lane == 1) == 5,
                             "E15 enlarged pool and panning eligibility.");
                         break;
                     case SceneType.LongMap:

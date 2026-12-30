@@ -39,7 +39,7 @@ public class BigCoinShroom : Producer
         var slider = GetComponentInChildren<HealthSlider>(true);
         if (slider != null) slider.RegisterText(Color.white, () => $"{thePlantHealth}/{thePlantMaxHealth}");
     }
-    public virtual bool SuperSkill()
+    public override bool SuperSkill()
     {
         if (!this.IsPlantActive() || board == null) return false;
         if (ParticleManager.Instance != null) ParticleManager.Instance.SetParticle(69, transform.position, thePlantRow);

@@ -55,7 +55,7 @@ public class MoneyHypnoShroom : Plant
         OnEat(FindNearestZombieInRange(2.0f));
     }
 
-    public virtual bool SuperSkill()
+    public override bool SuperSkill()
     {
         if (!this.IsPlantActive() || board == null) return false;
         if (ParticleManager.Instance != null) ParticleManager.Instance.SetParticle(69, transform.position, thePlantRow);

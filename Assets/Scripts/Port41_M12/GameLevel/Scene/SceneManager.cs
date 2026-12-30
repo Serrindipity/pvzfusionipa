@@ -189,7 +189,8 @@ namespace GameLevel.Scene
             switch (type)
             {
                 case SceneType.BigPool:
-                    if (row > 0 && row < rows - 1) return BoxType.Water;
+                    // One strip of grass along the bottom; the painted pool reaches the top edge.
+                    if (row < rows - 1) return BoxType.Water;
                     break;
                 case SceneType.ReversalPool:
                     if (!central) return BoxType.Water;

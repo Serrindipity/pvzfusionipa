@@ -62,6 +62,8 @@
   "切换全屏(\\d+)\\*(\\d+)": "<size=16>Screen Mode",
   "-------Strings - Playing": "Strings - Playing-------",
   "升级需要(\\d+)金币": "Upgrade requires {0} Coins.",
+  "^需要(\\d+)金钱$": "{0} Coins required!",
+  "^探索模式：(.+)$": "Exploration: {0}",
   "第(\\d+)页": "Page {0}",
   "^干得好！\\s+下一个任务：(\\d+)旗": "Mission Completed\nNext Mission: Flag {0}",
   "^任务失败！\\s+下一个任务：(\\d+)旗": "Mission Failed\nNext Mission: Flag {0}",

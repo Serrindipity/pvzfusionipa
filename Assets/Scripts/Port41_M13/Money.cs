@@ -97,6 +97,8 @@ public class Money : MonoBehaviour
             case 235:
             case 954:
             case 1139:
+            case 1142:
+            case 1148:
             case 1252:
             case 1368:
             case 1503:
@@ -107,10 +109,10 @@ public class Money : MonoBehaviour
                 return 16000;
             case 302:
             case 916:
+            case 923:
             case 934:
             case 955:
             case 1135:
-            case 1142:
             case 1146:
             case 1188:
             case 1285:

@@ -21,20 +21,24 @@ public class PauseMenu_Btn : MonoBehaviour
 		CursorChange.SetClickCursor();
 	}
 
+	// Unity sends mouse messages even to a button that never started; there is nothing to nudge then.
 	private void OnMouseExit()
 	{
+		if (rectTransform == null) return;
 		rectTransform.anchoredPosition = originPosition;
 		CursorChange.SetDefaultCursor();
 	}
 
 	private void OnMouseDown()
 	{
+		if (rectTransform == null) return;
 		GameAPP.PlaySoundNotPause(28);
 		rectTransform.anchoredPosition = new Vector2(originPosition.x + 1f, originPosition.y - 1f);
 	}
 
 	private void OnMouseUp()
 	{
+		if (rectTransform == null) return;
 		CursorChange.SetDefaultCursor();
 		rectTransform.anchoredPosition = originPosition;
 		switch (buttonNumber)

@@ -2,10 +2,13 @@ using UnityEngine;
 
 public class ThreePeater : Shooter
 {
+	// Fusions nest the middle head differently, so the muzzle may sit under an extra art node.
+	private Vector3 MuzzlePosition => Port41BulletHelper.GetShootOrigin(transform, transform.Find("headPos2/Shoot"), new Vector3(0.45f, 0.7f));
+
 	protected override Bullet Shoot1()
 	{
 		if (board == null || CreateBullet.Instance == null) return null;
-		Vector3 position = base.transform.Find("headPos2").Find("Shoot").transform.position;
+		Vector3 position = MuzzlePosition;
 		float num = position.x + 0.1f;
 		float y = position.y;
 		int num2 = thePlantRow;
@@ -46,7 +49,7 @@ public class ThreePeater : Shooter
 
 	private void ExtraBullet()
 	{
-		Vector3 position = base.transform.Find("headPos2").Find("Shoot").transform.position;
+		Vector3 position = MuzzlePosition;
 		float theX = position.x + 0.1f;
 		float y = position.y;
 		int theRow = thePlantRow;

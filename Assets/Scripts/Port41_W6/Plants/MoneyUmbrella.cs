@@ -66,15 +66,6 @@ public class MoneyUmbrella : CornUmbrella
     {
         if (board != null) board.EnsureGridSystem();
     }
-    public virtual bool SuperSkill()
-    {
-        if (board == null) return false;
-        CreateParticle.SetParticle(69, transform.position, thePlantRow);
-        GameAPP.PlaySound(66, 0.5f, 1f);
-        AnimSuperShoot();
-        return true;
-    }
-
     public override void Block(Bullet bullet)
     {
         base.Block();

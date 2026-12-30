@@ -107,7 +107,11 @@ public class JalaTorch : TorchWood
             mover.direction = oldMover.direction;
             mover.speed = oldMover.speed;
             mover.enabled = true;
+            // A shot that was flying straight keeps to that: homing as well would cancel the two out.
+            if (replacement is Bullet_star straight) straight.track = false;
         }
+        if (moveWay == null && original.TryGetComponent(out SpiralBulletMover spiral))
+            spiral.HandTo(replacement);
         foreach (Collider2D collider in original.GetComponentsInChildren<Collider2D>())
             collider.enabled = false;
 

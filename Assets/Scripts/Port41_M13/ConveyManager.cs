@@ -335,6 +335,7 @@ public class ConveyManager : MonoBehaviour
         var portrait = Round17MenuBindings.GetPlantPortrait(seedType) ?? icon?.sprite;
         packet.ConfigureEvolution(seedType, GetComponentInParent<InGameUIMgr>(), portrait);
         packet.theSeedCost = 0;
+        packet.IsFree = true;
         packet.isExtra = true;
         if (packet.transform.childCount > 1 && packet.transform.GetChild(1).TryGetComponent<TextMeshProUGUI>(out var costLabel))
             costLabel.text = "";
