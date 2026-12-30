@@ -44,7 +44,7 @@ public class AncientSunNut : WallNut
         if (board == null || board.theSun < 500 || this.GetPlantStatus() != PlantStatus.Default) return;
         board.UseSun(500);
         Recover(thePlantMaxHealth);
-        var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, 251, isFreeSet: true);
+        var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.BigSunNut, isFreeSet: true);
         if (go == null || !go.TryGetComponent<BigSunNut>(out var nut)) return;
         nut.attributeCountdown = Time.deltaTime;
         nut.transform.localScale *= 1.5f;

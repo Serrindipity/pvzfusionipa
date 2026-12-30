@@ -28,7 +28,7 @@ public class BambooSpruce : SpruceShooter
 
     public virtual void CrashWithZombie(Zombie zombie)
     {
-        if (zombie == null || zombie.theStatus == 1 || zombie.theZombieType == 244 || thePlantHealth <= 300)
+        if (zombie == null || zombie.theStatus == 1 || zombie.theZombieType == (int)ZombieType.UltimateSwordZombie || thePlantHealth <= 300)
             return;
 
         float health = zombie.theHealth + zombie.theFirstArmorHealth;

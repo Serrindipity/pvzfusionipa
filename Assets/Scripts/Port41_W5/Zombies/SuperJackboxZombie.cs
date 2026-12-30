@@ -69,6 +69,6 @@ public class SuperJackboxZombie : JackboxZombie
         base.DieEvent();
         Lawnf.ZombieExplode(transform.position, 2.5f, 900, true, false);
         if (CreateZombie.Instance != null && Board.Instance != null)
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 24, transform.position.x, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.JackboxZombie, transform.position.x, isMindControlled);
     }
 }

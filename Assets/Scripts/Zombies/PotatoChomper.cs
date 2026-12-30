@@ -19,7 +19,7 @@ public class PotatoChomper : Chomper
 
 	private void CreateMine()
 	{
-		GameObject mine = CreatePlant.Instance?.SetPlant(thePlantColumn + 1, thePlantRow, 4);
+		GameObject mine = CreatePlant.Instance?.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.PotatoMine);
 		if (mine != null && mine.TryGetComponent<PotatoMine>(out var component))
 			component.attributeCountdown = 0f;
 	}

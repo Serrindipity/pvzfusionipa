@@ -16,7 +16,7 @@ public class UltimateImpKing : BoatImp
     {
         if (CreateZombie.Instance == null || Board.Instance == null) return;
         int row = GetZombieRow();
-        var go = CreateZombie.Instance.SpawnCombatZombie(row, 235, transform.position.x - 0.8f, isMindControlled);
+        var go = CreateZombie.Instance.SpawnCombatZombie(row, (int)ZombieType.ImpKing, transform.position.x - 0.8f, isMindControlled);
         if (go != null && go.TryGetComponent<ImpZombie>(out var imp))
         {
             Board.Instance.SetHealthInTravel(imp);

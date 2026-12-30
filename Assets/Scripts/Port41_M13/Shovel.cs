@@ -87,7 +87,7 @@ public class Shovel : InGameTool
     }
     private static void PayBackSun(Plant plant)
     {
-        if (plant.thePlantType == 912 || plant.thePlantType == 1082) return;
+        if (plant.thePlantType == (int)MixData.PlantType.UltimateFly || plant.thePlantType == (int)MixData.PlantType.CactusBlover) return;
 
         int level = plant.GetLevel();
         int costPerLevel = plant.thePlantType < 200 ? 50 : Lawnf.IsUltiPlant(plant.thePlantType) ? 1500 : 150;

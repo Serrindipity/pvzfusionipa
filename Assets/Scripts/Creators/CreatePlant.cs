@@ -118,7 +118,7 @@ public partial class CreatePlant : MonoBehaviour
 		{
 			if (!board.isIZ)
 			{
-				if (theSeedType == 252)
+				if (theSeedType == (int)MixData.PlantType.CattailGirl)
 				{
 					GameAPP.PlaySound(Random.Range(81, 83));
 				}
@@ -173,7 +173,7 @@ public partial class CreatePlant : MonoBehaviour
 			// Pumpkins are drawn in front of the main plant, so their back halves have to be lowered past it.
 			if (glovePlant == null && component.isPumpkin)
 				UnitVisualEffectBridge.GetOrAdd(gameObject).SinkBackSprites(PumpkinBackDepth);
-			if (theSeedType != 12)
+			if (theSeedType != (int)MixData.PlantType.LilyPad)
 			{
 				SetLayer(theColumn, theRow, gameObject);
 			}
@@ -193,7 +193,7 @@ public partial class CreatePlant : MonoBehaviour
 				board.boardEntity?.TrackDetachedPlant(roller);
 				roller.TriggerRound();
 			}
-			else if (theSeedType != 255 && theSeedType != 251 && glovePlant == null)
+			else if (theSeedType != (int)MixData.PlantType.BigWallNut && theSeedType != (int)MixData.PlantType.BigSunNut && glovePlant == null)
 			{
 				Board.TrackInstance(ref board.plantArray, gameObject);
 				if (board.boardEntity != null && !board.boardEntity.plantHead.Contains(component))
@@ -293,10 +293,10 @@ public partial class CreatePlant : MonoBehaviour
 	{
 		switch (theSeedType)
 		{
-		case 1027:
-		case 1060:
-		case 1067:
-		case 1070:
+		case (int)MixData.PlantType.TallNut:
+		case (int)MixData.PlantType.SpikeRock:
+		case (int)MixData.PlantType.CattailPlant:
+		case (int)MixData.PlantType.GloomShroom:
 			return true;
 		default:
 			return false;
@@ -384,7 +384,7 @@ public partial class CreatePlant : MonoBehaviour
 			{
 				attributeCountdown = component2.gameObject.GetComponent<Plant>().attributeCountdown;
 			}
-			if (thePlantType == 6 && !randomMix)
+			if (thePlantType == (int)MixData.PlantType.SmallPuff && !randomMix)
 			{
 				return MixPuffEvent(theBoxColumn, theBoxRow, theSeedType, num, glovePlant);
 			}
@@ -418,7 +418,7 @@ public partial class CreatePlant : MonoBehaviour
 				{
 					MixEvent(theSeedType, gameObject2, theBoxRow);
 				}
-				if (TypeMgr.IsPotatoMine(component3.thePlantType) && component3.thePlantType != 1015)
+				if (TypeMgr.IsPotatoMine(component3.thePlantType) && component3.thePlantType != (int)MixData.PlantType.PotatoChomper)
 				{
 					component3.attributeCountdown = attributeCountdown;
 				}
@@ -462,7 +462,7 @@ public partial class CreatePlant : MonoBehaviour
 			{
 				continue;
 			}
-			if (component.thePlantType == 6)
+			if (component.thePlantType == (int)MixData.PlantType.SmallPuff)
 			{
 				num++;
 				list.Add(component);
@@ -470,7 +470,7 @@ public partial class CreatePlant : MonoBehaviour
 			else if (!component.isLily && !component.isPot && !component.isPumpkin && !component.isFly)
 			{
 				flag = true;
-				if (theSeedType == 7 || theSeedType == 9)
+				if (theSeedType == (int)MixData.PlantType.FumeShroom || theSeedType == (int)MixData.PlantType.ScaredyShroom)
 				{
 					return null;
 				}
@@ -483,11 +483,11 @@ public partial class CreatePlant : MonoBehaviour
 				item.Die((int)DieReason.ByMix);
 			}
 		}
-		if (theSeedType == 7 && !flag)
+		if (theSeedType == (int)MixData.PlantType.FumeShroom && !flag)
 		{
 			return PuffToFume(column, row, num);
 		}
-		if (theSeedType == 9 && !flag)
+		if (theSeedType == (int)MixData.PlantType.ScaredyShroom && !flag)
 		{
 			return PuffToScaredy(column, row, num);
 		}
@@ -569,7 +569,7 @@ public partial class CreatePlant : MonoBehaviour
 			height += 0.1f;
 		if (isPot)
 			height -= 0.3f; // A pot stands on the ground rather than floating at plant height.
-		else if (seedType != 251 && GetPot(column, row))
+		else if (seedType != (int)MixData.PlantType.BigSunNut && GetPot(column, row))
 			height += 0.1f;
 		return height;
 	}
@@ -800,26 +800,26 @@ public partial class CreatePlant : MonoBehaviour
 			941 or 5003 => (int)TravelUnlocks.UltimateKelp,
 			943 or 945 => (int)TravelUnlocks.UltimateCorn,
 			947 or 980 => (int)TravelUnlocks.UltimateSpruce,
-			951 => (int)TravelUnlocks.UltimateBigChomper,
+			(int)MixData.PlantType.UltimateBigChomper => (int)TravelUnlocks.UltimateBigChomper,
 			953 or 966 => (int)TravelUnlocks.UltimateExplodeCannon,
-			954 => (int)TravelUnlocks.UltimateSunflower,
+			(int)MixData.PlantType.UltimateSunflower => (int)TravelUnlocks.UltimateSunflower,
 			957 or 981 => (int)TravelUnlocks.UltimateWinterMelon,
 			958 or 996 => (int)TravelUnlocks.UltimateCattail,
-			960 => (int)TravelUnlocks.UltimateSeaShroom,
+			(int)MixData.PlantType.UltimateSeaShroom => (int)TravelUnlocks.UltimateSeaShroom,
 			977 or 990 => (int)TravelUnlocks.UltimateJalapeno,
 			984 or 989 => (int)TravelUnlocks.UltimateLanternSplit,
 			985 or 986 => (int)TravelUnlocks.UltimateHelmetGatling,
-			997 => (int)TravelUnlocks.UltimateHugeNut,
-			5004 => (int)TravelUnlocks.UltimateFurnace,
+			(int)MixData.PlantType.UltimateHugeNut => (int)TravelUnlocks.UltimateHugeNut,
+			(int)MixData.PlantType.UltimateFurnace => (int)TravelUnlocks.UltimateFurnace,
 			_ => -1,
 		};
 		int buff = theSeedType switch
 		{
-			917 => 0, 923 => 14, 929 => 11, 930 => 2, 931 => 6, 938 => 18,
-			961 => 25, 962 => 8, 963 or 969 => 7001, 965 => 31, 968 => 5,
-			971 or 972 => 7000, 973 => 17, 974 => 26, 975 => 22, 978 => 32,
-			982 => 21, 983 => 28, 987 or 988 => 7003, 995 => 38,
-			999 or 5000 => 7002, 5005 => 36, 5006 or 5007 => 7004, 5010 => (int)AdvBuff.越滚越大,
+			(int)MixData.PlantType.HypnoQueen => 0, (int)MixData.PlantType.RedEmeraldUmbrella => 14, (int)MixData.PlantType.SunGatlingPuff => 11, (int)MixData.PlantType.GatlingDoomScaredy => 2, (int)MixData.PlantType.ObsidianWallNut => 6, (int)MixData.PlantType.GoldHypnoDoom => 18,
+			(int)MixData.PlantType.IFVBlover => 25, (int)MixData.PlantType.FlyingThreePeater => 8, 963 or 969 => 7001, (int)MixData.PlantType.NuclearSquash => 31, (int)MixData.PlantType.SuperJalaNut => 5,
+			971 or 972 => 7000, (int)MixData.PlantType.PinkOnion => 17, (int)MixData.PlantType.UltimateSunMagnet => 26, (int)MixData.PlantType.IceLaserUmbrella => 22, (int)MixData.PlantType.SuperCaltropPot => 32,
+			(int)MixData.PlantType.GoldThreePlantern => 21, (int)MixData.PlantType.DeathMine => 28, 987 or 988 => 7003, (int)MixData.PlantType.UltimateIceShroom2 => 38,
+			999 or 5000 => 7002, (int)MixData.PlantType.DragonPot => 36, 5006 or 5007 => 7004, (int)MixData.PlantType.LongDoomCaltrop => (int)AdvBuff.越滚越大,
 			_ => -1,
 		};
 		bool locked = unlock >= 0 ? travel?.data?.unlockedPlants?.Contains((TravelUnlocks)unlock) != true
@@ -837,19 +837,19 @@ public partial class CreatePlant : MonoBehaviour
 		position = new Vector3(position.x, position.y + 0.5f);
 		switch (theSeedType)
 		{
-		case 2:
+		case (int)MixData.PlantType.CherryBomb:
 			board.CreateExplode(position, theRow);
 			break;
-		case 10:
+		case (int)MixData.PlantType.IceShroom:
 			board.CreateFreeze(position);
 			break;
-		case 11:
+		case (int)MixData.PlantType.DoomShroom:
 		{
 			Vector2 position2 = new Vector2(component.shadow.transform.position.x - 0.3f, component.shadow.transform.position.y + 0.3f);
 			board.SetDoom(component.thePlantColumn, component.thePlantRow, setPit: false, position2);
 			break;
 		}
-		case 16:
+		case (int)MixData.PlantType.Jalapeno:
 			board.CreateFireLine(theRow);
 			break;
 		}
@@ -861,19 +861,19 @@ public partial class CreatePlant : MonoBehaviour
 		position = new Vector3(position.x, position.y + 0.5f);
 		switch (theSeedType)
 		{
-		case 1007:
+		case (int)MixData.PlantType.PeaMine:
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			break;
-		case 1009:
+		case (int)MixData.PlantType.SunMine:
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			break;
-		case 1015:
+		case (int)MixData.PlantType.PotatoChomper:
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			CreateCoin.Instance.SetCoin(0, 0, 0, 0, position);
 			break;
-		case 1058:
+		case (int)MixData.PlantType.DarkThreePeater:
 			if (theRow != 0)
 			{
 				board.CreateFireLine(theRow - 1);

@@ -22,6 +22,6 @@ public partial class GameAPP : MonoBehaviour
             if (!Enum.TryParse<ZombieType>(zn, out _))
                 Debug.LogWarning($"Unparsed ZombieType enum name: {zn}");
         }
-        if (plantPrefab[0] == null) LoadResources();
+        if (plantPrefab[(int)MixData.PlantType.Peashooter] == null) LoadResources();
     }
 }

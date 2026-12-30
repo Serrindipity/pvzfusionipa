@@ -138,21 +138,21 @@ public class PVPRandomManager : MonoBehaviour
 
     private bool PlacePlantPresent(List<Vector2Int> cells)
     {
-        if (board.createPlant == null || GameAPP.plantPrefab[256] == null) return false;
+        if (board.createPlant == null || GameAPP.plantPrefab[(int)MixData.PlantType.Present] == null) return false;
         var available = cells.Where(cell => !Lawnf.Get1x1Plants(cell.x, cell.y)
-            .Any(p => p != null && (p.thePlantType == 256 || Lawnf.IsUltiPlant(p.thePlantType)))).ToList();
+            .Any(p => p != null && (p.thePlantType == (int)MixData.PlantType.Present || Lawnf.IsUltiPlant(p.thePlantType)))).ToList();
         if (available.Count == 0) return false;
         var pos = available.GetRandom();
         foreach (var plant in Lawnf.Get1x1Plants(pos.x, pos.y))
             if (plant != null) plant.Die();
-        return board.createPlant.SetPlant(pos.x, pos.y, 256, isFreeSet: true) != null;
+        return board.createPlant.SetPlant(pos.x, pos.y, (int)MixData.PlantType.Present, isFreeSet: true) != null;
     }
 
     private bool PlaceZombiePresent(List<Vector2Int> cells)
     {
         if (cells.Count == 0 || board.createPlant == null) return false;
         var pos = cells.GetRandom();
-        return board.createPlant.SetPlant(pos.x, pos.y, 250, isFreeSet: true) != null;
+        return board.createPlant.SetPlant(pos.x, pos.y, (int)MixData.PlantType.PresentZombie, isFreeSet: true) != null;
     }
 
     public bool PlayerSetPlant() => InActivePlay && PlacePlantPresent(playerPlantGrids);
@@ -220,8 +220,8 @@ internal sealed class PVPRandomPlantingRule : GridItem
 
     public override bool CanPlant(int seedType) => seedType switch
     {
-        256 => plantSide,
-        250 => zombieSide,
+        (int)MixData.PlantType.Present => plantSide,
+        (int)MixData.PlantType.PresentZombie => zombieSide,
         _ => true
     };
 }

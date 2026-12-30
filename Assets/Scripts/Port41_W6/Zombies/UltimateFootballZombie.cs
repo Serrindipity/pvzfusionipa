@@ -22,7 +22,7 @@ public class UltimateFootballZombie : BlackFootballZombie
         theZombieAttackCountDown = Mathf.Max(0f, theZombieAttackCountDown);
         if (theStatus != 1 && Board.Instance != null) theButterCountDown = Mathf.Max(0f, theButterCountDown);
         if (CreateZombie.Instance != null && Board.Instance != null)
-        CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 204, transform.position.x - 0.5f, isMindControlled);
+        CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.BlackFootball, transform.position.x - 0.5f, isMindControlled);
     }
     public virtual void AttributeEvent()
     {
@@ -66,6 +66,6 @@ public class UltimateFootballZombie : BlackFootballZombie
     {
         if (plant != null) CreateParticle.SetParticle(11, plant.transform.position, plant.thePlantRow);
         if (CreateZombie.Instance != null && Board.Instance != null)
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 204, transform.position.x - 0.5f, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.BlackFootball, transform.position.x - 0.5f, isMindControlled);
     }
 }

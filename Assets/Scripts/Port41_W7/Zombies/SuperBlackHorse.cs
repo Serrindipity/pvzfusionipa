@@ -28,7 +28,7 @@ public class SuperBlackHorse : SuperHorse
         for (int row = 0; row < board.roadNum; row++)
         {
             if (board.roadType[row] != 1)
-                CreateZombie.Instance.SpawnCombatZombie(row, 251, Position.x, false);
+                CreateZombie.Instance.SpawnCombatZombie(row, (int)ZombieType.BlackHorse, Position.x, false);
         }
     }
     public override void AnimRevive()
@@ -61,7 +61,7 @@ public class SuperBlackHorse : SuperHorse
 
         Transform axis = shadow != null ? shadow.transform : transform;
         float x = axis.childCount > 0 ? axis.GetChild(0).position.x : axis.position.x;
-        GameObject rider = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 225, x, false);
+        GameObject rider = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.GatlingBlackFootball, x, false);
         if (rider != null && rider.TryGetComponent<Zombie>(out var zombie))
         {
             zombie.theMaxHealth = theMaxHealth;

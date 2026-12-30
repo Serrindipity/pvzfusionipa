@@ -50,18 +50,18 @@ namespace GameLevel
             if (board != null) board.theSun += board.theSun;
             if (CreatePlant.Instance != null)
             {
-                CreatePlant.Instance.SetPlant(1, 1, 3);
-                CreatePlant.Instance.SetPlant(1, 4, 3);
-                CreatePlant.Instance.SetPlant(4, 1, 3);
-                CreatePlant.Instance.SetPlant(4, 4, 3);
+                CreatePlant.Instance.SetPlant(1, 1, (int)MixData.PlantType.WallNut);
+                CreatePlant.Instance.SetPlant(1, 4, (int)MixData.PlantType.WallNut);
+                CreatePlant.Instance.SetPlant(4, 1, (int)MixData.PlantType.WallNut);
+                CreatePlant.Instance.SetPlant(4, 4, (int)MixData.PlantType.WallNut);
             }
         }
         public override void OnAnimUIOver(Board board)
         {
             base.OnAnimUIOver(board);
-            CreatePlant.Instance?.SetPlant(8, 0, 30);
+            CreatePlant.Instance?.SetPlant(8, 0, (int)MixData.PlantType.Umbrellaleaf);
             for (int i = 0; i < 4; i++)
-                CreateZombie.Instance?.SetZombie(0, 0, 210, 9.9f);
+                CreateZombie.Instance?.SetZombie(0, 0, (int)ZombieType.SuperMachineNutZombie, 9.9f);
         }
     }
 }

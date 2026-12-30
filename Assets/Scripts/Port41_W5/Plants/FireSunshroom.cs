@@ -16,7 +16,7 @@ public class FireSunshroom : Producer
     protected override void Start()
     {
         base.Start();
-        if (thePlantType is 231 or 232 && anim != null) anim.SetFloat("IdleType", 1f);
+        if (thePlantType is (int)MixData.PlantType.FireSunshroom_b or (int)MixData.PlantType.FireSunshroom_c && anim != null) anim.SetFloat("IdleType", 1f);
     }
 
     protected override void Update()
@@ -61,7 +61,7 @@ public class FireSunshroom : Producer
 
     public override void DieEvent(DieReason reason = DieReason.Default)
     {
-        if (thePlantType != 232 || this.GetAttributeCount() <= 0 || shadow == null) return;
+        if (thePlantType != (int)MixData.PlantType.FireSunshroom_c || this.GetAttributeCount() <= 0 || shadow == null) return;
         var point = shadow.transform.position;
         float radius = this.GetPlantStatus() == PlantStatus.Default ? 2.5f : 1.5f;
         foreach (var hit in Physics2D.OverlapCircleAll(point, radius, zombieLayer))

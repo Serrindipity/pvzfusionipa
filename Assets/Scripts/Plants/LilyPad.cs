@@ -128,11 +128,11 @@ public class LilyPad : Plant
 	{
 		switch (theSeedType)
 		{
-		case 1:
-		case 13:
-		case 14:
-		case 16:
-		case 18:
+		case (int)MixData.PlantType.SunFlower:
+		case (int)MixData.PlantType.Squash:
+		case (int)MixData.PlantType.ThreePeater:
+		case (int)MixData.PlantType.Jalapeno:
+		case (int)MixData.PlantType.TorchWood:
 			return true;
 		default:
 			return false;

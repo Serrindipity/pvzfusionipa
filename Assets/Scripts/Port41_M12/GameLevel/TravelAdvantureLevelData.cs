@@ -48,7 +48,7 @@ namespace GameLevel
             AddCard(thePlantType);
             if (TravelDictionary.PlantInfo.TryGetValue(thePlantType, out var info) && info.Item1.HasValue)
                 AddCard(info.Item1.Value);
-            if ((int)thePlantType == 919)
+            if ((int)thePlantType == (int)MixData.PlantType.SuperThreePeater)
                 travel?.ulockedPlants_temp.TryAddUnique((PlantType)918);
 
             void AddCard(PlantType plant)

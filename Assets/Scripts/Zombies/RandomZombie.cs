@@ -116,7 +116,7 @@ public class RandomZombie : ConeZombie
 				|| (isMindControlled && TypeMgr.UselessHypnoZombie((ZombieType)id)));
 		}
 		int rolled = PickReadyType(candidates, matchTerrain: true);
-		return rolled < 0 && GameAPP.zombiePrefab[0] != null ? 0 : rolled;
+		return rolled < 0 && GameAPP.zombiePrefab[(int)ZombieType.NormalZombie] != null ? 0 : rolled;
 	}
 
 	protected int PickReadyType(List<int> candidates, bool matchTerrain)

@@ -48,7 +48,7 @@ namespace AdvBuffData
                         if (p is MagicSnow ms)
                         {
                             if (ms.strongSign != null) ms.strongSign.SetActive(true);
-                            p.thePlantType = 5001;
+                            p.thePlantType = (int)MixData.PlantType.MagicSnowPea2;
                         }
                     }
                 }

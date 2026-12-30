@@ -288,7 +288,7 @@ public partial class Plant : MonoBehaviour
     {
         if (board?.plantArray == null) return false;
         foreach (var go in board.plantArray)
-            if (go != null && go.TryGetComponent<Plant>(out var p) && p.thePlantHealth > 0 && p.thePlantType == 1041)
+            if (go != null && go.TryGetComponent<Plant>(out var p) && p.thePlantHealth > 0 && p.thePlantType == (int)MixData.PlantType.IceHypno)
                 return true;
         return false;
     }
@@ -453,8 +453,8 @@ public partial class Plant : MonoBehaviour
                 if (thePlantType is not (935 or 940 or 942 or 943 or 945 or 957 or 961 or 976 or 985 or 986 or 991 or
                     1020 or 1028 or 1029 or (>= 1094 and <= 1099) or 1129 or 1152 or 1159 or 1160 or 1169 or
                     1208 or 1210 or 1211 or 1215 or 1253 or 1306 or 1315 or 1316 or 1490 or 1491)) return false;
-                bool half = type == BucketType.Bucket && thePlantType is 1029 or 1097 or 935;
-                Recover(half ? thePlantMaxHealth / 2 : type == BucketType.Helmet && thePlantType == 1028 ? thePlantMaxHealth : 500);
+                bool half = type == BucketType.Bucket && thePlantType is (int)MixData.PlantType.IronNut or (int)MixData.PlantType.IronPumpkin or (int)MixData.PlantType.IFVPumpkin;
+                Recover(half ? thePlantMaxHealth / 2 : type == BucketType.Helmet && thePlantType == (int)MixData.PlantType.TallNutFootball ? thePlantMaxHealth : 500);
             }
         }
         if (bucket != null) Destroy(bucket.gameObject);

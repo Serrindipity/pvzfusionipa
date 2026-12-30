@@ -82,7 +82,7 @@ public class UltimateLanternSplit : LanternPea
         if (mouse == null) return;
         foreach (Plant p in Lawnf.Get1x1Plants(mouse.theMouseColumn, mouse.theMouseRow))
         {
-            if (CheckPlant(p) && p != null && (p.thePlantType == 949 || p.thePlantType == 982 || p.thePlantType == 984))
+            if (CheckPlant(p) && p != null && (p.thePlantType == (int)MixData.PlantType.UltimatePlantern || p.thePlantType == (int)MixData.PlantType.GoldThreePlantern || p.thePlantType == (int)MixData.PlantType.UltimateLanternSplit))
             {
                 targetPlant = p;
                 base.OnClicked(mouse);

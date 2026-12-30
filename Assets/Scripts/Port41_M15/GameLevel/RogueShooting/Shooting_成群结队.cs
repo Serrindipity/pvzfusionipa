@@ -55,8 +55,8 @@ namespace GameLevel.RogueShooting
             {
                 if (SpawnEffectInProgress || board == null || board != Board.Instance || board.createZombie == null
                     || !(obj is Zombie zombie) || zombie == null || zombie.board != board || zombie.isMindControlled
-                    || zombie.theStatus == 1 || zombie is TrainingDummy || zombie.theZombieType == 326
-                    || zombie.theZombieType == 54 || TypeMgr.IsBossZombie(zombie.theZombieType)
+                    || zombie.theStatus == 1 || zombie is TrainingDummy || zombie.theZombieType == (int)ZombieType.Jackbox_c
+                    || zombie.theZombieType == (int)ZombieType.TrainingDummy || TypeMgr.IsBossZombie(zombie.theZombieType)
                     || TypeMgr.IsLeaderZombie(zombie.theZombieType))
                     return;
 

@@ -41,7 +41,7 @@ namespace AdvBuffData
             int col = Mathf.Max(0, board.columnNum / 2);
             int row = Mathf.Max(0, board.roadNum / 2);
             float x = Lawnf.GetBoxXFromColumn(col);
-            if (board.createZombie.SetZombie(0, row, 54, x, false) != null)
+            if (board.createZombie.SetZombie(0, row, (int)ZombieType.TrainingDummy, x, false) != null)
                 board.theCurrentNumOfZombieUncontroled = Mathf.Max(0, board.theCurrentNumOfZombieUncontroled - 1);
         }
     }

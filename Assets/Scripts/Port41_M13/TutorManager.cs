@@ -362,7 +362,7 @@ public class TutorManager : MonoBehaviour
                     InGameText.Instance?.ShowText("僵尸的冻结值上限会随着冻结次数的增加而增加", 5f, -400f);
                     ClearPlant(1, 2);
                     CreatePlant.Instance?.SetPlant(1, 2, (int)PlantType.SnowPeaShooter, isFreeSet: true);
-                    CreateZombie.Instance?.SetZombie(9, 2, 1, transform.position.x, false);
+                    CreateZombie.Instance?.SetZombie(9, 2, (int)ZombieType.FlagZombie, transform.position.x, false);
                     progress = 3;
                     timer = 0f;
                 }
@@ -401,7 +401,7 @@ public class TutorManager : MonoBehaviour
                 if (timer >= 6f)
                 {
                     InGameText.Instance?.ShowText("让我们来看看这个一百万血的机械海豚僵尸是怎么被轻松干掉的", 6f, -400f);
-                    CreateZombie.Instance?.SetZombie(9, 2, 1, transform.position.x, false);
+                    CreateZombie.Instance?.SetZombie(9, 2, (int)ZombieType.FlagZombie, transform.position.x, false);
                     progress = 3;
                     timer = 0f;
                 }
@@ -440,7 +440,7 @@ public class TutorManager : MonoBehaviour
                 if (timer >= 5f)
                 {
                     InGameText.Instance?.ShowText("红温的僵尸死亡时会对附近的僵尸造成100点伤害并传递红温效果", 6f, -400f);
-                    CreateZombie.Instance?.SetZombie(9, 2, 1, transform.position.x, false);
+                    CreateZombie.Instance?.SetZombie(9, 2, (int)ZombieType.FlagZombie, transform.position.x, false);
                     progress = 3;
                     timer = 0f;
                 }
@@ -487,7 +487,7 @@ public class TutorManager : MonoBehaviour
                 if (timer >= 6f)
                 {
                     InGameText.Instance?.ShowText("路灯花的融合植物在路灯花的影响下会变得更加强大", 5f, -400f);
-                    CreateZombie.Instance?.SetZombie(9, 2, 5, transform.position.x, false);
+                    CreateZombie.Instance?.SetZombie(9, 2, (int)ZombieType.PaperZombie, transform.position.x, false);
                     progress = 4;
                     timer = 0f;
                 }
@@ -674,7 +674,7 @@ public class TutorManager : MonoBehaviour
                 {
                     InGameText.Instance?.ShowText("注意看1路有一个樱桃读报僵尸！用樱桃坚果防御他的子弹吧！", 10f, -400f);
                     if (CreateZombie.Instance != null)
-                        missionZombie = CreateZombie.Instance.SetZombie(9, 0, 104, transform.position.x, false)?.GetComponent<Zombie>();
+                        missionZombie = CreateZombie.Instance.SetZombie(9, 0, (int)ZombieType.CherryPaperZombie, transform.position.x, false)?.GetComponent<Zombie>();
                     progress = 3;
                     timer = 0f;
                 }
@@ -707,7 +707,7 @@ public class TutorManager : MonoBehaviour
                 {
                     InGameText.Instance?.ShowText("铁系植物！你前期的好伙伴！", 4f, -400f);
                     if (CreateZombie.Instance != null)
-                        missionZombie = CreateZombie.Instance.SetZombie(9, 0, 4, transform.position.x, false)?.GetComponent<Zombie>();
+                        missionZombie = CreateZombie.Instance.SetZombie(9, 0, (int)ZombieType.BucketZombie, transform.position.x, false)?.GetComponent<Zombie>();
                     progress = 2;
                     timer = 0f;
                 }

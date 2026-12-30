@@ -208,7 +208,7 @@ public partial class CreateZombie : MonoBehaviour
 	{
 		var board = zombie.board;
 		var config = board.config;
-		zombie.level = zombie.theZombieType is 105 or 110 or 215
+		zombie.level = zombie.theZombieType is (int)ZombieType.RandomZombie or (int)ZombieType.RandomPlusZombie or (int)ZombieType.DiamondRandomZombie
 			? 1 : Mathf.Max(1, board.boardData?.GetZombieLevel() ?? 1);
 		float health = (config != null && config.zombieHealthMultiplier > 0f ? config.zombieHealthMultiplier : 1f) * zombie.level;
 		float attack = Mathf.Max(1f, config?.zombieDamageMultiplier ?? 1f) * zombie.level;
@@ -227,7 +227,7 @@ public partial class CreateZombie : MonoBehaviour
 
 	private static void ApplyTravelHealth(Zombie zombie)
 	{
-		if (zombie.isMindControlled || zombie.travelHealthApplied || zombie.theZombieType is 44 or 46) return;
+		if (zombie.isMindControlled || zombie.travelHealthApplied || zombie.theZombieType is (int)ZombieType.ZombieBoss or (int)ZombieType.ZombieBoss2) return;
 		zombie.travelHealthApplied = true;
 		var board = zombie.board;
 		float bonus = board.theCurrentSurvivalRound * (Lawnf.TravelDebuff(1004) ? 0.3f : 0.2f);
@@ -250,12 +250,12 @@ public partial class CreateZombie : MonoBehaviour
 		}
 		switch (component.theZombieType)
 		{
-		case 0:
-		case 2:
-		case 4:
-		case 8:
-		case 105:
-		case 110:
+		case (int)ZombieType.NormalZombie:
+		case (int)ZombieType.ConeZombie:
+		case (int)ZombieType.BucketZombie:
+		case (int)ZombieType.DoorZombie:
+		case (int)ZombieType.RandomZombie:
+		case (int)ZombieType.RandomPlusZombie:
 			if (component.theOriginSpeed > 1.2f)
 			{
 				component.anim.Play("walk2");
@@ -293,9 +293,9 @@ public partial class CreateZombie : MonoBehaviour
 	{
 		return (int)zombieType switch
 		{
-			0 => (ZombieType)11,
-			2 => (ZombieType)12,
-			4 => (ZombieType)13,
+			(int)ZombieType.NormalZombie => (ZombieType)11,
+			(int)ZombieType.ConeZombie => (ZombieType)12,
+			(int)ZombieType.BucketZombie => (ZombieType)13,
 			_ => TypeConfiguration.ToWater.TryGetValue((int)zombieType, out var w) ? (ZombieType)w : zombieType,
 		};
 	}

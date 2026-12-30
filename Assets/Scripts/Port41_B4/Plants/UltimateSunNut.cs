@@ -42,7 +42,7 @@ public class UltimateSunNut : SuperSunNut
 
     private BigSunNut CreateRollingNut()
     {
-        var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, 251, isFreeSet: true);
+        var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.BigSunNut, isFreeSet: true);
         if (go == null || !go.TryGetComponent<BigSunNut>(out var nut)) return null;
         nut.ulti = true;
         ParticleManager.Instance?.SetParticle(ParticleType.RandomCloud, nut.shadow.transform.position + Vector3.up * .5f, thePlantRow);

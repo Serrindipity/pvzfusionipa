@@ -54,7 +54,7 @@ public class Gravebuster : Plant
             InGameText.Instance?.ShowText("吞噬场上最后一个墓碑有概率导致无法通关", 3f, false);
             DropReplacementCard();
             if (board.theWave == board.theMaxWave)
-                CreateZombie.Instance?.SetZombie(0, 0, 0, 9.9f);
+                CreateZombie.Instance?.SetZombie(0, 0, (int)ZombieType.NormalZombie, 9.9f);
         }
         else
         {

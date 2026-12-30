@@ -4,7 +4,7 @@ namespace PlaceRule
     {
         public bool Check(Board board, BoardGrid grid, int plantType)
         {
-            if (plantType == 239 || plantType == 361) // Gravebuster / Tower_gravebuster
+            if (plantType == (int)MixData.PlantType.Gravebuster || plantType == (int)MixData.PlantType.Tower_gravebuster) // Gravebuster / Tower_gravebuster
             {
                 return true;
             }

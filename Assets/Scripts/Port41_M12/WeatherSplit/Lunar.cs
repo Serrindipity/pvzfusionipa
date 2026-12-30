@@ -91,7 +91,7 @@ public class Lunar : MonoBehaviour
                 if (b.GetBoxType(c, r) != BoxType.Water) set.Add(new Vector2Int(c, r));
         foreach (var plant in Lawnf.GetAllPlants(b))
         {
-            if (plant.thePlantType != 302 && plant.thePlantType != 955) continue;
+            if (plant.thePlantType != (int)MixData.PlantType.UltimateRedLunar && plant.thePlantType != (int)MixData.PlantType.UltimateLunarCabbage) continue;
             for (int c = plant.thePlantColumn - 1; c <= plant.thePlantColumn + 1; c++)
                 for (int r = plant.thePlantRow - 1; r <= plant.thePlantRow + 1; r++)
                     set.Remove(new Vector2Int(c, r));

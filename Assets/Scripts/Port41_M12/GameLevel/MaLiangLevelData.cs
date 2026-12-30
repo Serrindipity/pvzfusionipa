@@ -242,9 +242,9 @@ namespace GameLevel
                 {
                     for (int row = 0; row < board.roadNum; row++)
                     {
-                        CreateZombie.Instance.SetZombie(0, row, 105, 9.9f);
-                        CreateZombie.Instance.SetZombie(0, row, 110, 9.9f);
-                        if (board.theWave >= 30) CreateZombie.Instance.SetZombie(0, row, 215, 9.9f);
+                        CreateZombie.Instance.SetZombie(0, row, (int)ZombieType.RandomZombie, 9.9f);
+                        CreateZombie.Instance.SetZombie(0, row, (int)ZombieType.RandomPlusZombie, 9.9f);
+                        if (board.theWave >= 30) CreateZombie.Instance.SetZombie(0, row, (int)ZombieType.DiamondRandomZombie, 9.9f);
                     }
                 }
             }

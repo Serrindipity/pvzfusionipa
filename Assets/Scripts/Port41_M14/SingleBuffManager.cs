@@ -87,14 +87,14 @@ public class SingleBuffManager : MonoBehaviour
                 break;
             case BuffType.IceShroom:
                 msg = "寒冰菇支援！";
-                CreatePlant.Instance?.SetPlant(0, 0, 10, null, Vector2.zero, isFreeSet: true);
+                CreatePlant.Instance?.SetPlant(0, 0, (int)MixData.PlantType.IceShroom, null, Vector2.zero, isFreeSet: true);
                 break;
             case BuffType.Jalapeno:
                 msg = "火爆辣椒支援！";
                 if (b != null)
                 {
                     for (int r = 0; r < b.rowNum; r++)
-                        CreatePlant.Instance?.SetPlant(0, r, 16, null, Vector2.zero, isFreeSet: true);
+                        CreatePlant.Instance?.SetPlant(0, r, (int)MixData.PlantType.Jalapeno, null, Vector2.zero, isFreeSet: true);
                 }
                 break;
             case BuffType.StealHealth:
@@ -106,7 +106,7 @@ public class SingleBuffManager : MonoBehaviour
                 if (b != null && CreateZombie.Instance != null)
                 {
                     for (int r = 0; r < b.rowNum; r++)
-                        CreateZombie.Instance.SetZombieWithMindControl(0, r, 114, -6f, false);
+                        CreateZombie.Instance.SetZombieWithMindControl(0, r, (int)ZombieType.IronPeaDoorZombie, -6f, false);
                 }
                 break;
             case BuffType.SunSupport:
@@ -120,7 +120,7 @@ public class SingleBuffManager : MonoBehaviour
                 break;
             case BuffType.WallNut:
                 msg = "坚果保龄球！";
-                CreatePlant.Instance?.SetPlant(0, row, 255, null, Vector2.zero, isFreeSet: true);
+                CreatePlant.Instance?.SetPlant(0, row, (int)MixData.PlantType.BigWallNut, null, Vector2.zero, isFreeSet: true);
                 break;
             case BuffType.BigStar:
                 msg = "大荒星陨！";

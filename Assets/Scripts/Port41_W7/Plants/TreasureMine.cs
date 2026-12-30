@@ -82,7 +82,7 @@ public class TreasureMine : Plant
     {
         var position = shadow.transform.position;
         Die();
-        var spawned = board.createZombie.SetZombie(thePlantColumn, thePlantRow, 105, position.x);
+        var spawned = board.createZombie.SetZombie(thePlantColumn, thePlantRow, (int)ZombieType.RandomZombie, position.x);
         if (spawned != null && spawned.TryGetComponent<Zombie>(out var target))
         {
             target.theFirstArmorHealth = 0;

@@ -153,12 +153,12 @@ public class UltimateBigSniper : Shooter
         if (mouse == null) return;
         foreach (Plant p in Lawnf.Get1x1Plants(mouse.theMouseColumn, mouse.theMouseRow))
         {
-            if (p != null && (p.thePlantType == 949 || p.thePlantType == 982))
+            if (p != null && (p.thePlantType == (int)MixData.PlantType.UltimatePlantern || p.thePlantType == (int)MixData.PlantType.GoldThreePlantern))
                 targetPlant = p;
         }
         if (targetPlant == null) return;
         if (targetPlant.thePlantHealth <= 0 || targetPlant.thePlantColumn <= thePlantColumn + 1
-            || (targetPlant.thePlantType != 949 && targetPlant.thePlantType != 982))
+            || (targetPlant.thePlantType != (int)MixData.PlantType.UltimatePlantern && targetPlant.thePlantType != (int)MixData.PlantType.GoldThreePlantern))
         {
             targetPlant = null;
             return;

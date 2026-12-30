@@ -11,7 +11,7 @@ public class Upgrade : Bucket
 			if (gameObject != null)
 			{
 				Plant component = gameObject.GetComponent<Plant>();
-				if ((float)component.thePlantColumn == vector.x && (float)component.thePlantRow == vector.y && component.thePlantType == 3)
+				if ((float)component.thePlantColumn == vector.x && (float)component.thePlantRow == vector.y && component.thePlantType == (int)MixData.PlantType.WallNut)
 				{
 					component.Die();
 					GameAPP.board.GetComponent<CreatePlant>().SetPlant(component.thePlantColumn, component.thePlantRow, 1027);

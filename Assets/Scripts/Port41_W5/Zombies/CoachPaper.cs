@@ -44,7 +44,7 @@ public class CoachPaper : PaperZombie
             return;
         }
 
-        GameObject spawned = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 3, 9.9f, mindControlled: false);
+        GameObject spawned = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.PolevaulterZombie, 9.9f, mindControlled: false);
         if (spawned != null && spawned.TryGetComponent<PolevaulterZombie>(out var polevaulter))
         {
             polevaulter.theOriginSpeed *= 2f;

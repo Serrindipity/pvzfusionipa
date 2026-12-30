@@ -59,7 +59,7 @@ namespace GameLevel.RogueShooting
                 for (int i = 0; i < cnt; i++)
                 {
                     int row = UnityEngine.Random.Range(0, Mathf.Max(1, board.roadNum));
-                    var go = CreateZombie.Instance.SetZombie(0, row, 210, 9.9f, false);
+                    var go = CreateZombie.Instance.SetZombie(0, row, (int)ZombieType.SuperMachineNutZombie, 9.9f, false);
                     if (go != null && go.TryGetComponent<Zombie>(out var nz))
                         Lawnf.SetZombieHealth(nz, 1f + board.theWave * 0.03f);
                 }

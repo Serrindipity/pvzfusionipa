@@ -66,9 +66,9 @@ public class UltimateJacksonDriver : JacksonDriver
         GameAPP.PlaySound(43, 0.5f, 1f);
         if (CreateZombie.Instance != null && Board.Instance != null)
         {
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 201, transform.position.x - 0.5f, isMindControlled);
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 201, transform.position.x + 0.5f, isMindControlled);
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 207, transform.position.x, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.JacksonDriver, transform.position.x - 0.5f, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.JacksonDriver, transform.position.x + 0.5f, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.QuickJacksonZombie, transform.position.x, isMindControlled);
         }
     }
 

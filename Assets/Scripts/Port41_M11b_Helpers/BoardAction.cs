@@ -56,10 +56,10 @@ public class BoardAction
         {
             var node = b.zombieArray[i];
             if (node == null || !node.TryGetComponent<Zombie>(out var zombie) || zombie.isMindControlled
-                || zombie.theZombieRow != theFireRow || zombie.theStatus == 1 || zombie.theZombieType != 115) continue;
+                || zombie.theZombieRow != theFireRow || zombie.theStatus == 1 || zombie.theZombieType != (int)ZombieType.SquashZombie) continue;
             float x = zombie.Position.x;
             zombie.Die(2);
-            b.createZombie.SpawnCombatZombie(theFireRow, 116, x, false);
+            b.createZombie.SpawnCombatZombie(theFireRow, (int)ZombieType.JalaSquashZombie, x, false);
         }
         foreach (var plant in Lawnf.GetAllPlants(b))
         {
@@ -72,18 +72,18 @@ public class BoardAction
                 case 1413 when plant is JalaPumpkin pumpkin:
                     pumpkin.EatEnergy(damage / 10);
                     break;
-                case 969:
-                case 968:
-                case 1073:
+                case (int)MixData.PlantType.UltimateJalaNut:
+                case (int)MixData.PlantType.SuperJalaNut:
+                case (int)MixData.PlantType.TallFireNut:
                     plant.Recover(3000);
                     if (plant is UltimateJalaNut nut) nut.GetEnergy();
                     break;
-                case 913:
-                case 925:
+                case (int)MixData.PlantType.UltimateTallNut:
+                case (int)MixData.PlantType.UltimatePotatoNut:
                     plant.Recover((plant.thePlantMaxHealth - plant.thePlantHealth) / 10);
                     break;
-                case 958:
-                case 996:
+                case (int)MixData.PlantType.UltimateCattail:
+                case (int)MixData.PlantType.UltimateFireSeaShroom:
                     if (plant is IChargeByFire charge) charge.ChargeByFire(60);
                     break;
                 default:
@@ -123,8 +123,8 @@ public class BoardAction
                 zombie.SetCold(15f);
                 continue;
             }
-            if (zombie.theStatus == 12 || zombie.theZombieType == 111) continue;
-            if (zombie.theZombieType is 126 or 127)
+            if (zombie.theStatus == 12 || zombie.theZombieType == (int)ZombieType.TallIceNutZombie) continue;
+            if (zombie.theZombieType is (int)ZombieType.TallFireNutZombie or (int)ZombieType.ObsidianTallNutZombie)
                 zombie.TakeDamage((int)DamageType.NormalAll, (zombie.theMaxHealth + zombie.theFirstArmorMaxHealth) / 3);
             else
             {
@@ -417,7 +417,7 @@ public class BoardAction
         }
         foreach (var plant in plants)
         {
-            if (plant.thePlantType != 1236) continue;
+            if (plant.thePlantType != (int)MixData.PlantType.DoomNut) continue;
             plant.FlashOnce();
             ParticleManager.Instance?.SetParticle((ParticleType)103, plant.shadow.transform.position + Vector3.up * .5f, theRow);
             return;
@@ -460,21 +460,21 @@ public class BoardAction
                 if (go == null || !go.TryGetComponent<Zombie>(out var zombie) ||
                     zombie.theHealth <= 0f || zombie.theStatus == 21) continue;
                 if ((zombie.theZombieRow != row || zombie.isMindControlled) &&
-                    zombie.theZombieType != 44 && zombie.theZombieType != 46) continue;
+                    zombie.theZombieType != (int)ZombieType.ZombieBoss && zombie.theZombieType != (int)ZombieType.ZombieBoss2) continue;
 
                 switch (zombie.theZombieType)
                 {
-                    case 18:
-                    case 16:
-                    case 201:
+                    case (int)ZombieType.SuperDriver:
+                    case (int)ZombieType.DriverZombie:
+                    case (int)ZombieType.JacksonDriver:
                         zombie.Die(2);
                         break;
-                    case 111:
-                    case 127:
+                    case (int)ZombieType.TallIceNutZombie:
+                    case (int)ZombieType.ObsidianTallNutZombie:
                         long firstHealth = (long)zombie.theFirstArmorMaxHealth + zombie.theMaxHealth;
                         zombie.TakeSourcedDamage(DamageType.MaxDamage, (int)(firstHealth / 3), fromType);
                         break;
-                    case 126:
+                    case (int)ZombieType.TallFireNutZombie:
                         break;
                     default:
                         zombie.Warm();

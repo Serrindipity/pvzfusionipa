@@ -37,7 +37,7 @@ public class BlackElephantZombie : ElephantZombie
         base.Start();
         if (Lawnf.TravelDebuff(30) && CreateZombie.Instance != null && Board.Instance != null)
         {
-            var go = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 0, transform.position.x + 0.5f, isMindControlled);
+            var go = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.NormalZombie, transform.position.x + 0.5f, isMindControlled);
             if (go != null && go.TryGetComponent<Zombie>(out var z)) Board.Instance.SetHealthInTravel(z);
         }
         if (Lawnf.TravelDebuff(31))

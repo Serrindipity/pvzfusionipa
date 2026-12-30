@@ -257,7 +257,7 @@ public partial class InitZombieList : MonoBehaviour
     {
         if (wave < 10) return TypeMgr.EliteZombie(theZombieType) || TypeMgr.UltimateZombie(theZombieType);
         if (wave < 20) return TypeMgr.UltimateZombie(theZombieType);
-        if (wave < 40) return (int)theZombieType == 207;
+        if (wave < 40) return (int)theZombieType == (int)ZombieType.QuickJacksonZombie;
         return false;
     }
 

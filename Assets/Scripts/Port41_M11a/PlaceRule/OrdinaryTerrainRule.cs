@@ -24,7 +24,7 @@ namespace PlaceRule
 
         public static bool IsHardLand(int plantType)
         {
-            if (plantType == 1190 || TypeMgr.IsCaltrop(plantType))
+            if (plantType == (int)MixData.PlantType.PotatoPumpkin || TypeMgr.IsCaltrop(plantType))
             {
                 return true;
             }

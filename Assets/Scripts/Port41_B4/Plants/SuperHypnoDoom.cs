@@ -12,7 +12,7 @@ public class SuperHypnoDoom : DoomShroom
         Die();
         board.boardAction.SetDoom(thePlantColumn, thePlantRow, true, damage: attackDamage,
             fromType: thePlantType, action: Effect);
-        board.createZombie.SetZombieWithMindControl(0, thePlantRow, 43, x);
+        board.createZombie.SetZombieWithMindControl(0, thePlantRow, (int)ZombieType.SuperGargantuar, x);
     }
 
     protected virtual void Effect(Zombie zombie)

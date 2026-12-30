@@ -18,7 +18,7 @@ public class UltimateHypnoDoom : Plant
         if (board.boardTag.rogueShooting)
         {
             ParticleManager.Instance?.SetParticle(11, origin + Vector3.up * 1.5f, thePlantRow);
-            follower = board.createZombie.SetZombieWithMindControl(0, thePlantRow, 212, origin.x)?.GetComponent<Zombie>();
+            follower = board.createZombie.SetZombieWithMindControl(0, thePlantRow, (int)ZombieType.UltimateGargantuar, origin.x)?.GetComponent<Zombie>();
             if (follower != null) follower.onDeath += FollowerDied;
             return;
         }

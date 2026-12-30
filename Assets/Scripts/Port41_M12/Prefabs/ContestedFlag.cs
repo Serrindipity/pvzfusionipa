@@ -45,8 +45,8 @@ public class ContestedFlag : MonoBehaviour
         if (spawnTimer >= 6f && CreateZombie.Instance != null)
         {
             spawnTimer = 0f;
-            if (team == 0) CreateZombie.Instance.SetZombieWithMindControl(theColumn, theRow, 0, transform.position.x, false);
-            else CreateZombie.Instance.SetZombie(theColumn, theRow, 0, transform.position.x, false);
+            if (team == 0) CreateZombie.Instance.SetZombieWithMindControl(theColumn, theRow, (int)ZombieType.NormalZombie, transform.position.x, false);
+            else CreateZombie.Instance.SetZombie(theColumn, theRow, (int)ZombieType.NormalZombie, transform.position.x, false);
             CreateParticle.SetParticle((int)ParticleType.Pow, transform.position, theRow);
         }
     }

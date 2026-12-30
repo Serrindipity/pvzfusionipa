@@ -114,10 +114,10 @@ public class Gargantuar : Zombie
             ThrowImp();
             return;
         }
-        if (CreateZombie.Instance != null && GameAPP.zombiePrefab[37] != null)
+        if (CreateZombie.Instance != null && GameAPP.zombiePrefab[(int)ZombieType.ImpZombie] != null)
         {
             float targetX = Mathf.Max(-6.5f, transform.position.x - 3.5f);
-            CreateZombie.Instance.SetZombie((int)Mathf.Round(targetX), theZombieRow, 37, targetX, false);
+            CreateZombie.Instance.SetZombie((int)Mathf.Round(targetX), theZombieRow, (int)ZombieType.ImpZombie, targetX, false);
         }
     }
 

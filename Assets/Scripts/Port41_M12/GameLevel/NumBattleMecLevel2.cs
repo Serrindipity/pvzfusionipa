@@ -103,7 +103,7 @@ namespace GameLevel
             {
                 if (Board.Instance == board && obj is Zombie z && z.board == board
                     && !replacements.Remove(z) && !z.isMindControlled && z.theZombieRow >= 0
-                    && z.theZombieType != 45 && z.theZombieType != 63 && UnityEngine.Random.Range(0, 3) == 0)
+                    && z.theZombieType != (int)ZombieType.BungiZombie && z.theZombieType != (int)ZombieType.GoldBungiZombie && UnityEngine.Random.Range(0, 3) == 0)
                 {
                     var pool = SpawnZombies;
                     pool.RemoveAll(TypeMgr.IsLeaderZombie);

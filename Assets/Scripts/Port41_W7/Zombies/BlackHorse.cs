@@ -59,7 +59,7 @@ public class BlackHorse : SuperHorse
 
         Transform axis = shadow != null ? shadow.transform : transform;
         float x = axis.childCount > 0 ? axis.GetChild(0).position.x : axis.position.x;
-        GameObject rider = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 303, x, false);
+        GameObject rider = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.BlackFootball_a, x, false);
         if (rider != null && rider.TryGetComponent<Zombie>(out var zombie))
         {
             zombie.theMaxHealth = theMaxHealth;

@@ -65,7 +65,7 @@ public class SuperJalaNut : WallNut
             summonedNut.Larger();
             return summonedNut;
         }
-        var unit = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, 251, isFreeSet: true);
+        var unit = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.BigSunNut, isFreeSet: true);
         if (unit == null || !unit.TryGetComponent(out summonedNut)) return null;
         summonedNut.ulti = ultimate;
         summonedNut.jala = true;

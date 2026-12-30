@@ -54,7 +54,7 @@ public class ThreeScaredy : ThreePeater
     {
         if (board == null || shadow == null) return 0;
         foreach (var p in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
-            if (p.thePlantType == 1200) return 0;
+            if (p.thePlantType == (int)MixData.PlantType.ScaredyPumpkin) return 0;
         nearby.Clear();
         foreach (var collider in Physics2D.OverlapBoxAll((Vector2)shadow.transform.position + Vector2.up * .5f,
                      new Vector2(2.5f, 2.5f), 0f, zombieLayer))

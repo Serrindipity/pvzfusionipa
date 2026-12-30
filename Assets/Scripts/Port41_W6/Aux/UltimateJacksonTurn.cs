@@ -44,12 +44,12 @@ public class UltimateJacksonTurn : MonoBehaviour
         if (zombie.theZombieType == (int)ZombieType.JacksonDriverBoss
             && GameLevel.RogueShooting.ShootingManager.Instance != null)
         {
-            CreateZombie.Instance.SpawnCombatZombie(theRow, 64, x, false);
+            CreateZombie.Instance.SpawnCombatZombie(theRow, (int)ZombieType.SandJackson, x, false);
             return;
         }
 
-        CreateZombie.Instance.SpawnCombatZombie(theRow, 207, x, false);
-        CreateZombie.Instance.SpawnCombatZombie(theRow, 217, x + 0.5f, false);
+        CreateZombie.Instance.SpawnCombatZombie(theRow, (int)ZombieType.QuickJacksonZombie, x, false);
+        CreateZombie.Instance.SpawnCombatZombie(theRow, (int)ZombieType.SuperDancePolZombie, x + 0.5f, false);
         Vector3 effectPosition = new Vector3(x, Lawnf.GetBoxYFromRow(theRow), 0f);
         ParticleManager.Instance?.SetParticle(11, effectPosition, theRow);
     }

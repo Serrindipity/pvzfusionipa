@@ -5,7 +5,7 @@ public class SniperScaredy : SniperPea
     protected override void OnFixedUpdate()
     {
         bool scared = false;
-        if (GetProtectingPumpkin()?.thePlantType != 1200)
+        if (GetProtectingPumpkin()?.thePlantType != (int)MixData.PlantType.ScaredyPumpkin)
         {
             Vector2 center = (Vector2)shadow.transform.position + Vector2.up * .5f;
             foreach (var hit in Physics2D.OverlapBoxAll(center, new Vector2(2.5f, 2.5f), 0f, zombieLayer))

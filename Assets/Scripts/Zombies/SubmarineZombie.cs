@@ -19,7 +19,7 @@ public class SubmarineZombie : Zombie
 	public override void Tick(float dt)
 	{
 		base.Tick(dt);
-		if (theZombieType == 200 && Lawnf.EveBalaced())
+		if (theZombieType == (int)ZombieType.SuperSubmarine && Lawnf.EveBalaced())
 			transform.position = startPos;
 	}
 

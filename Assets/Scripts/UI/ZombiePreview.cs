@@ -20,7 +20,7 @@ public static class ZombiePreview
 
 	public static GameObject CreateCursor(int id)
 	{
-		GameObject prefab = id == -5 ? GameAPP.prePlantPrefab[256] : GameAPP.preZombiePrefab[id];
+		GameObject prefab = id == -5 ? GameAPP.prePlantPrefab[(int)MixData.PlantType.Present] : GameAPP.preZombiePrefab[id];
 		var part = FindPortrait(prefab);
 		if (part == null && id >= 0)
 		{

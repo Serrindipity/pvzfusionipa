@@ -69,7 +69,7 @@ public class RedLine1Strategy : BaseLevelStrategy
     {
         if (board == null || board != Board.Instance || board.createPlant == null) return;
         int col = board.config != null ? board.config.redLineColumn : 4;
-        board.createPlant.SetPlant(col, 2, 1027, null, default, isFreeSet: true);
+        board.createPlant.SetPlant(col, 2, (int)MixData.PlantType.TallNut, null, default, isFreeSet: true);
     }
     public override AdvantureMission CreateMission(Board board)
     {

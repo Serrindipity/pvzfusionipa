@@ -20,7 +20,7 @@ public class SuperHorse : Zombie
     public virtual void AnimFlagUp()
     {
         if (board != null && board.createZombie != null)
-            board.createZombie.SpawnCombatZombie(theZombieRow, 69, transform.position.x, isMindControlled);
+            board.createZombie.SpawnCombatZombie(theZombieRow, (int)ZombieType.HorseZombie, transform.position.x, isMindControlled);
     }
     public virtual void AnimRevive()
     {
@@ -48,7 +48,7 @@ public class SuperHorse : Zombie
     public virtual void ReviveZombie()
     {
         if (board != null && board.createZombie != null)
-            board.createZombie.SpawnCombatZombie(theZombieRow, 225, transform.position.x, isMindControlled);
+            board.createZombie.SpawnCombatZombie(theZombieRow, (int)ZombieType.GatlingBlackFootball, transform.position.x, isMindControlled);
     }
 
 

@@ -44,7 +44,7 @@ public class Pumpkin : WallNut
     protected override void OnTriggerStay2D(Collider2D collision)
     {
         base.OnTriggerStay2D(collision);
-        if (thePlantType == 1088 && _thornsCooldown <= 0f && collision != null && collision.CompareTag("Zombie"))
+        if (thePlantType == (int)MixData.PlantType.CactusPumpkin && _thornsCooldown <= 0f && collision != null && collision.CompareTag("Zombie"))
         {
             if (collision.TryGetComponent<Zombie>(out var z) && z.theZombieRow == thePlantRow && z.theAttackTarget == gameObject && !z.isMindControlled && z.theStatus != 1)
             {

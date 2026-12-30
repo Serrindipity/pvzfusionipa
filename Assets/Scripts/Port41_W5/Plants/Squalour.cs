@@ -30,7 +30,7 @@ public class Squalour : Squash
             board.createPlant.SetPlant(thePlantColumn, thePlantRow, thePlantType, isFreeSet: true);
             for (int c = Mathf.Max(0, thePlantColumn - 1); c <= Mathf.Min(board.columnNum - 1, thePlantColumn + 1); c++)
                 for (int r = Mathf.Max(0, thePlantRow - 1); r <= Mathf.Min(board.roadNum - 1, thePlantRow + 1); r++)
-                    board.createPlant.SetPlant(c, r, 1054, isFreeSet: true);
+                    board.createPlant.SetPlant(c, r, (int)MixData.PlantType.JalaSquash, isFreeSet: true);
         }
         Vector2 pos = (Vector2)shadow.transform.position - Vector2.up * .5f;
         if (!squashed) Lawnf.SetDroppedCard(pos, (MixData.PlantType)248);

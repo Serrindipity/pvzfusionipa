@@ -26,7 +26,7 @@ namespace PlaceRule
                     continue;
                 if (t == 7) // Grave: only Gravebuster(239) or Tower_gravebuster(361)
                 {
-                    if (plantType == 239 || plantType == 361) continue;
+                    if (plantType == (int)MixData.PlantType.Gravebuster || plantType == (int)MixData.PlantType.Tower_gravebuster) continue;
                     return false;
                 }
                 return false;

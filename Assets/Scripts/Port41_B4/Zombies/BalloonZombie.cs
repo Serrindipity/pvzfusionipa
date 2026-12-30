@@ -62,7 +62,7 @@ public class BalloonZombie : ArmorZombie
     protected override void OnTriggerStay2D(Collider2D collision)
     {
         if (!fall && theStatus == TypeMgr.AirborneZombieStatus && collision != null && collision.CompareTag("Plant")
-            && collision.TryGetComponent<Plant>(out var cactus) && cactus.thePlantRow == theZombieRow && cactus.thePlantType == 913)
+            && collision.TryGetComponent<Plant>(out var cactus) && cactus.thePlantRow == theZombieRow && cactus.thePlantType == (int)MixData.PlantType.UltimateTallNut)
         {
             Fall();
             return;

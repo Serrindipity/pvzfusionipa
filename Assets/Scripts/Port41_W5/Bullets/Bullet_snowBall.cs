@@ -57,7 +57,7 @@ public class Bullet_snowBall : Bullet_melon
         if (followsGunTrajectory && isZombieBullet && collision != null && collision.CompareTag("Plant"))
         {
             if (!IsDestructionRequested && !hasHitTarget && collision.TryGetComponent<Plant>(out var target) &&
-                target.thePlantRow == theBulletRow && target.thePlantHealth > 0 && target.thePlantType != 254)
+                target.thePlantRow == theBulletRow && target.thePlantHealth > 0 && target.thePlantType != (int)MixData.PlantType.EndoFlame)
             {
                 hasHitTarget = true;
                 if (!Blocked(target)) HitPlant(target.gameObject);
@@ -67,7 +67,7 @@ public class Bullet_snowBall : Bullet_melon
 
         if (spruceVelocity != Vector2.zero && isZombieBullet && collision != null && collision.CompareTag("Plant"))
         {
-            if (!hasHitTarget && collision.TryGetComponent<Plant>(out var plant) && !plant.isShort && plant.thePlantType != 254)
+            if (!hasHitTarget && collision.TryGetComponent<Plant>(out var plant) && !plant.isShort && plant.thePlantType != (int)MixData.PlantType.EndoFlame)
             {
                 hasHitTarget = true;
                 HitPlant(plant.gameObject);

@@ -523,7 +523,7 @@ public partial class Mouse : MonoBehaviour
             int id = card.theSeedType;
             var plants = Lawnf.GetAllPlants(board);
             var targets = plants.FindAll(p => p != null && p.thePlantHealth > 0 && (p.thePlantType == id
-                || id == 3 && p.thePlantType is 1028 or 1029 or 1129 || id == 0 && p.thePlantType == 1020));
+                || id == 3 && p.thePlantType is (int)MixData.PlantType.TallNutFootball or (int)MixData.PlantType.IronNut or (int)MixData.PlantType.MachineNut || id == 0 && p.thePlantType == (int)MixData.PlantType.IronPea));
             if (targets.Count == 0)
             {
                 if (board.theSun < 100) return true;
@@ -581,7 +581,7 @@ public partial class Mouse : MonoBehaviour
             {
                 foreach (var p in grid.plants)
                 {
-                    if (p != null && p.thePlantType == 5) { p.SetAttributeCountdown(0f); return p; }
+                    if (p != null && p.thePlantType == (int)MixData.PlantType.Chomper) { p.SetAttributeCountdown(0f); return p; }
                 }
             }
         }

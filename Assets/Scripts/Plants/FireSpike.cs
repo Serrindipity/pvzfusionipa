@@ -29,7 +29,7 @@ public class FireSpike : Plant
 		conversions = 0;
 		for (int column = thePlantColumn + 1; column < board.columnNum; column++)
 		{
-			var plant = board.createPlant.SetPlant(column, thePlantRow, 1155);
+			var plant = board.createPlant.SetPlant(column, thePlantRow, (int)MixData.PlantType.FireCaltrop);
 			if (plant == null) continue;
 			ParticleManager.Instance?.SetParticle(ParticleType.RandomCloud, plant.transform.position, thePlantRow);
 			break;
@@ -59,7 +59,7 @@ public class FireSpike : Plant
 			{
 				GameAPP.PlaySound(Random.Range(59, 61));
 				int theZombieType = component.theZombieType;
-				if ((theZombieType == 16 || theZombieType == 18 || theZombieType == 201) && component is DriverZombie driver)
+				if ((theZombieType == (int)ZombieType.DriverZombie || theZombieType == (int)ZombieType.SuperDriver || theZombieType == (int)ZombieType.JacksonDriver) && component is DriverZombie driver)
 				{
 					driver.KillByCaltrop();
 					thePlantHealth = 0;

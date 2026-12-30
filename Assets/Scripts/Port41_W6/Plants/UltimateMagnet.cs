@@ -117,7 +117,7 @@ public class UltimateMagnet : LanternMagnet
         }
 
         int zombieType = zombie.theZombieType;
-        if (zombieType is 202 or 204 or >= 303 and <= 306 or >= 315 and <= 317)
+        if (zombieType is (int)ZombieType.FootballDrown or (int)ZombieType.BlackFootball or >= 303 and <= 306 or >= 315 and <= 317)
         {
             int amount = attackDamage * (Lawnf.TravelAdvanced(AdvBuff.万磁王) ? 3 : 1);
             zombie.TakeSourcedDamage(DamageType.Shieldless, amount, (MixData.PlantType)thePlantType);

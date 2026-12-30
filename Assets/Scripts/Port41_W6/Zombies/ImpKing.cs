@@ -41,7 +41,7 @@ public class ImpKing : ImpZombie
     {
         if (CreateZombie.Instance != null && Board.Instance != null)
         {
-            var go = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 234, transform.position.x, isMindControlled);
+            var go = CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.UltimateImpKing, transform.position.x, isMindControlled);
             if (go != null && go.TryGetComponent<Zombie>(out var z)) Board.Instance.SetHealthInTravel(z);
         }
         Die();

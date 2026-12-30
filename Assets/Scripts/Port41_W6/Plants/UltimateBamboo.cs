@@ -50,7 +50,7 @@ public class UltimateBamboo : Bamboo
         int factor = 10 + 3 * this.GetShootingLevel();
         long damage = (long)factor * thePlantHealth;
         int targetHealth = (int)Mathf.Min(int.MaxValue, zombie.theHealth + zombie.theFirstArmorHealth);
-        if (!advanced && (targetHealth > damage || zombie.theZombieType is 44 or 46 or 231 or 244 or 247 or 260 or 261 or 339)) return;
+        if (!advanced && (targetHealth > damage || zombie.theZombieType is (int)ZombieType.ZombieBoss or (int)ZombieType.ZombieBoss2 or (int)ZombieType.HorseBoss or (int)ZombieType.UltimateSwordZombie or (int)ZombieType.VoodooDollZombie or (int)ZombieType.FootballBoss or (int)ZombieType.JacksonDriverBoss or (int)ZombieType.UltimateFootballDrownBoss)) return;
         GameAPP.PlaySound(Random.Range(0, 3));
         FlashOnce();
         TakeDamage(targetHealth / factor);

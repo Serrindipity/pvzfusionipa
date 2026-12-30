@@ -99,7 +99,7 @@ public class Jackson_a : Zombie
         if (!CheckSummon(x, row, index) || CreateZombie.Instance == null || board != Board.Instance)
             return;
 
-        GameObject recruit = CreateZombie.Instance.SpawnCombatZombie(row, 217, x, isMindControlled);
+        GameObject recruit = CreateZombie.Instance.SpawnCombatZombie(row, (int)ZombieType.SuperDancePolZombie, x, isMindControlled);
         if (recruit == null || !recruit.TryGetComponent<Zombie>(out var dancer))
             return;
 

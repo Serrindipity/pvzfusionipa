@@ -164,14 +164,14 @@ public class DrownProjectile : AirProjectile
             foreach (var entry in owner.zombieArray)
             {
                 if (entry == null || !entry.TryGetComponent<Zombie>(out var zombie) ||
-                    zombie.theZombieType != 218 || zombie.theStatus == 1 || zombie.isMindControlled)
+                    zombie.theZombieType != (int)ZombieType.UltimateFootballDrown || zombie.theStatus == 1 || zombie.isMindControlled)
                     continue;
                 hitDamage *= 3;
                 break;
             }
             if (owner.ActiveBigDrownProjectiles > 0) hitDamage *= 3;
         }
-        if (target.thePlantType == 916 || target.thePlantType == 923) hitDamage /= 4;
+        if (target.thePlantType == (int)MixData.PlantType.EmeraldUmbrella || target.thePlantType == (int)MixData.PlantType.RedEmeraldUmbrella) hitDamage /= 4;
         return hitDamage;
     }
 

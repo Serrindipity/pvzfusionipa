@@ -71,7 +71,7 @@ public class DeathChomper : Plant
     private static bool IsProtected(Plant plant)
     {
         return plant == null || plant.isFly || TypeMgr.IsLily(plant) || TypeMgr.IsPot(plant)
-            || TypeMgr.DoubleBoxPlants(plant.thePlantType) || plant.thePlantType == 254;
+            || TypeMgr.DoubleBoxPlants(plant.thePlantType) || plant.thePlantType == (int)MixData.PlantType.EndoFlame;
     }
 
     public static void KillPlants(List<Plant> plants)

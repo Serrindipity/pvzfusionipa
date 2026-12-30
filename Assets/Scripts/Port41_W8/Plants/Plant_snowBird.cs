@@ -55,7 +55,7 @@ public class Plant_snowBird : Plantwalker
     public void BeZombie()
     {
         Die((int)DieReason.BySelf);
-        CreateZombie.Instance?.SetZombie(0, thePlantRow, 98, shadow.transform.position.x);
+        CreateZombie.Instance?.SetZombie(0, thePlantRow, (int)ZombieType.SnowBirdZombie, shadow.transform.position.x);
     }
 
     public override void Crashed()
@@ -73,7 +73,7 @@ public class Plant_snowBird : Plantwalker
     public override void DieEvent(DieReason reason = DieReason.Default)
     {
         if (reason == DieReason.ByShovel)
-            CreateZombie.Instance?.SetZombie(0, thePlantRow, 98, shadow.transform.position.x);
+            CreateZombie.Instance?.SetZombie(0, thePlantRow, (int)ZombieType.SnowBirdZombie, shadow.transform.position.x);
         else if (reason != DieReason.BySelf)
             CreateItem.Instance?.SetCoin(0, 0, (int)ItemType.BigSun, 0,
                 shadow.transform.position + Vector3.up * 0.7f, true);

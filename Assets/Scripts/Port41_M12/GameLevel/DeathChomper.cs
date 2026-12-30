@@ -52,7 +52,7 @@ namespace GameLevel
             {
                 for (int r = 0; r < board.roadNum; r++)
                     for (int c = 0; c < 3; c++)
-                        CreatePlant.Instance.SetPlant(c, r, 27);
+                        CreatePlant.Instance.SetPlant(c, r, (int)MixData.PlantType.Pot);
             }
             TravelMgr.Instance?.GetNormalBuff((AdvBuff)28);
         }

@@ -169,7 +169,7 @@ public class Money : MonoBehaviour
         for (int i = 0; i < grid.plants.Count; i++)
         {
             var tilePlant = grid.plants[i];
-            if (tilePlant != null && tilePlant.thePlantHealth > 0 && tilePlant.thePlantType is 1137 or 936 or 950)
+            if (tilePlant != null && tilePlant.thePlantHealth > 0 && tilePlant.thePlantType is (int)MixData.PlantType.GoldPot or (int)MixData.PlantType.SolarPot or (int)MixData.PlantType.SolarLily)
                 return true;
         }
         return false;
@@ -180,11 +180,11 @@ public class Money : MonoBehaviour
         if (originalPlant == null) return;
         if (board == null) board = Board.Instance;
         if (board == null || board.gridSystem == null) return;
-        if ((int)originalPlant.thePlantType == 1188)
+        if ((int)originalPlant.thePlantType == (int)MixData.PlantType.GoldSunflower)
         {
             foreach (var p in Lawnf.GetAllPlants(board).ToArray())
             {
-                if (p != null && p != originalPlant && p.thePlantHealth > 0 && p.thePlantType == 1188)
+                if (p != null && p != originalPlant && p.thePlantHealth > 0 && p.thePlantType == (int)MixData.PlantType.GoldSunflower)
                     p.SuperSkill();
             }
             return;
@@ -232,7 +232,7 @@ public class Money : MonoBehaviour
                     foreach (var onPot in grid.plants.ToArray())
                     {
                         if (onPot != null && onPot != created && onPot.thePlantHealth > 0
-                            && onPot.thePlantType is 1135 or 1139 or 1142)
+                            && onPot.thePlantType is (int)MixData.PlantType.GoldCabbage or (int)MixData.PlantType.GoldCorn or (int)MixData.PlantType.GoldMelon)
                             onPot.SuperSkill();
                     }
                 }

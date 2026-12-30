@@ -557,7 +557,7 @@ public class TravelMgr : MonoBehaviour
             if ((int)buff == 16 && Board.Instance != null)
             {
                 foreach (var plant in Lawnf.GetAllPlants(Board.Instance))
-                    if (plant != null && plant.thePlantHealth > 0 && (plant.thePlantType == 913 || plant.thePlantType == 925))
+                    if (plant != null && plant.thePlantHealth > 0 && (plant.thePlantType == (int)MixData.PlantType.UltimateTallNut || plant.thePlantType == (int)MixData.PlantType.UltimatePotatoNut))
                         plant.ModifyHealth(PlantHealthAdder.世纪之盾, 2f);
             }
         }
@@ -855,7 +855,7 @@ public class TravelMgr : MonoBehaviour
         if (plant == null || plant.thePlantHealth <= 0 || data == null) return;
         if (HasNormalBuff(5001))
             plant.ModifyDamage(PlantDamageAdder.Curse, 0.05f * (data.travelDebuffs?.Count ?? 0));
-        if ((plant.thePlantType == 913 || plant.thePlantType == 925) && this.HasUltiBuff(16))
+        if ((plant.thePlantType == (int)MixData.PlantType.UltimateTallNut || plant.thePlantType == (int)MixData.PlantType.UltimatePotatoNut) && this.HasUltiBuff(16))
         {
             var savedHealth = plant.thePlantHealth;
             plant.ModifyHealth(PlantHealthAdder.世纪之盾, 2f);

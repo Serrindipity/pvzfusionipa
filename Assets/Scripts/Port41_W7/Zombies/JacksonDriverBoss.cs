@@ -171,8 +171,8 @@ public class JacksonDriverBoss : Zombie
         }
         if (collision.TryGetComponent<Plant>(out var plant) && plant.thePlantRow == theZombieRow && !plant.isFly)
         {
-            Plant pumpkin = plant.thePlantType == 1048 ? plant.GetProtectingPumpkin() : null;
-            if (pumpkin != null && pumpkin.thePlantType == 1464)
+            Plant pumpkin = plant.thePlantType == (int)MixData.PlantType.CaltropNut ? plant.GetProtectingPumpkin() : null;
+            if (pumpkin != null && pumpkin.thePlantType == (int)MixData.PlantType.CaltropPumpkin)
             {
                 pumpkin.TakeDamage(36);
                 transform.Translate(Vector3.right, Space.Self);

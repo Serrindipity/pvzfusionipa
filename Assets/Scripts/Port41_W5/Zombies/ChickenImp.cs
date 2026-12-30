@@ -23,7 +23,7 @@ public class ChickenImp : Zombie
     protected override void DieEvent()
     {
         if (CreateZombie.Instance != null && Board.Instance != null)
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 37, transform.position.x, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.ImpZombie, transform.position.x, isMindControlled);
         if (ParticleManager.Instance != null) ParticleManager.Instance.SetParticle(11, transform.position + Vector3.up * 0.5f, theZombieRow);
     }
 }

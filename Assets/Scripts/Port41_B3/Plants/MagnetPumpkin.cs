@@ -36,6 +36,6 @@ public class MagnetPumpkin : Pumpkin
         zombie.theFirstArmorType is 2 or 4 or 5 or 7 or 8
         || TypeMgr.HasMetalShield(zombie)
         || zombie is JackboxZombie or PogoZombie or MinerZombie
-        || zombie.theZombieType is 14 or 16 or 18 or 38 or 39 or 40 or 108 or 200 or 201 or 210
-            or 219 or 221 or 222 or 237 or >= 310 and <= 314 or >= 321 and <= 323 or 340;
+        || zombie.theZombieType is (int)ZombieType.SubmarineZombie or (int)ZombieType.DriverZombie or (int)ZombieType.SuperDriver or (int)ZombieType.IronGargantuar or (int)ZombieType.IronRedGargantuar or (int)ZombieType.MachineNutZombie or (int)ZombieType.IronPeaZombie or (int)ZombieType.SuperSubmarine or (int)ZombieType.JacksonDriver or (int)ZombieType.SuperMachineNutZombie
+            or (int)ZombieType.UltimateMachineNutZombie or (int)ZombieType.UltimateKirovZombie or (int)ZombieType.UltimateJacksonDriver or (int)ZombieType.CherrySubmarine or >= 310 and <= 314 or >= 321 and <= 323 or 340;
 }

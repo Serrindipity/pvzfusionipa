@@ -212,13 +212,13 @@ internal sealed class DrownVolleyProjectile : DrownProjectile
         {
             foreach (var zombie in Lawnf.GetAllZombies(owner))
             {
-                if (zombie.theZombieType != 218 || zombie.theStatus == 1 || zombie.isMindControlled) continue;
+                if (zombie.theZombieType != (int)ZombieType.UltimateFootballDrown || zombie.theStatus == 1 || zombie.isMindControlled) continue;
                 hitDamage *= 3;
                 break;
             }
             if (owner.ActiveBigDrownProjectiles > 0) hitDamage *= 3;
         }
-        if (plant.thePlantType is 916 or 923) hitDamage /= 4;
+        if (plant.thePlantType is (int)MixData.PlantType.EmeraldUmbrella or (int)MixData.PlantType.RedEmeraldUmbrella) hitDamage /= 4;
         if (Lawnf.EveBalaced()) hitDamage = 20;
         plant.TakeDamage(hitDamage);
         plant.FlashOnce();

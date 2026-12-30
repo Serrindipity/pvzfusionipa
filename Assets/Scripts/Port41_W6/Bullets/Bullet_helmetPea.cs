@@ -17,10 +17,10 @@ public class Bullet_helmetPea : Bullet_ironPea
     {
         switch (target.theZombieType)
         {
-            case 9:
-            case 66:
-            case 91:
-            case 109:
+            case (int)ZombieType.FootballZombie:
+            case (int)ZombieType.FlagFootball:
+            case (int)ZombieType.PolFootballZombie:
+            case (int)ZombieType.TallNutFootballZombie:
                 target.Scared(2f);
                 break;
         }

@@ -73,7 +73,7 @@ public class CurseSunflower : Plant, ISunCollector
     }
     public virtual void SetZombie()
     {
-        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, thePlantRow, 1, transform.position.x, false);
+        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, thePlantRow, (int)ZombieType.FlagZombie, transform.position.x, false);
     }
 
     public void OnCollectSun(int value)

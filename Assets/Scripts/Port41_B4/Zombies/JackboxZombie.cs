@@ -133,12 +133,12 @@ public class JackboxZombie : Zombie
             {
                 zombie.TakeDamage((int)DamageType.Carred, 1800);
             }
-            else if (!zombie.isMindControlled && zombie.theZombieType is 24 or 30 && Lawnf.TravelDebuff(TravelDebuff.变身成丑跳)
+            else if (!zombie.isMindControlled && zombie.theZombieType is (int)ZombieType.JackboxZombie or (int)ZombieType.SuperJackboxZombie && Lawnf.TravelDebuff(TravelDebuff.变身成丑跳)
                 && CreateZombie.Instance != null && zombie.shadow != null)
             {
                 float x = zombie.shadow.transform.position.x;
                 zombie.Die(2);
-                GameObject replacement = CreateZombie.Instance.SpawnCombatZombie(zombie.theZombieRow, 209, x, false);
+                GameObject replacement = CreateZombie.Instance.SpawnCombatZombie(zombie.theZombieRow, (int)ZombieType.JackboxJumpZombie, x, false);
                 if (replacement != null && replacement.TryGetComponent<Zombie>(out var spawned))
                     spawned.isSplited = true;
             }

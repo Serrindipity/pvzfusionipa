@@ -198,7 +198,7 @@ public class UmbrellaSquash : Umbrellaleaf
         {
             float x = zombie.Position.x;
             zombie.KnockBack(distance);
-            if (zombie is PogoZombie pogo && zombie.theZombieType is 32 or 34 or 209) pogo.LoseJumper();
+            if (zombie is PogoZombie pogo && zombie.theZombieType is (int)ZombieType.PogoZombie or (int)ZombieType.SuperPogoZombie or (int)ZombieType.JackboxJumpZombie) pogo.LoseJumper();
             if (zombie != null && zombie.Alive && zombie.Position.x > x + 0.0001f)
                 zombie.TakeSourcedDamage(DamageType.Normal, 600, (PlantType)thePlantType);
         }

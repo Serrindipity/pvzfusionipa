@@ -933,7 +933,7 @@ public partial class Mouse : MonoBehaviour
 		{
 			return false;
 		}
-		if (board.boardTag.rogueShooting && (int)zombie.theZombieType != 54 && !force)
+		if (board.boardTag.rogueShooting && (int)zombie.theZombieType != (int)ZombieType.TrainingDummy && !force)
 		{
 			InGameText.Instance?.ShowText("无法在诸神模式中移动僵尸", 3f, -400f);
 			return false;
@@ -943,7 +943,7 @@ public partial class Mouse : MonoBehaviour
 			InGameText.Instance?.ShowText("无法移动boss类僵尸", 3f, -400f);
 			return false;
 		}
-		if ((int)zombie.theZombieType == 218 && Lawnf.GetColumnFromX(x) < 9 && zombie.theStatus == 30 && !force)
+		if ((int)zombie.theZombieType == (int)ZombieType.UltimateFootballDrown && Lawnf.GetColumnFromX(x) < 9 && zombie.theStatus == 30 && !force)
 		{
 			InGameText.Instance?.ShowText("扔叉之前不能至第十列左侧", 3f, -400f);
 			return false;
@@ -981,7 +981,7 @@ public partial class Mouse : MonoBehaviour
 		float x = GetBoxXFromColumn(column);
 		int row = theMouseRow;
 		GameObject placed;
-		if (id == -5) placed = CreatePlant.Instance.SetPlant(column, row, 256);
+		if (id == -5) placed = CreatePlant.Instance.SetPlant(column, row, (int)MixData.PlantType.Present);
 		else if (card.isMindControlled) placed = CreateZombie.Instance.SetZombieWithMindControl(0, row, id, x, true);
 		else placed = CreateZombie.Instance.SetZombie(0, row, id, x, false, ignoreTerrain: IsBungeeCard(id));
 		if (placed == null) return;
@@ -1347,10 +1347,10 @@ public partial class Mouse : MonoBehaviour
 				if (component6.OnClicked(this)) break;
 				switch (component6.thePlantType)
 				{
-				case 1043:
+				case (int)MixData.PlantType.DoomFume:
 					component6.GetComponent<DoomFume>().Shoot();
 					break;
-				case 905:
+				case (int)MixData.PlantType.SuperSunNut:
 					component6.GetComponent<SuperSunNut>().SummonAndRecover();
 					break;
 				}
@@ -1453,7 +1453,7 @@ public partial class Mouse : MonoBehaviour
 	private static bool CanMoveShootingPlant(Plant plant)
 	{
 		if (plant == null || plant.board != Board.Instance || !plant.isActiveAndEnabled
-			|| plant.thePlantHealth <= 0 || plant.thePlantType == 255) return false;
+			|| plant.thePlantHealth <= 0 || plant.thePlantType == (int)MixData.PlantType.BigWallNut) return false;
 		return !plant.board.TryGetComponent<GameLevel.RogueShooting.ShootingManager>(out var shooting)
 			|| !shooting.IsDuoPartner(plant);
 	}
@@ -1593,7 +1593,7 @@ public partial class Mouse : MonoBehaviour
 			foreach (var z in zombies)
 			{
 				if (z == null || z.theStatus == 1) continue;
-				if (board != null && board.boardTag.rogueShooting && (int)z.theZombieType != 54)
+				if (board != null && board.boardTag.rogueShooting && (int)z.theZombieType != (int)ZombieType.TrainingDummy)
 				{
 					InGameText.Instance?.ShowText("无法在诸神模式中移动僵尸", 3f, -400f);
 					continue;
@@ -1618,7 +1618,7 @@ public partial class Mouse : MonoBehaviour
 			return;
 		}
 		var plant = PlantUnderTool();
-		if (plant != null && plant.thePlantType != 255)
+		if (plant != null && plant.thePlantType != (int)MixData.PlantType.BigWallNut)
 		{
 			thePlantOnGlove = plant.gameObject;
 			thePlantTypeOnMouse = plant.thePlantType;

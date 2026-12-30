@@ -7,14 +7,14 @@ public class PotatoSquashBody : Plant
         base.FixedUpdate();
         if (board == null || GameAPP.theGameStatus != 0 || !this.IsPlantActive() || this.GetPlantStatus() != PlantStatus.Default) return;
         foreach (Plant plant in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
-            if (plant != null && plant.thePlantType == 1354) return;
+            if (plant != null && plant.thePlantType == (int)MixData.PlantType.PotatoSquash) return;
 
         foreach (var hit in Physics2D.OverlapCircleAll(shadow.transform.position, 2f, zombieLayer))
         {
             if (!BulletHitFilter.TryResolveZombie(hit, out var target) || target.isMindControlled ||
                 target.theZombieRow != thePlantRow || !Lawnf.InPcLandStatus(target.theStatus)) continue;
             this.SetPlantStatus(PlantStatus.Potato_waiting);
-            board.createPlant.SetPlant(thePlantColumn, thePlantRow, 1354, isFreeSet: true);
+            board.createPlant.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.PotatoSquash, isFreeSet: true);
             this.SetAttributeCountdown(15f);
             anim.SetTrigger("unrise");
             return;

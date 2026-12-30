@@ -27,7 +27,7 @@ public class JalaMine : ContactMine
             foreach (int column in new[] { thePlantColumn + distance, thePlantColumn - distance })
             {
                 if (remaining == 0 || column < 0 || column >= columns) continue;
-                var unit = board.createPlant.SetPlant(column, thePlantRow, 4, isFreeSet: true);
+                var unit = board.createPlant.SetPlant(column, thePlantRow, (int)MixData.PlantType.PotatoMine, isFreeSet: true);
                 if (unit == null || !unit.TryGetComponent<PotatoMine>(out var mine)) continue;
                 mine.attributeCountdown = 5f;
                 remaining--;

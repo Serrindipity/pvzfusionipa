@@ -27,7 +27,7 @@ public class HypnoNut : WallNut
             _spawnTimer = 45f;
             if (board.createZombie != null)
             {
-                board.createZombie.SetZombieWithMindControl(thePlantColumn, thePlantRow, 105, shadow != null ? shadow.transform.position.x : transform.position.x, true);
+                board.createZombie.SetZombieWithMindControl(thePlantColumn, thePlantRow, (int)ZombieType.RandomZombie, shadow != null ? shadow.transform.position.x : transform.position.x, true);
                 GameAPP.PlaySound(63, 0.5f);
             }
         }
@@ -62,7 +62,7 @@ public class HypnoNut : WallNut
         if (board == null || CreateZombie.Instance == null) return;
         if (board.GetBoxType(thePlantColumn, thePlantRow) == BoxType.Water) return;
         Vector3 pos = shadow != null ? shadow.transform.position : transform.position;
-        CreateZombie.Instance.SetZombieWithMindControl(0, thePlantRow, 0, pos.x);
+        CreateZombie.Instance.SetZombieWithMindControl(0, thePlantRow, (int)ZombieType.NormalZombie, pos.x);
         attributeCountdown = 25f;
         if (AdvantureData.Instance != null && AdvantureData.Instance.GetResult(AdvantureLevel.Night3, MissionResult.First))
             attributeCountdown = 18f;
@@ -77,7 +77,7 @@ public class HypnoNut : WallNut
         {
             z.SetMindControl();
             if (Random.Range(0, 3) == 0)
-                CreateZombie.Instance.SetZombieWithMindControl(0, thePlantRow, 0, transform.position.x);
+                CreateZombie.Instance.SetZombieWithMindControl(0, thePlantRow, (int)ZombieType.NormalZombie, transform.position.x);
         }
     }
 }

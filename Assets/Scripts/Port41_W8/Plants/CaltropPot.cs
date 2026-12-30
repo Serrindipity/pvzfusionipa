@@ -35,7 +35,7 @@ public class CaltropPot : Pot
     private bool HasProtectingNut()
     {
         foreach (Plant plant in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
-            if (plant != null && plant.thePlantType == 931) return true;
+            if (plant != null && plant.thePlantType == (int)MixData.PlantType.ObsidianWallNut) return true;
         return false;
     }
 

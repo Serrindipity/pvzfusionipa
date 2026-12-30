@@ -461,20 +461,20 @@ public partial class Zombie
 
         switch (theZombieType)
         {
-            case 14:
-            case 16:
-            case 18:
-            case 44:
-            case 46:
-            case 200:
-            case 201:
-            case 222:
-            case 237:
-            case 310:
-            case 311:
-            case 312:
-            case 313:
-            case 314:
+            case (int)ZombieType.SubmarineZombie:
+            case (int)ZombieType.DriverZombie:
+            case (int)ZombieType.SuperDriver:
+            case (int)ZombieType.ZombieBoss:
+            case (int)ZombieType.ZombieBoss2:
+            case (int)ZombieType.SuperSubmarine:
+            case (int)ZombieType.JacksonDriver:
+            case (int)ZombieType.UltimateJacksonDriver:
+            case (int)ZombieType.CherrySubmarine:
+            case (int)ZombieType.Submarine_a:
+            case (int)ZombieType.Submarine_b:
+            case (int)ZombieType.Submarine_b2:
+            case (int)ZombieType.Submarine_c:
+            case (int)ZombieType.Submarine_c2:
                 return;
         }
         switch (theStatus)
@@ -853,7 +853,7 @@ public partial class Zombie
     {
         if (plant == null || plant.thePlantHealth <= 0) return false;
         plant.TakeDamage(theAttackDamage, 0);
-        if (plant.thePlantType == 8 || plant.thePlantType == 1020) EatGarlic(plant, 1f, true);
+        if (plant.thePlantType == (int)MixData.PlantType.HypnoShroom || plant.thePlantType == (int)MixData.PlantType.IronPea) EatGarlic(plant, 1f, true);
         return true;
     }
 

@@ -5,7 +5,7 @@ public class IceTorch : TorchWood
     private void OnTriggerEnter2D(Collider2D hit)
     {
         if (board == null || !JalaTorch.TryGetBullet(hit, this, out var shot)
-            || Lawnf.Get1x1Plants(thePlantColumn, thePlantRow).Exists(p => p.thePlantType == 1288)) return;
+            || Lawnf.Get1x1Plants(thePlantColumn, thePlantRow).Exists(p => p.thePlantType == (int)MixData.PlantType.TorchPumpkin)) return;
         int incoming = JalaTorch.TorchBulletType(shot);
         int output = incoming switch { 0 => 15, 15 => 97, 25 or 26 or 27 => 0, 134 => 135, 136 => 138, _ => -1 };
         if (output < 0) return;

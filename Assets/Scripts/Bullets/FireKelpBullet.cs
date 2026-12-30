@@ -68,7 +68,7 @@ public class FireKelpBullet : Bullet
 		{
 			return false;
 		}
-		if (zombie.theZombieType == 14)
+		if (zombie.theZombieType == (int)ZombieType.SubmarineZombie)
 		{
 			return false;
 		}

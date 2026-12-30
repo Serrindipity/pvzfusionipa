@@ -18,7 +18,7 @@ namespace PlaceRule
             for (int i = 0; i < pumpkins.Count; i++)
             {
                 Plant p = pumpkins[i];
-                if (p != null && p.thePlantType == 1169) // BigPumpkin
+                if (p != null && p.thePlantType == (int)MixData.PlantType.BigPumpkin) // BigPumpkin
                 {
                     return false;
                 }

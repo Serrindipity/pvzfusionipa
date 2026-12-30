@@ -245,7 +245,7 @@ public class InGameUIMgr : MonoBehaviour
 		GameAPP.lastCards.Clear();
 		if (cardOnBank == null) return;
 		foreach (var packet in cardOnBank)
-			if (packet != null && packet.TryGetComponent<CardUI>(out var card) && card.theSeedType != 256)
+			if (packet != null && packet.TryGetComponent<CardUI>(out var card) && card.theSeedType != (int)MixData.PlantType.Present)
 				GameAPP.lastCards.Add(new GameAPP.LastCards { theSeedType = card.theSeedType, isExtra = card.isExtra });
 	}
 
@@ -641,7 +641,7 @@ public class InGameUIMgr : MonoBehaviour
 		if (packetTemplate != null) return packetTemplate;
 		foreach (var packet in GetComponentsInChildren<CardUI>(true))
 		{
-			if (!(packet is SpecialCard) && packet.theSeedType == 0 && !packet.isExtra)
+			if (!(packet is SpecialCard) && packet.theSeedType == (int)MixData.PlantType.Peashooter && !packet.isExtra)
 			{
 				packetTemplate = packet;
 				return packetTemplate;

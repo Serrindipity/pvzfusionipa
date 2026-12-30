@@ -57,7 +57,7 @@ namespace GameLevel.RogueShooting
         }
         private void OnZombieTakeDamage(DamageInfo damageInfo)
         {
-            if ((int)damageInfo.thePlantType != 1047) return;
+            if ((int)damageInfo.thePlantType != (int)MixData.PlantType.ThreeSquash) return;
             if (damageInfo.zombie != null && damageInfo.zombie.theStatus != 1)
             {
                 int extra = Lawnf.ToInt(Lawnf.MultiplyPercent(damageInfo.damage, 30f));

@@ -14,7 +14,7 @@ public class Shooter : Attacker
 
     protected override void Update()
     {
-        if (CanWork && (!board.isScaredyDream || thePlantType == 9))
+        if (CanWork && (!board.isScaredyDream || thePlantType == (int)MixData.PlantType.ScaredyShroom))
         {
             thePlantAttackCountDown -= Time.deltaTime * (EvolutionModeDirector.OdysseyAttackMultiplier - 1f);
             PlantShootUpdate();
@@ -24,7 +24,7 @@ public class Shooter : Attacker
 
     protected override bool Shootable()
     {
-        return SearchZombie() != null || (board.isScaredyDream && thePlantType == 9);
+        return SearchZombie() != null || (board.isScaredyDream && thePlantType == (int)MixData.PlantType.ScaredyShroom);
     }
 
     protected override void PlantShootUpdate()

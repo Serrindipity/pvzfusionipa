@@ -233,7 +233,7 @@ namespace AutoChess
             if (board != null && (currentRound == 9 || currentRound == 15))
             {
                 for (int column = 0; column < board.columnNum; column++)
-                    board.createPlant?.SetPlant(column, 1, 239, isFreeSet: true);
+                    board.createPlant?.SetPlant(column, 1, (int)MixData.PlantType.Gravebuster, isFreeSet: true);
             }
             EconomyManager.Instance?.BeginRound(currentRound);
             ShopManager.Instance?.OnRoundStart();

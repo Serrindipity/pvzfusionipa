@@ -25,7 +25,7 @@ namespace GameLevel.RogueShooting
                 return;
             }
 
-            if (plant.thePlantType == 1129)
+            if (plant.thePlantType == (int)MixData.PlantType.MachineNut)
             {
                 plant.thePlantMaxHealth *= 8;
                 plant.thePlantHealth *= 8;

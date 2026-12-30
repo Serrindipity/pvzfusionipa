@@ -10,7 +10,7 @@ public class IceExplodeEvent : MonoBehaviour
 			if (gameObject != null)
 			{
 				Plant component = gameObject.GetComponent<Plant>();
-				if (component.thePlantType == 1039)
+				if (component.thePlantType == (int)MixData.PlantType.TallIceNut)
 				{
 					component.Recover(1000);
 				}

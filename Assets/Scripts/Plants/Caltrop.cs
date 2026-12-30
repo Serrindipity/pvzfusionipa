@@ -48,7 +48,7 @@ public class Caltrop : Attacker
 		var z = collider.GetComponentInParent<Zombie>();
 		if (z == null || z.theZombieRow != thePlantRow || z.isMindControlled || z.theStatus == 1)
 			return null;
-		return z is DriverZombie || z.theZombieType == 201 || TypeMgr.IsVehicleZombie(z) ? z : null;
+		return z is DriverZombie || z.theZombieType == (int)ZombieType.JacksonDriver || TypeMgr.IsVehicleZombie(z) ? z : null;
 	}
 
 	protected virtual void KillCar()

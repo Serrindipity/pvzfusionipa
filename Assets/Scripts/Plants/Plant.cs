@@ -703,7 +703,7 @@ public partial class Plant : MonoBehaviour
 		if (thePlantAttackCountDown < 0f)
 		{
 			thePlantAttackCountDown = thePlantAttackInterval * Random.Range(0.95f, 1.05f);
-			if (SearchZombie() != null || (board.isScaredyDream && thePlantType == 9))
+			if (SearchZombie() != null || (board.isScaredyDream && thePlantType == (int)MixData.PlantType.ScaredyShroom))
 			{
 				if (this is Shooter shooter && UnitVisualEffectBridge.GetOrAdd(gameObject).TryPlaySpineAttack())
 					shooter.AnimShoot();
@@ -761,39 +761,39 @@ public partial class Plant : MonoBehaviour
 			return;
 		}
 		isCrashed = true;
-		if (TypeMgr.IsPotatoMine(thePlantType) && isAshy && thePlantType != 1015 && thePlantType != 1010)
+		if (TypeMgr.IsPotatoMine(thePlantType) && isAshy && thePlantType != (int)MixData.PlantType.PotatoChomper && thePlantType != (int)MixData.PlantType.PotatoNut)
 		{
 			return;
 		}
 		switch (thePlantType)
 		{
-		case 2:
+		case (int)MixData.PlantType.CherryBomb:
 			GetComponent<CherryBomb>().Bomb();
 			break;
-		case 1002:
+		case (int)MixData.PlantType.SunBomb:
 			GetComponent<SunBomb>().Bomb();
 			break;
-		case 10:
+		case (int)MixData.PlantType.IceShroom:
 			board.CreateFreeze(shadow.transform.position);
 			Die();
 			break;
-		case 11:
+		case (int)MixData.PlantType.DoomShroom:
 			GetComponent<DoomShroom>().AnimExplode();
 			Die();
 			break;
-		case 1040:
+		case (int)MixData.PlantType.IceDoom:
 			GetComponent<IceDoom>().AnimExplode();
 			Die();
 			break;
-		case 16:
+		case (int)MixData.PlantType.Jalapeno:
 			GetComponent<Jalapeno>().AnimExplode();
 			break;
-		case 906:
-		case 1060:
-		case 1074:
-		case 1075:
-		case 1487:
-			if (currentCrashAttacker != null && (currentCrashAttacker.theZombieType == 44 || currentCrashAttacker.theZombieType == 46))
+		case (int)MixData.PlantType.ObsidianSpike:
+		case (int)MixData.PlantType.SpikeRock:
+		case (int)MixData.PlantType.IceSpikeRock:
+		case (int)MixData.PlantType.FireSpikeRock:
+		case (int)MixData.PlantType.BigSpikeRock:
+			if (currentCrashAttacker != null && (currentCrashAttacker.theZombieType == (int)ZombieType.ZombieBoss || currentCrashAttacker.theZombieType == (int)ZombieType.ZombieBoss2))
 			{
 				break;
 			}
@@ -803,21 +803,21 @@ public partial class Plant : MonoBehaviour
 				Die();
 			}
 			return;
-		case 13:
-		case 15:
-		case 17:
-		case 1049:
-		case 1050:
-		case 1051:
-		case 1054:
-		case 1057:
-		case 1066:
+		case (int)MixData.PlantType.Squash:
+		case (int)MixData.PlantType.Tanglekelp:
+		case (int)MixData.PlantType.Caltrop:
+		case (int)MixData.PlantType.Jalakelp:
+		case (int)MixData.PlantType.Squashkelp:
+		case (int)MixData.PlantType.Threekelp:
+		case (int)MixData.PlantType.JalaSquash:
+		case (int)MixData.PlantType.FireSquash:
+		case (int)MixData.PlantType.SuperKelp:
 			return;
-		case 1003:
-		case 1010:
-		case 1015:
-		case 1052:
-		case 1053:
+		case (int)MixData.PlantType.CherryNut:
+		case (int)MixData.PlantType.PotatoNut:
+		case (int)MixData.PlantType.PotatoChomper:
+		case (int)MixData.PlantType.SuperTorch:
+		case (int)MixData.PlantType.JalaTorch:
 			Die();
 			break;
 		}
@@ -886,7 +886,7 @@ public partial class Plant : MonoBehaviour
 		{
 			return false;
 		}
-		if (thePlantType == 1004)
+		if (thePlantType == (int)MixData.PlantType.PeaNut)
 		{
 			return true;
 		}

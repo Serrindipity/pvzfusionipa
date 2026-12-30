@@ -22,7 +22,7 @@ public class UltimatePoisonFume : Shooter
         foreach (Zombie zombie in Lawnf.GetAllZombies(board))
         {
             if (zombie != null && !zombie.IsAwaitingVisibleEntrance && zombie.theStatus != 1
-                && zombie.theStatus != 21 && (zombie.theZombieType == 44 || zombie.theZombieType == 46))
+                && zombie.theStatus != 21 && (zombie.theZombieType == (int)ZombieType.ZombieBoss || zombie.theZombieType == (int)ZombieType.ZombieBoss2))
                 return zombie;
         }
         return null;

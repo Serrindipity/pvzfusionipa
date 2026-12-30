@@ -77,7 +77,7 @@ namespace GameLevel.RogueShooting
             }
             private static void OnPlantShoot(object obj)
             {
-                if (obj is Plant p && p.thePlantType == 908 && CreateBullet.Instance != null)
+                if (obj is Plant p && p.thePlantType == (int)MixData.PlantType.SnowGatlingPuff && CreateBullet.Instance != null)
                 {
                     var pos = p.transform.position + new Vector3(0.5f, -0.2f, 0f);
                     var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, p.thePlantRow, (int)BulletType.Bullet_nut, BulletMoveWay.MoveRight);

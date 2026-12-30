@@ -47,7 +47,7 @@ public class DrownZombie : Zombie
         if (theStatus != ArmedStatus || !CanThrow) return;
         ChangeStatus(0);
         Shoot(4);
-        if (theZombieType != 218 && Lawnf.TravelDebuff(TravelDebuff.三叉戟散射))
+        if (theZombieType != (int)ZombieType.UltimateFootballDrown && Lawnf.TravelDebuff(TravelDebuff.三叉戟散射))
         {
             Shoot(3);
             Shoot(5);
@@ -175,7 +175,7 @@ public class DrownZombie : Zombie
             int mode = Random.Range(0, 3);
             if (mode < 2) return GetHealthTarget(targets, mode == 0);
         }
-        return targets.Find(plant => plant.thePlantType is 1148 or 916) ?? targets[0];
+        return targets.Find(plant => plant.thePlantType is (int)MixData.PlantType.SuperUmbrella or (int)MixData.PlantType.EmeraldUmbrella) ?? targets[0];
     }
 
     private static Plant GetHealthTarget(List<Plant> plants, bool highest)
@@ -265,12 +265,12 @@ internal sealed class DrownTrident : DrownProjectile
         int hitDamage = damage + Mathf.Max(60, (int)(plant.thePlantHealth * 0.2d));
         foreach (var zombie in Lawnf.GetAllZombies(owner))
         {
-            if (zombie.theZombieType != 218 || zombie.theStatus == 1 || zombie.isMindControlled) continue;
+            if (zombie.theZombieType != (int)ZombieType.UltimateFootballDrown || zombie.theStatus == 1 || zombie.isMindControlled) continue;
             hitDamage *= 3;
             break;
         }
         if (owner.ActiveBigDrownProjectiles > 0) hitDamage *= 3;
-        if (plant.thePlantType is 916 or 923) hitDamage /= 4;
+        if (plant.thePlantType is (int)MixData.PlantType.EmeraldUmbrella or (int)MixData.PlantType.RedEmeraldUmbrella) hitDamage /= 4;
         if (Lawnf.EveBalaced()) hitDamage = 20;
         plant.TakeDamage(hitDamage);
         plant.FlashOnce();

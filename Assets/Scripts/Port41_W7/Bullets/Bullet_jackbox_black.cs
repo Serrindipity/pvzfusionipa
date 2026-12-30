@@ -77,7 +77,7 @@ public class Bullet_jackbox_black : Bullet
         if (target != null && owner != null && isZombieBullet && CreateZombie.Instance != null
             && Lawnf.TravelDebuff(TravelDebuff.血肉戏法))
         {
-            GameObject replacement = CreateZombie.Instance.SpawnCombatZombie(row, 253, position.x, false);
+            GameObject replacement = CreateZombie.Instance.SpawnCombatZombie(row, (int)ZombieType.BlackJackboxZombie, position.x, false);
             if (replacement != null && replacement.TryGetComponent<Zombie>(out var spawned))
                 owner.SetHealthInTravel(spawned);
         }

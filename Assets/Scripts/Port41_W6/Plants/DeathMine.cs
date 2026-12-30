@@ -17,7 +17,7 @@ public class DeathMine : PotatoMine
         board.boardAction.CreateFireLine(thePlantRow, damage: attackDamage, fromType: thePlantType);
         var plants = Lawnf.Get3x3Plants(thePlantColumn, thePlantRow);
         plants.RemoveAll(p => p == null || p.isFly || p.isPot || p.isLily || TypeMgr.DoubleBoxPlants(p.thePlantType)
-            || p.thePlantType is 254 or 956 or 983);
+            || p.thePlantType is (int)MixData.PlantType.EndoFlame or (int)MixData.PlantType.DeathChomper or (int)MixData.PlantType.DeathMine);
         DeathChomper.KillPlants(plants);
         SetVo(this, (transform.Find("Shoot") ?? shadow.transform).position);
     }

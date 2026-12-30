@@ -68,7 +68,7 @@ namespace GameLevel
             {
                 if (card == null) continue;
                 card.fullCD = card.CD = 7.5f;
-                if (card.theSeedType == 220) card.theSeedCost = 999999;
+                if (card.theSeedType == (int)MixData.PlantType.GoldScaryPot) card.theSeedCost = 999999;
             }
         }
     }

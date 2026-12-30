@@ -18,7 +18,7 @@ public class TorchPumpkin : Pumpkin
         int columns = board.SceneLayout?.Columns ?? board.columnNum;
         for (int c = thePlantColumn + 1; c < columns; c++)
         {
-            var unit = board.createPlant.SetPlant(c, thePlantRow, 1289, isFreeSet: true);
+            var unit = board.createPlant.SetPlant(c, thePlantRow, (int)MixData.PlantType.TorchFirePumpkin, isFreeSet: true);
             if (unit == null) continue;
             fireTimes = 0;
             ParticleManager.Instance?.SetParticle(ParticleType.RandomCloud, unit.transform.position + Vector3.up * .5f, thePlantRow);

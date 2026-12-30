@@ -79,7 +79,7 @@ public class UltimatePaperZombie : Zombie
     }
     public virtual void Revive()
     {
-        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, theZombieRow, 235, transform.position.x, false);
+        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, theZombieRow, (int)ZombieType.ImpKing, transform.position.x, false);
     }
     public virtual void TurnZombie(Zombie zombie, ZombieType target)
     {

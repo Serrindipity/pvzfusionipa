@@ -14,7 +14,7 @@ public class Marigold : Plant
         thePlantProduceCountDown = thePlantProduceInterval + Random.Range(-2f, 2f);
         StartCoroutine(SunBright());
         Invoke(nameof(Produce), .5f);
-        if (thePlantType == 1140) Invoke(nameof(Produce), .5f);
+        if (thePlantType == (int)MixData.PlantType.TwinMarigold) Invoke(nameof(Produce), .5f);
     }
 
     private IEnumerator SunBright()

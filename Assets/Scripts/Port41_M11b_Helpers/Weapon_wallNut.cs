@@ -10,7 +10,7 @@ public class Weapon_wallNut : PlayerWeapon
         LoonManager.GetLoon(Board.Instance, col, row, (MixData.PlantType)931);
         if (CreatePlant.Instance != null)
         {
-            GameObject spawned = CreatePlant.Instance.SetPlant(col, row, 3, null, default, isFreeSet: true);
+            GameObject spawned = CreatePlant.Instance.SetPlant(col, row, (int)MixData.PlantType.WallNut, null, default, isFreeSet: true);
             if (spawned != null && spawned.TryGetComponent<Plant>(out var p))
             {
                 p.thePlantMaxHealth = Mathf.Max(p.thePlantMaxHealth, AttackDamage * 40);

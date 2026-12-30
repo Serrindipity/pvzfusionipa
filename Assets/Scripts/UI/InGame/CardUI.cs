@@ -252,19 +252,19 @@ public partial class CardUI : MonoBehaviour, IPointerClickHandler, IPointerUpHan
 			if (adventure.CheckTalent((TalentType)26)) fullCD *= 0.8f;
 			switch (theSeedType)
 			{
-			case 1: if (AdvantureData.GetResult(13, 1)) theSeedCost -= 5; break;
-			case 12: if (AdvantureData.GetResult(25, 2)) theSeedCost = 0; break;
-			case 27: if (AdvantureData.GetResult(50, 2)) theSeedCost = 0; break;
-			case 35: if (AdvantureData.GetResult(61, 2)) theSeedCost = 0; break;
-			case 36: if (AdvantureData.GetResult(62, 1)) theSeedCost -= 50; break;
-			case 38: if (AdvantureData.GetResult(65, 1)) theSeedCost -= 50; break;
-			case 20:
+			case (int)MixData.PlantType.SunFlower: if (AdvantureData.GetResult(13, 1)) theSeedCost -= 5; break;
+			case (int)MixData.PlantType.LilyPad: if (AdvantureData.GetResult(25, 2)) theSeedCost = 0; break;
+			case (int)MixData.PlantType.Pot: if (AdvantureData.GetResult(50, 2)) theSeedCost = 0; break;
+			case (int)MixData.PlantType.PineFurnace: if (AdvantureData.GetResult(61, 2)) theSeedCost = 0; break;
+			case (int)MixData.PlantType.SpruceShooter: if (AdvantureData.GetResult(62, 1)) theSeedCost -= 50; break;
+			case (int)MixData.PlantType.WaterAloes: if (AdvantureData.GetResult(65, 1)) theSeedCost -= 50; break;
+			case (int)MixData.PlantType.Plantern:
 				if (AdvantureData.GetResult(38, 1)) { theSeedCost -= 10; fullCD *= 0.7f; }
 				break;
-			case 14: if (AdvantureData.GetResult(27, 2)) theSeedCost -= 75; break;
-			case 6: if (AdvantureData.GetResult(13, 2)) fullCD *= 0.8f; break;
-			case 11: if (AdvantureData.GetResult(18, 2)) fullCD *= 0.9f; break;
-			case 15: if (AdvantureData.GetResult(28, 2)) fullCD *= 0.8f; break;
+			case (int)MixData.PlantType.ThreePeater: if (AdvantureData.GetResult(27, 2)) theSeedCost -= 75; break;
+			case (int)MixData.PlantType.SmallPuff: if (AdvantureData.GetResult(13, 2)) fullCD *= 0.8f; break;
+			case (int)MixData.PlantType.DoomShroom: if (AdvantureData.GetResult(18, 2)) fullCD *= 0.9f; break;
+			case (int)MixData.PlantType.Tanglekelp: if (AdvantureData.GetResult(28, 2)) fullCD *= 0.8f; break;
 			}
 			theSeedCost = baseCost > 0 ? Mathf.Max(0, theSeedCost) : baseCost;
 		}

@@ -135,7 +135,7 @@ public class LoonNut : MonoBehaviour, IDamageMaker
                 }
                 GameAPP.PlaySound(Random.Range(72, 74));
                 if (hitNumber == 4)
-                    CreatePlant.Instance?.SetPlant(zombie.GetColumn(), currentRow, 13, isFreeSet: true);
+                    CreatePlant.Instance?.SetPlant(zombie.GetColumn(), currentRow, (int)MixData.PlantType.Squash, isFreeSet: true);
                 return;
             case MixData.PlantType.NutChomper when hitNumber == 2:
                 GameAPP.PlaySound(49);

@@ -96,74 +96,74 @@ public class AlmanacCard : MonoBehaviour
 				return true;
 			}
 			return false;
-		case 0:
-		case 1:
+		case (int)MixData.PlantType.Peashooter:
+		case (int)MixData.PlantType.SunFlower:
 			num = 0;
 			break;
-		case 2:
+		case (int)MixData.PlantType.CherryBomb:
 			num = 1;
 			break;
-		case 3:
+		case (int)MixData.PlantType.WallNut:
 			num = 2;
 			break;
-		case 4:
+		case (int)MixData.PlantType.PotatoMine:
 			num = 4;
 			break;
-		case 5:
+		case (int)MixData.PlantType.Chomper:
 			num = 5;
 			break;
-		case 6:
+		case (int)MixData.PlantType.SmallPuff:
 			num = 6;
 			break;
-		case 7:
+		case (int)MixData.PlantType.FumeShroom:
 			num = 9;
 			break;
-		case 8:
+		case (int)MixData.PlantType.HypnoShroom:
 			num = 10;
 			break;
-		case 9:
+		case (int)MixData.PlantType.ScaredyShroom:
 			num = 11;
 			break;
-		case 10:
+		case (int)MixData.PlantType.IceShroom:
 			num = 13;
 			break;
-		case 11:
+		case (int)MixData.PlantType.DoomShroom:
 			num = 14;
 			break;
-		case 12:
+		case (int)MixData.PlantType.LilyPad:
 			num = 15;
 			break;
-		case 13:
+		case (int)MixData.PlantType.Squash:
 			num = 18;
 			break;
-		case 14:
+		case (int)MixData.PlantType.ThreePeater:
 			num = 19;
 			break;
-		case 15:
+		case (int)MixData.PlantType.Tanglekelp:
 			num = 20;
 			break;
-		case 16:
+		case (int)MixData.PlantType.Jalapeno:
 			num = 21;
 			break;
-		case 17:
+		case (int)MixData.PlantType.Caltrop:
 			num = 22;
 			break;
-		case 18:
+		case (int)MixData.PlantType.TorchWood:
 			num = 23;
 			break;
-		case 19:
+		case (int)MixData.PlantType.SeaShroom:
 			num = 24;
 			break;
-		case 20:
+		case (int)MixData.PlantType.Plantern:
 			num = 8;
 			break;
-		case 21:
+		case (int)MixData.PlantType.Cactus:
 			num = 17;
 			break;
-		case 22:
+		case (int)MixData.PlantType.Blover:
 			num = 25;
 			break;
-		case 23:
+		case (int)MixData.PlantType.StarFruit:
 			num = 26;
 			break;
 		default:

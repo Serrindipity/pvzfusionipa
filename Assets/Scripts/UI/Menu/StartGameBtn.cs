@@ -64,7 +64,7 @@ public class StartGameBtn : MonoBehaviour
 		{
 			if (gameObject != null && gameObject.TryGetComponent<CardUI>(out var component))
 			{
-				if (component.theSeedType != 256)
+				if (component.theSeedType != (int)MixData.PlantType.Present)
 				{
 					GameAPP.LastCards lastCards = default(GameAPP.LastCards);
 					lastCards.theSeedType = component.theSeedType;

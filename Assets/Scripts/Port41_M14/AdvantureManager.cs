@@ -101,7 +101,7 @@ public class AdvantureManager : MonoBehaviour
             if (data.GetResult(AdvantureLevel.Roof1, MissionResult.Second) && board != null)
             {
                 for (int r = 0; r < board.roadNum; r++)
-                    CreatePlant.Instance?.SetPlant(3, r, 1184, null, default, true);
+                    CreatePlant.Instance?.SetPlant(3, r, (int)MixData.PlantType.SunPot, null, default, true);
             }
         }
         if (data != null && data.GetResult(AdvantureLevel.Day2, MissionResult.First) && board != null)
@@ -214,7 +214,7 @@ public class AdvantureManager : MonoBehaviour
         if (data.GetResult(AdvantureLevel.NightPool5, MissionResult.Second))
         {
             var upgrades = ElementUpgrade.GetPossibleUpgradeTypes((PlantType)23, true);
-            if (plant.thePlantType == 23 || (upgrades != null && upgrades.Contains((PlantType)plant.thePlantType)))
+            if (plant.thePlantType == (int)MixData.PlantType.StarFruit || (upgrades != null && upgrades.Contains((PlantType)plant.thePlantType)))
                 mult += 0.2f;
         }
 

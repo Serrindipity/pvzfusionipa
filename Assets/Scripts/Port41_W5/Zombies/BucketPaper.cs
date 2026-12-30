@@ -26,7 +26,7 @@ public class BucketPaper : PaperZombie
         if (theStatus != 1 && Board.Instance != null) theButterCountDown = Mathf.Max(0f, theButterCountDown);
         foreach (var z in Lawnf.GetZombiesByRow(theZombieRow))
         {
-            if (z != null && z.theStatus != 1 && (z is PaperZombie || z.theZombieType == 104 || z.theZombieType == 223))
+            if (z != null && z.theStatus != 1 && (z is PaperZombie || z.theZombieType == (int)ZombieType.CherryPaperZombie || z.theZombieType == (int)ZombieType.UltimatePaperZombie))
                 z.ModifyArmor(ArmorBonus.BucketPaper, value);
         }
     }

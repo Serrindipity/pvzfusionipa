@@ -49,7 +49,7 @@ public class StarBlover : Blover
     protected bool HasStarPumpkin()
     {
         foreach (Plant plant in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
-            if (plant != null && plant.thePlantType == 1089) return true;
+            if (plant != null && plant.thePlantType == (int)MixData.PlantType.StarPumpkin) return true;
         return false;
     }
 

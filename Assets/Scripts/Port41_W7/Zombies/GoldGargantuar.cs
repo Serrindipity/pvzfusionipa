@@ -34,7 +34,7 @@ public class GoldGargantuar : Gargantuar
     public virtual void AnimRise()
     {
         if (CreateZombie.Instance != null && Board.Instance != null)
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 233, transform.position.x - 0.8f, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.ArmedGargantuar, transform.position.x - 0.8f, isMindControlled);
         if (ParticleManager.Instance != null) ParticleManager.Instance.SetParticle(11, transform.position, theZombieRow);
     }
     public virtual IEnumerator Bigger()

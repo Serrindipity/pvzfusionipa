@@ -31,6 +31,6 @@ public class BloverMine : Plant
     }
     public virtual void OnPlantDeath()
     {
-        if (board != null && board.createPlant != null) board.createPlant.SetPlant(Mathf.Clamp(thePlantColumn + 1, 0, 8), thePlantRow, 0, isFreeSet: true);
+        if (board != null && board.createPlant != null) board.createPlant.SetPlant(Mathf.Clamp(thePlantColumn + 1, 0, 8), thePlantRow, (int)MixData.PlantType.Peashooter, isFreeSet: true);
     }
 }

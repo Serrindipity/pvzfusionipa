@@ -226,7 +226,7 @@ public partial class Board
 
     public void SetHealthInTravel(Zombie z)
     {
-        if (z == null || z.isMindControlled || z.travelHealthApplied || z.theZombieType == 44 || z.theZombieType == 46)
+        if (z == null || z.isMindControlled || z.travelHealthApplied || z.theZombieType == (int)ZombieType.ZombieBoss || z.theZombieType == (int)ZombieType.ZombieBoss2)
             return;
         z.travelHealthApplied = true;
         float perRound = Lawnf.TravelDebuff(1004) ? 0.3f : 0.2f;
@@ -276,7 +276,7 @@ public partial class Board
         }
         if (CreateZombie.Instance != null)
         {
-            var go = CreateZombie.Instance.SetZombie(0, leader.theZombieRow, 212, leader.transform.position.x, false);
+            var go = CreateZombie.Instance.SetZombie(0, leader.theZombieRow, (int)ZombieType.UltimateGargantuar, leader.transform.position.x, false);
             if (go != null && go.TryGetComponent<Zombie>(out var spawned))
                 ApplyGoldCurseReward(spawned, 2000);
         }

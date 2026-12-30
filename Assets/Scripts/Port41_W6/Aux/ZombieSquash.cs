@@ -140,7 +140,7 @@ public class ZombieSquash : MonoBehaviour, IDamageMaker
             {
                 if (plant == null || plant.thePlantHealth <= 0) continue;
                 plantsHit++;
-                if (TypeMgr.UncrashablePlant(plant) || plant.thePlantType == 931)
+                if (TypeMgr.UncrashablePlant(plant) || plant.thePlantType == (int)MixData.PlantType.ObsidianWallNut)
                 {
                     plant.FlashOnce();
                     plant.TakeDamage(500);

@@ -177,7 +177,7 @@ public class Magnetshroom : Plant
         if (this == null) return;
         if (targetItem != null)
         {
-            if (thePlantType != 1102 && targetItem.TryGetComponent<Bucket>(out var bucket))
+            if (thePlantType != (int)MixData.PlantType.MagnetBlover && targetItem.TryGetComponent<Bucket>(out var bucket))
                 bucket.DropFromMagnet();
             else
                 Destroy(targetItem);

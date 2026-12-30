@@ -415,7 +415,7 @@ private void OnGameStart()
                 {
                     if (CreateZombie.Instance == null) return;
                     float x = Lawnf.GetBoxXFromColumn(6);
-                    CreateZombie.Instance.SetZombieWithMindControl(0, row, 0, x, true);
+                    CreateZombie.Instance.SetZombieWithMindControl(0, row, (int)ZombieType.NormalZombie, x, true);
                 }));
             }
             if (newEveData.CheckBuff(EveBuff.魅惑支援II, row))

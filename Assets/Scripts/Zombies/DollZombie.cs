@@ -13,13 +13,13 @@ public class DollZombie : ConeZombie
 	{
 		switch (theZombieType)
 		{
-		case 21:
+		case (int)ZombieType.DollDiamond:
 			DiamondSpirte();
 			break;
-		case 22:
+		case (int)ZombieType.DollGold:
 			GoldSpirte();
 			break;
-		case 23:
+		case (int)ZombieType.DollSilver:
 			SilverSpirte();
 			break;
 		}
@@ -74,9 +74,9 @@ public class DollZombie : ConeZombie
 
 		int type = theZombieType switch
 		{
-			21 => 22,
-			22 => 23,
-			23 => 2,
+			(int)ZombieType.DollDiamond => 22,
+			(int)ZombieType.DollGold => 23,
+			(int)ZombieType.DollSilver => 2,
 			_ => theZombieType
 		};
 		Vector3 position = shadow.transform.position;

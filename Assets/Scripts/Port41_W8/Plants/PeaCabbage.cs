@@ -96,7 +96,7 @@ public class PeaCabbage : PeaMelon
         Plant target = receiver != null ? receiver : FindReceiver();
         if (CanReceiveLauncher(target) && board != null && board.createPlant != null)
         {
-            board.createPlant.SetPlant(target.thePlantColumn, target.thePlantRow, 1499, isFreeSet: true);
+            board.createPlant.SetPlant(target.thePlantColumn, target.thePlantRow, (int)MixData.PlantType.PeaCabbage, isFreeSet: true);
             ParticleManager.Instance?.SetParticle(11, target.transform.position, Mathf.Clamp(target.thePlantRow, 0, 11));
         }
     }

@@ -97,7 +97,7 @@ public partial class Board : MonoBehaviour
             var plantsHere = Lawnf.Get1x1Plants(col, row);
             if (plantsHere.Count == 0 && createPlant.CheckBox(col, row, 256))
             {
-                var spawned = createPlant.SetPlant(col, row, 256);
+                var spawned = createPlant.SetPlant(col, row, (int)MixData.PlantType.Present);
                 if (spawned != null) break;
             }
         }
@@ -330,7 +330,7 @@ public partial class Board : MonoBehaviour
         int col = Random.Range(2, 6);
         int row = Random.Range(0, Mathf.Max(5, roadNum));
         if (FreezedPlant.InitFreezedPlant(col, row, 0) == null && createPlant != null)
-            createPlant.SetPlant(col, row, 0);
+            createPlant.SetPlant(col, row, (int)MixData.PlantType.Peashooter);
     }
 
     private void SetGrave()

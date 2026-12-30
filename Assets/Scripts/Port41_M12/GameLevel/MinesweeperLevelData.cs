@@ -39,7 +39,7 @@ namespace GameLevel
         public override bool ClickCard(CardUI card)
         {
             if (card == null) return false;
-            return card.theSeedType != 20 && card.theSeedType != 241 && card.theSeedType != 1244;
+            return card.theSeedType != (int)MixData.PlantType.Plantern && card.theSeedType != (int)MixData.PlantType.IceBean && card.theSeedType != (int)MixData.PlantType.CherryBlover;
         }
 
         public override void OnBoardAwake(Board board)

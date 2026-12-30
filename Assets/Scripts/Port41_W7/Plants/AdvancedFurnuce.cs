@@ -28,7 +28,7 @@ public class AdvancedFurnuce : PineFurnace
             return;
         }
         Die((int)DieReason.ByMix);
-        board.createPlant.SetPlant(thePlantColumn, thePlantRow, 35, isFreeSet: true);
+        board.createPlant.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.PineFurnace, isFreeSet: true);
     }
 
     protected override void OnAfterInitText()

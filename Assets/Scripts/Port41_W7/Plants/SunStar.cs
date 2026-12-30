@@ -4,7 +4,7 @@ public class SunStar : Plant
 {
     protected override void OnUpdate()
     {
-        if (GetProtectingPumpkin()?.thePlantType == 1089) Shoot();
+        if (GetProtectingPumpkin()?.thePlantType == (int)MixData.PlantType.StarPumpkin) Shoot();
     }
 
     public override bool OnClicked(Mouse mouse)

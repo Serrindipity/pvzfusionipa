@@ -22,7 +22,7 @@ public class TorchMine : TorchWood
         int columns = board.SceneLayout?.Columns ?? board.columnNum;
         for (int c = thePlantColumn + 1; c < columns; c++)
         {
-            var seed = board.createPlant.SetPlant(c, thePlantRow, 1422, isFreeSet: true);
+            var seed = board.createPlant.SetPlant(c, thePlantRow, (int)MixData.PlantType.FireMine, isFreeSet: true);
             if (seed == null) continue;
             ParticleManager.Instance?.SetParticle(ParticleType.RandomCloud, seed.transform.position + Vector3.up * .5f, thePlantRow);
             break;

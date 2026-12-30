@@ -30,7 +30,7 @@ public class UltimateJalapeno : Plant
         if (!(value is Zombie zombie) || zombie.isMindControlled) return;
         bool upgrade = Lawnf.TravelUltimate(46);
         int maximum = upgrade ? 10 : 3;
-        if (upgrade && zombie.theZombieType != 243 && TypeMgr.IsLeaderZombie(zombie.theZombieType))
+        if (upgrade && zombie.theZombieType != (int)ZombieType.UltimateLegionZombie && TypeMgr.IsLeaderZombie(zombie.theZombieType))
             GainCharge(maximum);
         if (++kills >= 500)
         {

@@ -33,7 +33,7 @@ public class LevatationZombie : Zombie
     protected override void OverRangeDie()
     {
         if (GameAPP.theGameStatus != 0 || !IsOutsideBoardBounds()) return;
-        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, theZombieRow, 2, transform.position.x, false);
+        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, theZombieRow, (int)ZombieType.ConeZombie, transform.position.x, false);
         Die(2);
     }
 

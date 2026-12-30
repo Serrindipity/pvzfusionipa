@@ -18,10 +18,10 @@ public class TorchSeaShroom : TorchWood
     {
         int c = thePlantColumn + 1;
         if (board == null || c >= board.columnNum) return;
-        var shoot = Lawnf.Get1x1Plants(c, thePlantRow).Find(plant => plant.thePlantType == 1431);
+        var shoot = Lawnf.Get1x1Plants(c, thePlantRow).Find(plant => plant.thePlantType == (int)MixData.PlantType.FireSeaShroom);
         if (shoot == null)
         {
-            board.createPlant.SetPlant(c, thePlantRow, 1431, isFreeSet: true);
+            board.createPlant.SetPlant(c, thePlantRow, (int)MixData.PlantType.FireSeaShroom, isFreeSet: true);
             return;
         }
         shoot.ModifyDamage((PlantDamageAdder)54, 1f, true, 11f);

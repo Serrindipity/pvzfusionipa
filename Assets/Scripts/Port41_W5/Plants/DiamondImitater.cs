@@ -51,7 +51,7 @@ public class DiamondImitater : Imitater
         }
         else if (roll < 70)
         {
-            board.createPlant.SetPlant(thePlantColumn, thePlantRow, 256, isFreeSet: true);
+            board.createPlant.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.Present, isFreeSet: true);
             FireBall();
         }
         else

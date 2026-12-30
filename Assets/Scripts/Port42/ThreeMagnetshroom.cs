@@ -12,7 +12,7 @@ public class ThreeMagnetshroom : Magnetshroom
         {
             if (plant == null || plant.board != board || plant.thePlantHealth <= 0) continue;
             count += plant.thePlantType == (int)MixData.PlantType.ThreeMagnetshroom ? 3 : 1;
-            if (magneticTechnology && plant.thePlantType is 911 or 922 or 935 or 976)
+            if (magneticTechnology && plant.thePlantType is (int)MixData.PlantType.UltimatePumpkin or (int)MixData.PlantType.CherryUltimatePumpkin or (int)MixData.PlantType.IFVPumpkin or (int)MixData.PlantType.IFVStar)
                 count++;
         }
         return count;

@@ -35,15 +35,15 @@ public class ZombieBattleManager : MonoBehaviour
         if (card == null) return;
         switch (card.theZombieType)
         {
-            case 100: card.theZombieCost = 50; break;
-            case 108:
-            case 105: card.theZombieCost = 150; break;
-            case 118: card.theZombieCost = 250; break;
-            case 104:
-            case 110: card.theZombieCost = 300; break;
-            case 225:
-            case 215: card.theZombieCost = 500; break;
-            case 203: card.theZombieCost = 750; break;
+            case (int)ZombieType.PeaShooterZombie: card.theZombieCost = 50; break;
+            case (int)ZombieType.IronPeaZombie:
+            case (int)ZombieType.RandomZombie: card.theZombieCost = 150; break;
+            case (int)ZombieType.GatlingFootballZombie: card.theZombieCost = 250; break;
+            case (int)ZombieType.CherryPaperZombie:
+            case (int)ZombieType.RandomPlusZombie: card.theZombieCost = 300; break;
+            case (int)ZombieType.GatlingBlackFootball:
+            case (int)ZombieType.DiamondRandomZombie: card.theZombieCost = 500; break;
+            case (int)ZombieType.CherryPaperZ95: card.theZombieCost = 750; break;
         }
         card.onSetZombie -= JoinPlayer;
         card.onSetZombie += JoinPlayer;
@@ -68,7 +68,7 @@ public class ZombieBattleManager : MonoBehaviour
     {
         if (CreateZombie.Instance == null || Mouse.Instance == null) return;
         zombieBox = Vector2Int.zero;
-        var go = CreateZombie.Instance.SetZombieWithMindControl(0, 0, 100, GetZombiePosition().x);
+        var go = CreateZombie.Instance.SetZombieWithMindControl(0, 0, (int)ZombieType.PeaShooterZombie, GetZombiePosition().x);
         if (go != null && go.TryGetComponent<Zombie>(out controlledZombie))
         {
             controlledZombie.theHealth = controlledZombie.theMaxHealth = maxHealth;

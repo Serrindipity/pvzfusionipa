@@ -14,7 +14,7 @@ public class BloverPumpkin : Pumpkin
         SetAttributeCountdown(30f);
         for (int column = thePlantColumn; column < board.columnNum; column++)
         {
-            GameObject summoned = board.createPlant.SetPlant(column, thePlantRow, 22);
+            GameObject summoned = board.createPlant.SetPlant(column, thePlantRow, (int)MixData.PlantType.Blover);
             if (summoned == null) continue;
 
             Plant blover = summoned.GetComponent<Plant>();

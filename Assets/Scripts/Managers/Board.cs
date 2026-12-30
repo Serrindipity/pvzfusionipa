@@ -624,7 +624,7 @@ public partial class Board : MonoBehaviour
 		{
 			if (!disAllowSetZombie[i])
 			{
-				createZombie.SetZombie(0, i, 105);
+				createZombie.SetZombie(0, i, (int)ZombieType.RandomZombie);
 			}
 		}
 	}

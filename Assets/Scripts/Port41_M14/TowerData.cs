@@ -250,12 +250,12 @@ public class TowerData
                 return UnityEngine.Random.Range(0, 2) == 0 ? 0 : 5;
             case 19:
             case 20:
-                if ((int)zombieType == 0 || (int)zombieType == 2 || (int)zombieType == 4)
+                if ((int)zombieType == (int)ZombieType.NormalZombie || (int)zombieType == (int)ZombieType.ConeZombie || (int)zombieType == (int)ZombieType.BucketZombie)
                     return UnityEngine.Random.Range(0, 2) == 0 ? 1 : 3;
                 return TypeMgr.WaterZombie(zombieType) ? 3 : 1;
             case 21:
             case 22:
-                if ((int)zombieType == 0 || (int)zombieType == 2 || (int)zombieType == 4)
+                if ((int)zombieType == (int)ZombieType.NormalZombie || (int)zombieType == (int)ZombieType.ConeZombie || (int)zombieType == (int)ZombieType.BucketZombie)
                     return MixedCampaignRows[UnityEngine.Random.Range(0, MixedCampaignRows.Length)];
                 if (TypeMgr.WaterZombie(zombieType)) return UnityEngine.Random.Range(0, 2) == 0 ? 2 : 6;
                 return UnityEngine.Random.Range(0, 2) == 0 ? 1 : 5;
@@ -296,9 +296,9 @@ public class TowerData
         {
             if (row == 3)
             {
-                if ((int)zombieType == 0) return (ZombieType)11;
-                if ((int)zombieType == 2) return (ZombieType)12;
-                if ((int)zombieType == 4) return (ZombieType)13;
+                if ((int)zombieType == (int)ZombieType.NormalZombie) return (ZombieType)11;
+                if ((int)zombieType == (int)ZombieType.ConeZombie) return (ZombieType)12;
+                if ((int)zombieType == (int)ZombieType.BucketZombie) return (ZombieType)13;
             }
             return zombieType;
         }
@@ -306,9 +306,9 @@ public class TowerData
         {
             if (row == 2 || row == 6)
             {
-                if ((int)zombieType == 0) return (ZombieType)11;
-                if ((int)zombieType == 2) return (ZombieType)12;
-                if ((int)zombieType == 4) return (ZombieType)13;
+                if ((int)zombieType == (int)ZombieType.NormalZombie) return (ZombieType)11;
+                if ((int)zombieType == (int)ZombieType.ConeZombie) return (ZombieType)12;
+                if ((int)zombieType == (int)ZombieType.BucketZombie) return (ZombieType)13;
             }
         }
         return zombieType;

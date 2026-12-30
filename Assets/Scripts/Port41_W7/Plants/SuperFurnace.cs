@@ -35,7 +35,7 @@ public class SuperFurnace : AdvancedFurnuce
             if (plant.TryGetComponent<Animator>(out var animator)) animator.speed = plant.thePlantSpeed;
         }
         if (TravelMgr.Instance?.data?.unlockedPlants?.Contains((TravelUnlocks)27) != true) return;
-        var ingredient = Lawnf.Get1x1Plants(thePlantColumn, thePlantRow).Find(p => p.thePlantType == 1409);
+        var ingredient = Lawnf.Get1x1Plants(thePlantColumn, thePlantRow).Find(p => p.thePlantType == (int)MixData.PlantType.ThronsAloes);
         if (ingredient == null) return;
         ingredient.Die((int)DieReason.ByMix);
         Die((int)DieReason.ByMix);

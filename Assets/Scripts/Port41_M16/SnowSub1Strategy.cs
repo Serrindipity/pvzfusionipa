@@ -80,7 +80,7 @@ public class SnowSub1Strategy : BaseLevelStrategy
                 sp.ModifyHealth((PlantHealthAdder)0, 5f);
                 sp.ModifyDamage((PlantDamageAdder)0, 5f);
             }
-            board.createPlant.SetPlant(1, 1, 1234, null, default, isFreeSet: true);
+            board.createPlant.SetPlant(1, 1, (int)MixData.PlantType.SuperFurnace, null, default, isFreeSet: true);
         }
         void OnPlantShoot(object value)
         {

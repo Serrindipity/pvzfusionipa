@@ -65,7 +65,7 @@ public class Roof1Strategy : BaseLevelStrategy
         if (board == null || CreatePlant.Instance == null) return;
         for (int c = 0; c <= 4; c++)
             for (int r = 0; r < board.rowNum; r++)
-                CreatePlant.Instance.SetPlant(c, r, 27, null, default, isFreeSet: true);
+                CreatePlant.Instance.SetPlant(c, r, (int)MixData.PlantType.Pot, null, default, isFreeSet: true);
     }
     public override AdvantureMission CreateMission(Board board)
     {

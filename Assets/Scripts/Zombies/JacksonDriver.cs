@@ -13,9 +13,9 @@ public class JacksonDriver : SuperDriverZombie
 			if (reason != 1 && !isMindControlled && board != null && !board.isEveStarted && CreateZombie.Instance != null)
 			{
 				float x = shadow != null ? shadow.transform.position.x : transform.position.x;
-				CreateZombie.Instance.SetZombie(0, theZombieRow, 16, x - 1f);
-				CreateZombie.Instance.SetZombie(0, theZombieRow, 18, x + 1f);
-				CreateZombie.Instance.SetZombie(0, theZombieRow, 10, x);
+				CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.DriverZombie, x - 1f);
+				CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.SuperDriver, x + 1f);
+				CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.JacksonZombie, x);
 			}
 		}
 		base.Die(reason);
@@ -45,7 +45,7 @@ public class JacksonDriver : SuperDriverZombie
 			if (board.isEveStarted && !setDancer && !isMindControlled)
 			{
 				setDancer = true;
-				CreateZombie.Instance.SetZombie(0, theZombieRow, 7, shadow.transform.position.x - 3f);
+				CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.DancePolZombie2, shadow.transform.position.x - 3f);
 				Object.Instantiate(GameAPP.particlePrefab[11], new Vector3(shadow.transform.position.x - 5f, shadow.transform.position.y + 1f, 0f), Quaternion.identity).transform.SetParent(GameAPP.board.transform);
 			}
 			anim.SetTrigger("shake");
@@ -103,9 +103,9 @@ public class JacksonDriver : SuperDriverZombie
         base.DieEvent();
         if (board == null || CreateZombie.Instance == null || isMindControlled || Lawnf.EveBalaced()) return;
         Vector3 pos = shadow != null ? shadow.transform.position : transform.position;
-        CreateZombie.Instance.SetZombie(0, theZombieRow, 16, pos.x - 1f);
-        CreateZombie.Instance.SetZombie(0, theZombieRow, 18, pos.x + 1f);
-        CreateZombie.Instance.SetZombie(0, theZombieRow, 10, pos.x);
+        CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.DriverZombie, pos.x - 1f);
+        CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.SuperDriver, pos.x + 1f);
+        CreateZombie.Instance.SetZombie(0, theZombieRow, (int)ZombieType.JacksonZombie, pos.x);
     }
 
     protected override void PositionUpdate(float dt)

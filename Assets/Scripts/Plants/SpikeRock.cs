@@ -78,7 +78,7 @@ public class SpikeRock : Caltrop
         if (TravelRoguePlant.HasCrushProtection(this))
             return;
         base.Crashed();
-        if (thePlantHealth > 0 && (currentCrashAttacker == null || (currentCrashAttacker.theZombieType != 44 && currentCrashAttacker.theZombieType != 46)))
+        if (thePlantHealth > 0 && (currentCrashAttacker == null || (currentCrashAttacker.theZombieType != (int)ZombieType.ZombieBoss && currentCrashAttacker.theZombieType != (int)ZombieType.ZombieBoss2)))
             isCrashed = false;
     }
 

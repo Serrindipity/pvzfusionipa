@@ -104,7 +104,7 @@ namespace GameLevel.RogueShooting
         private static bool boardInvalid(Plant p) => p == null || p.thePlantHealth <= 0 || Board.Instance == null;
         private void ShootGiveMoney(object obj)
         {
-            if (obj is Plant p && p.thePlantType == 1142 && ShootingManager.Instance != null && CreateItem.Instance != null)
+            if (obj is Plant p && p.thePlantType == (int)MixData.PlantType.GoldMelon && ShootingManager.Instance != null && CreateItem.Instance != null)
             {
                 var q = ShootingManager.Instance.GetRandomQuality();
                 int coinType = q == Quality.iridescent || q == Quality.diamond ? 1 : (q == Quality.gold ? 0 : 0);

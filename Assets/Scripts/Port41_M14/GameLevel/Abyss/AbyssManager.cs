@@ -339,7 +339,7 @@ namespace GameLevel.Abyss
             card.CD = card.fullCD = pd.coolDownTime;
             card.plantAction = plant =>
             {
-                if (plant == null || plant.thePlantType == 12 || plant.thePlantType == 27) return;
+                if (plant == null || plant.thePlantType == (int)MixData.PlantType.LilyPad || plant.thePlantType == (int)MixData.PlantType.Pot) return;
                 card.plantAction = null;
                 var packet = card.gameObject;
                 var hud = activeBoard?.theInGameUI?.GetComponent<InGameUIMgr>();

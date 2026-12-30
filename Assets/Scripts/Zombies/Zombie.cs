@@ -958,18 +958,18 @@ public partial class Zombie : MonoBehaviour
             plant.Die();
             CreatePlant.Instance?.SetPlant(plant.thePlantColumn, plant.thePlantRow, (int)MixData.PlantType.Chomper);
             return;
-        case 8:
-		case 1023:
-		case 1024:
-		case 1026:
+        case (int)MixData.PlantType.HypnoShroom:
+		case (int)MixData.PlantType.HypnoFume:
+		case (int)MixData.PlantType.ScaredyHypno:
+		case (int)MixData.PlantType.SuperHypno:
 			SetMindControl(mustControl: true);
 			plant.Die();
 			return;
-		case 900:
+		case (int)MixData.PlantType.HypnoEmperor:
 			SetMindControl(mustControl: true);
 			plant.GetComponent<HyponoEmperor>().restHealth--;
 			return;
-		case 1041:
+		case (int)MixData.PlantType.IceHypno:
 		{
 			board.CreateFreeze(plant.shadow.transform.position);
 			Vector2 vector2 = shadow.transform.position;
@@ -977,20 +977,20 @@ public partial class Zombie : MonoBehaviour
 			Die(2);
 			if (board.roadType[theZombieRow] == 1)
 			{
-				CreateZombie.Instance.SetZombieWithMindControl(0, theZombieRow, 13, vector2.x);
+				CreateZombie.Instance.SetZombieWithMindControl(0, theZombieRow, (int)ZombieType.BucketZombieDuck, vector2.x);
 			}
 			else
 			{
-				CreateZombie.Instance.SetZombieWithMindControl(0, theZombieRow, 111, vector2.x);
+				CreateZombie.Instance.SetZombieWithMindControl(0, theZombieRow, (int)ZombieType.TallIceNutZombie, vector2.x);
 			}
 			return;
 		}
-		case 1045:
+		case (int)MixData.PlantType.HypnoDoom:
 			isDoom = true;
 			SetMindControl(mustControl: true);
 			plant.Die();
 			return;
-		case 1022:
+		case (int)MixData.PlantType.HypnoPuff:
 		{
 			SetMindControl(mustControl: true);
 			plant.Die();
@@ -1024,11 +1024,11 @@ public partial class Zombie : MonoBehaviour
 			base.transform.Translate(0f, 0f, -1f);
 			return;
 		}
-		case 1039:
+		case (int)MixData.PlantType.TallIceNut:
 			SetCold(10f);
 			AddfreezeLevel(5);
 			break;
-		case 1073:
+		case (int)MixData.PlantType.TallFireNut:
 			TakeDamage(4, 20);
 			SetJalaed();
 			break;
@@ -1037,7 +1037,7 @@ public partial class Zombie : MonoBehaviour
 		{
 			GameAPP.PlaySound(10, 0.3f);
 			GameObject gameObject = GameAPP.particlePrefab[5];
-			if (plant.thePlantType == 1003)
+			if (plant.thePlantType == (int)MixData.PlantType.CherryNut)
 			{
 				gameObject = GameAPP.particlePrefab[6];
 			}
@@ -1084,22 +1084,22 @@ public partial class Zombie : MonoBehaviour
 		{
 			switch (theZombieType)
 			{
-			case 109:
+			case (int)ZombieType.TallNutFootballZombie:
 				CreateCoin.Instance.SetCoin(0, 0, 0, 0, shadow.transform.position + new Vector3(0f, 0.5f, 0f));
 				CreateCoin.Instance.SetCoin(0, 0, 0, 0, shadow.transform.position + new Vector3(0f, 0.5f, 0f));
 				break;
-			case 18:
-			case 106:
-			case 111:
+			case (int)ZombieType.SuperDriver:
+			case (int)ZombieType.BucketNutZombie:
+			case (int)ZombieType.TallIceNutZombie:
 				CreateCoin.Instance.SetCoin(0, 0, 0, 0, shadow.transform.position + new Vector3(0f, 0.5f, 0f));
 				CreateCoin.Instance.SetCoin(0, 0, 2, 0, shadow.transform.position + new Vector3(0f, 0.5f, 0f));
 				break;
-			case 4:
-			case 5:
-			case 9:
-			case 15:
-			case 16:
-			case 107:
+			case (int)ZombieType.BucketZombie:
+			case (int)ZombieType.PaperZombie:
+			case (int)ZombieType.FootballZombie:
+			case (int)ZombieType.ElitePaperZombie:
+			case (int)ZombieType.DriverZombie:
+			case (int)ZombieType.CherryNutZombie:
 				CreateCoin.Instance.SetCoin(0, 0, 0, 0, shadow.transform.position + new Vector3(0f, 0.5f, 0f));
 				break;
 			default:

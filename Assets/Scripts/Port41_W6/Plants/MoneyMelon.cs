@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MoneyMelon : Melonpult
 {
-    protected override int GetBulletType() => thePlantType == 1141 ? (int)CreateBullet.BulletType.Bullet_silverMelon : (int)CreateBullet.BulletType.Bullet_goldMelon;
+    protected override int GetBulletType() => thePlantType == (int)MixData.PlantType.SilverMelon ? (int)CreateBullet.BulletType.Bullet_silverMelon : (int)CreateBullet.BulletType.Bullet_goldMelon;
 
     public void AnimSuperShoot()
     {

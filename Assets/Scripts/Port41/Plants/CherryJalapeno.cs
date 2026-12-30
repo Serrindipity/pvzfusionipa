@@ -37,11 +37,11 @@ public class CherryJalapeno : Plant
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (board == null || !collision.TryGetComponent<Zombie>(out var zombie) || zombie.theZombieRow != thePlantRow
-            || !SearchUniqueZombie(zombie) || zombie.theZombieType is 44 or 46 or 231 or 260 or 261 or 339) return;
+            || !SearchUniqueZombie(zombie) || zombie.theZombieType is (int)ZombieType.ZombieBoss or (int)ZombieType.ZombieBoss2 or (int)ZombieType.HorseBoss or (int)ZombieType.FootballBoss or (int)ZombieType.JacksonDriverBoss or (int)ZombieType.UltimateFootballDrownBoss) return;
         board.boardAction.CreateCherryExplode(zombie.Position, thePlantRow, CherryBombType.Bullet,
             attackDamage, thePlantType);
         zombie.KnockBack(.8f, 2);
-        if (zombie.theZombieType == 48)
+        if (zombie.theZombieType == (int)ZombieType.NewYearZombie)
             zombie.TakeSourcedDamage(DamageType.MaxDamage, attackDamage * 15, (MixData.PlantType)thePlantType);
     }
 

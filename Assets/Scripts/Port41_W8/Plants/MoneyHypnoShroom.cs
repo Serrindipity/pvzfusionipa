@@ -46,7 +46,7 @@ public class MoneyHypnoShroom : Plant
         if (zombie == null || zombie.theStatus == 1) return false;
         zombie.SetMindControl();
         if (CreateItem.Instance != null)
-            CreateItem.Instance.SetCoin(thePlantColumn, thePlantRow, thePlantType == 1450 ? 2 : 1, 0, transform.position);
+            CreateItem.Instance.SetCoin(thePlantColumn, thePlantRow, thePlantType == (int)MixData.PlantType.GoldHypnoShroom ? 2 : 1, 0, transform.position);
         return true;
     }
 

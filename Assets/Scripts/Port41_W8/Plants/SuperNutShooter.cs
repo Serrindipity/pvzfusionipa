@@ -31,7 +31,7 @@ public class SuperNutShooter : SuperSnowGatling
         int count = Lawnf.TravelUltimate(51) ? 2 : 1;
         for (int i = 0; i < count; i++)
         {
-            var go = board.createPlant.SetPlant(thePlantColumn, thePlantRow, 255, isFreeSet: true);
+            var go = board.createPlant.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.BigWallNut, isFreeSet: true);
             if (go != null && go.TryGetComponent<BigWallNut>(out var rolling)) rolling.dmg = attackDamage * 20;
         }
         return null;

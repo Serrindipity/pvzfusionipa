@@ -17,7 +17,7 @@ public class UltimateJalaNut : SuperJalaNut
         if (this.GetAttributeCount() >= 100)
         {
             this.AddAttributeCount(-100);
-            var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, 251, isFreeSet: true);
+            var go = board.createPlant.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.BigSunNut, isFreeSet: true);
             if (go != null && go.TryGetComponent<BigSunNut>(out var nut))
             {
                 nut.jala = nut.ulti = true;

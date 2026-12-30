@@ -78,7 +78,7 @@ public class Tentacle : MonoBehaviour
                 board.boardAction?.SetDoom(target.GetColumn(), target.theZombieRow, false,
                     position: target.transform.position, damage: Mathf.Max(300, damage), fromType: sourceType);
             else if (status == 2 && board.createZombie != null && (target.beforeDying || target.theHealth <= 0f))
-                board.createZombie.SpawnCombatZombie(target.theZombieRow, 237, target.transform.position.x, true);
+                board.createZombie.SpawnCombatZombie(target.theZombieRow, (int)ZombieType.CherrySubmarine, target.transform.position.x, true);
 
             GameAPP.PlaySound(75, 0.5f, 1f);
         }
@@ -131,7 +131,7 @@ public class Tentacle : MonoBehaviour
     {
         if (zombie == null || zombie.board != board || zombie.isMindControlled || zombie.IsAwaitingVisibleEntrance)
             return false;
-        if (zombie.theZombieType == 44 || zombie.theZombieType == 237) return false;
+        if (zombie.theZombieType == (int)ZombieType.ZombieBoss || zombie.theZombieType == (int)ZombieType.CherrySubmarine) return false;
         int st = zombie.theStatus;
         if (st == 1 || st == 3 || st == 9 || st == 13) return false;
         return status == 2 ? !zombie.beforeDying : st != 7;

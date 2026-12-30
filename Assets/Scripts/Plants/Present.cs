@@ -172,7 +172,7 @@ public class Present : Plant
         int level = Random.Range(0, 3);
         var box = board.gridSystem != null ? board.gridSystem.GetBoxType(thePlantColumn, thePlantRow) : BoxType.Grass;
         if (box == BoxType.Water && board.gridSystem != null && !board.gridSystem.HasLily(thePlantColumn, thePlantRow))
-            CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 12);
+            CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.LilyPad);
         GameObject go = CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)picked);
         if (go == null)
         {

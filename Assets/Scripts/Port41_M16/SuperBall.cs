@@ -63,7 +63,7 @@ public class SuperBall : MonoBehaviour
     }
     private void Update()
     {
-        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, 14, transform.position.x, false);
+        if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, (int)ZombieType.SubmarineZombie, transform.position.x, false);
         CreateParticle.SetParticle(14, transform.position, Mathf.Clamp(2, 0, 5));
         GameAPP.PlaySound(14);
     }

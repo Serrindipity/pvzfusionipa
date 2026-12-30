@@ -315,9 +315,9 @@ public partial class GameAPP : MonoBehaviour
 					|| zombie.isMindControlled || zombie.theStatus == 1 || zombie.theHealth <= 0) continue;
 				switch (zombie.theZombieType)
 				{
-					case 339: track = 27; break;
-					case 46: track = 18; break;
-					case 44: case 260: case 261: track = EvolutionSnowSystem.IsSnowEnvironmentActive ? 21 : 17; break;
+					case (int)ZombieType.UltimateFootballDrownBoss: track = 27; break;
+					case (int)ZombieType.ZombieBoss2: track = 18; break;
+					case (int)ZombieType.ZombieBoss: case (int)ZombieType.FootballBoss: case (int)ZombieType.JacksonDriverBoss: track = EvolutionSnowSystem.IsSnowEnvironmentActive ? 21 : 17; break;
 					default: continue;
 				}
 				break;

@@ -206,11 +206,11 @@ public static class Port41ContentBootstrap
                 return b;
             }
         }
-        if (z.theZombieType == 16 || z.theZombieType == 17)
+        if (z.theZombieType == (int)ZombieType.DriverZombie || z.theZombieType == (int)ZombieType.SnorkleZombie)
         {
             return false;
         }
-        if (z.theStatus == TypeMgr.AirborneZombieStatus || z.theZombieType == 25 || z.theZombieType == 26 || z.theZombieType == 29 || z.theZombieType == 53)
+        if (z.theStatus == TypeMgr.AirborneZombieStatus || z.theZombieType == (int)ZombieType.BalloonZombie || z.theZombieType == (int)ZombieType.KirovZombie || z.theZombieType == (int)ZombieType.IronBalloonZombie || z.theZombieType == (int)ZombieType.LevatationZombie)
         {
             return true;
         }
@@ -237,7 +237,7 @@ public static class Port41ContentBootstrap
                 return b;
             }
         }
-        return z.theZombieType == 16 || z.theZombieType == 18 || z.theZombieType == 31 || z.theZombieType == 40
+        return z.theZombieType == (int)ZombieType.DriverZombie || z.theZombieType == (int)ZombieType.SuperDriver || z.theZombieType == (int)ZombieType.CatapultZombie || z.theZombieType == (int)ZombieType.MachineNutZombie
             || (s_zombieMap != null && s_zombieMap.TryGetValue(z.theZombieType, out var ze) && ze.isVehicle);
     }
 

@@ -40,8 +40,8 @@ namespace GameLevel
         {
             base.OnBoardStart(board);
             var createPlant = board?.createPlant;
-            createPlant?.SetPlant(2, 3, 1467, isFreeSet: true);
-            createPlant?.SetPlant(2, 4, 1469, isFreeSet: true);
+            createPlant?.SetPlant(2, 3, (int)MixData.PlantType.SwordShieldshroom, isFreeSet: true);
+            createPlant?.SetPlant(2, 4, (int)MixData.PlantType.WaterSwordshroom, isFreeSet: true);
         }
         public override void OnAnimUIOver(Board board)
         {

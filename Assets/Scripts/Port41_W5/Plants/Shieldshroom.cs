@@ -26,7 +26,7 @@ public class Shieldshroom : Shooter
         awarded = true;
         var card = InGameUI.Instance?.Cards.Find(c => c != null && c.theSeedType == thePlantType);
         if (card != null) card.CD = Mathf.Max(card.CD, card.fullCD * .9f);
-        bool boosted = Lawnf.Get3x3Plants(thePlantColumn, thePlantRow).Exists(p => p != null && p.thePlantType == 1467);
+        bool boosted = Lawnf.Get3x3Plants(thePlantColumn, thePlantRow).Exists(p => p != null && p.thePlantType == (int)MixData.PlantType.SwordShieldshroom);
         for (int i = 0; i < 4; i++) CreateItem.Instance?.SetCoin(thePlantColumn, thePlantRow, boosted ? 1 : 0, 0);
     }
 

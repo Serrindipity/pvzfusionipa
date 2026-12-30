@@ -73,7 +73,7 @@ public class Tanglekelp : Plant
 
 		Vector2 position = GrabPosition(target);
 		GameAPP.PlaySound(71);
-		bool largeSplash = target.theZombieType == 14 || target.theZombieType == 200;
+		bool largeSplash = target.theZombieType == (int)ZombieType.SubmarineZombie || target.theZombieType == (int)ZombieType.SuperSubmarine;
 		SetWaterSplat(position + Vector2.down * (largeSplash ? 0.3f : 0.1f), Vector2.one * (largeSplash ? 1f : 0.27f));
 		StartCoroutine(MoveObject(grab.transform.GetChild(0).gameObject, isZombie: false));
 		StartCoroutine(MoveObject(target.gameObject, isZombie: true));
@@ -106,7 +106,7 @@ public class Tanglekelp : Plant
 		if (CanGrabTarget(target))
 		{
 			Vector2 position = GrabPosition(target);
-			bool largeSplash = target.theZombieType == 14 || target.theZombieType == 200;
+			bool largeSplash = target.theZombieType == (int)ZombieType.SubmarineZombie || target.theZombieType == (int)ZombieType.SuperSubmarine;
 			SetWaterSplat(position + Vector2.up * (largeSplash ? -0.2f : 0.2f), Vector2.one * (largeSplash ? 1f : 0.27f));
 			FinishDrag(target);
 		}
@@ -248,7 +248,7 @@ public class Tanglekelp : Plant
 			Vector2 position = GrabPosition(zombie);
 			grab.transform.position = position + new Vector2(-0.75f, 0.25f);
 			GameAPP.PlaySound(62);
-			if (zombie.theZombieType != 14)
+			if (zombie.theZombieType != (int)ZombieType.SubmarineZombie)
 				SetWaterSplat(position + Vector2.down * 0.2f, new Vector2(0.27f, 0.27f));
 			GameAPP.PlaySound(71);
 			break;

@@ -63,7 +63,7 @@ public class BoardSpawner
     }
     private void AdjustRowForSpecialZombies(ref ZombieType zombieType, ref int row)
     {
-        if ((int)zombieType == 18 && board != null && board.iceRoadX != null && row >= 0 && row < board.iceRoadX.Length)
+        if ((int)zombieType == (int)ZombieType.SuperDriver && board != null && board.iceRoadX != null && row >= 0 && row < board.iceRoadX.Length)
         {
             if (Mathf.Approximately(board.iceRoadX[row], board.ClearedIceRoadX))
                 zombieType = (ZombieType)16;
@@ -116,7 +116,7 @@ public class BoardSpawner
     private void ApplyZombieTypeSpecificEffects(Zombie zombie)
     {
         if (zombie == null || board == null) return;
-        if (zombie.theZombieType == 45 && board.boardTag.bungiBattle && UnityEngine.Random.Range(0, 10) != 1 && zombie is global::BungiZombie bz)
+        if (zombie.theZombieType == (int)ZombieType.BungiZombie && board.boardTag.bungiBattle && UnityEngine.Random.Range(0, 10) != 1 && zombie is global::BungiZombie bz)
         {
             bz.SetZombie();
         }
@@ -280,7 +280,7 @@ public class BoardSpawner
             ApplyZombieTypeSpecificEffects(z);
             if (wave > 0 && (wave % 10) == 0)
                 board.OnNaturalGoldLeader(z);
-            if (z.theZombieType != 45 || !board.boardTag.bungiBattle)
+            if (z.theZombieType != (int)ZombieType.BungiZombie || !board.boardTag.bungiBattle)
                 board.boardEntity.AddWaveZombie(wave, z);
             if (board.IsMaLiangBoard)
             {

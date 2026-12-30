@@ -592,7 +592,7 @@ namespace GameLevel.RogueShooting
         {
             if (!CanSpawn || CreateZombie.Instance == null) return;
             int row = RandomRow;
-            var go = CreateZombie.Instance.SetZombie(9, row, 235, transform.position.x, false);
+            var go = CreateZombie.Instance.SetZombie(9, row, (int)ZombieType.ImpKing, transform.position.x, false);
             if (go != null && go.TryGetComponent<Zombie>(out var z))
             {
                 AsBoss(z);
@@ -994,7 +994,7 @@ namespace GameLevel.RogueShooting
         }
         private void JacksonDriverBoss()
         {
-            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, 234, 9.5f, false);
+            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, (int)ZombieType.UltimateImpKing, 9.5f, false);
         }
         public void LikeSpawn(long msg)
         {
@@ -2011,11 +2011,11 @@ namespace GameLevel.RogueShooting
         }
         private void ZombieBoss()
         {
-            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, 44, 9.5f, false);
+            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, (int)ZombieType.ZombieBoss, 9.5f, false);
         }
         private void ZombieBoss2()
         {
-            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, 46, 9.5f, false);
+            if (CreateZombie.Instance != null) CreateZombie.Instance.SetZombie(9, 2, (int)ZombieType.ZombieBoss2, 9.5f, false);
         }
 
         private void DrownBoss()

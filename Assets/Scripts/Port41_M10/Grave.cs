@@ -13,7 +13,7 @@ public class Grave : GridItem, IDamageable
 
     public int Row => theItemRow;
     public Team Team { get; set; } = Team.AI;
-    public override bool CanPlant(int seedType) => IsRetiring || seedType == 239 || seedType == 361;
+    public override bool CanPlant(int seedType) => IsRetiring || seedType == (int)MixData.PlantType.Gravebuster || seedType == (int)MixData.PlantType.Tower_gravebuster;
 
     protected override void Start()
     {
@@ -100,7 +100,7 @@ public class Grave : GridItem, IDamageable
         {
             foreach (var plant in grid.plants)
             {
-                if (plant != null && (plant.thePlantType == 239 || plant.thePlantType == 361))
+                if (plant != null && (plant.thePlantType == (int)MixData.PlantType.Gravebuster || plant.thePlantType == (int)MixData.PlantType.Tower_gravebuster))
                     return false;
             }
         }

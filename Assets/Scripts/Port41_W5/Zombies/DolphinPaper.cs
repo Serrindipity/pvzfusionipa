@@ -77,7 +77,7 @@ public class DolphinPaper : PaperZombie
 
         retiredAtEdge = true;
         if (!isMindControlled)
-            board?.createZombie?.SetZombie(0, theZombieRow, 59);
+            board?.createZombie?.SetZombie(0, theZombieRow, (int)ZombieType.DolphinPaper);
         base.Die(2);
     }
 }

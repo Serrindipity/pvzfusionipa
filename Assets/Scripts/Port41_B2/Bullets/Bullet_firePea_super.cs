@@ -12,7 +12,7 @@ public class Bullet_firePea_super : Bullet_pierce
     {
         const int ultimateFirePea = (int)CreateBullet.BulletType.Bullet_firePea_ultimate;
         var board = Board.Instance;
-        if (torch == null || torch.thePlantType != 948 || board == null || !Lawnf.TravelAdvanced(3010)
+        if (torch == null || torch.thePlantType != (int)MixData.PlantType.UltimateStarTorch || board == null || !Lawnf.TravelAdvanced(3010)
             || ((int)fromType != 999 && (int)fromType != 5000)
             || !GameAPP.bulletPrefab.TryGetValue(ultimateFirePea, out _))
             return;

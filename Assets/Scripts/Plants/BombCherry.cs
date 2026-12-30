@@ -124,7 +124,7 @@ public class BombCherry : MonoBehaviour
 			zombieAction?.Invoke(zombie);
 			return;
 		}
-		if (zombie.theZombieType == 107)
+		if (zombie.theZombieType == (int)ZombieType.CherryNutZombie)
 		{
 			zombie.TakeDamage(10, Mathf.RoundToInt(150 * maLiangDamageMultiplier));
 			return;

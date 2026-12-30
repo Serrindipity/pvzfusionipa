@@ -19,7 +19,7 @@ public partial class TypeMgr : MonoBehaviour
 			return false;
 
 		// Zombonis are ground vehicles.
-		if (z.theZombieType == 17 || z.theZombieType == 16)
+		if (z.theZombieType == (int)ZombieType.SnorkleZombie || z.theZombieType == (int)ZombieType.DriverZombie)
 			return false;
 
 		bool flying = z.theStatus == AirborneZombieStatus;
@@ -41,11 +41,11 @@ public partial class TypeMgr : MonoBehaviour
 	{
 		switch (theSeedType)
 		{
-		case 4:
-		case 1007:
-		case 1009:
-		case 1010:
-		case 1015:
+		case (int)MixData.PlantType.PotatoMine:
+		case (int)MixData.PlantType.PeaMine:
+		case (int)MixData.PlantType.SunMine:
+		case (int)MixData.PlantType.PotatoNut:
+		case (int)MixData.PlantType.PotatoChomper:
 			return true;
 		default:
 			return TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.PotatoPlants);
@@ -60,18 +60,18 @@ public partial class TypeMgr : MonoBehaviour
 		}
 		switch (theSeedType)
 		{
-		case 3:
-		case 255:
-		case 903:
-		case 905:
-		case 1003:
-		case 1004:
-		case 1006:
-		case 1010:
-		case 1012:
-		case 1013:
-		case 1021:
-		case 1029:
+		case (int)MixData.PlantType.WallNut:
+		case (int)MixData.PlantType.BigWallNut:
+		case (int)MixData.PlantType.UltimateChomper:
+		case (int)MixData.PlantType.SuperSunNut:
+		case (int)MixData.PlantType.CherryNut:
+		case (int)MixData.PlantType.PeaNut:
+		case (int)MixData.PlantType.SunNut:
+		case (int)MixData.PlantType.PotatoNut:
+		case (int)MixData.PlantType.NutChomper:
+		case (int)MixData.PlantType.SuperChomper:
+		case (int)MixData.PlantType.PuffNut:
+		case (int)MixData.PlantType.IronNut:
 			return true;
 		default:
 			return TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.WallNutPlants)
@@ -93,15 +93,15 @@ public partial class TypeMgr : MonoBehaviour
 	{
 		switch (theSeedType)
 		{
-		case 17:
-		case 906:
-		case 1060:
-		case 1061:
-		case 1062:
-		case 1063:
-		case 1064:
-		case 1074:
-		case 1075:
+		case (int)MixData.PlantType.Caltrop:
+		case (int)MixData.PlantType.ObsidianSpike:
+		case (int)MixData.PlantType.SpikeRock:
+		case (int)MixData.PlantType.TorchSpike:
+		case (int)MixData.PlantType.JalaCaltrop:
+		case (int)MixData.PlantType.SquashSpike:
+		case (int)MixData.PlantType.ThreeSpike:
+		case (int)MixData.PlantType.IceSpikeRock:
+		case (int)MixData.PlantType.FireSpikeRock:
 			return true;
 		default:
 			return TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.CaltropPlants)
@@ -113,11 +113,11 @@ public partial class TypeMgr : MonoBehaviour
 	{
 		switch (theSeedType)
 		{
-		case 903:
-		case 1027:
-		case 1028:
-		case 1039:
-		case 1073:
+		case (int)MixData.PlantType.UltimateChomper:
+		case (int)MixData.PlantType.TallNut:
+		case (int)MixData.PlantType.TallNutFootball:
+		case (int)MixData.PlantType.TallIceNut:
+		case (int)MixData.PlantType.TallFireNut:
 			return true;
 		default:
 			return TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.TallNutPlants);
@@ -128,12 +128,12 @@ public partial class TypeMgr : MonoBehaviour
 	{
 		switch (theSeedType)
 		{
-		case 15:
-		case 1049:
-		case 1050:
-		case 1051:
-		case 1056:
-		case 1066:
+		case (int)MixData.PlantType.Tanglekelp:
+		case (int)MixData.PlantType.Jalakelp:
+		case (int)MixData.PlantType.Squashkelp:
+		case (int)MixData.PlantType.Threekelp:
+		case (int)MixData.PlantType.KelpTorch:
+		case (int)MixData.PlantType.SuperKelp:
 			return true;
 		default:
 			return TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.KelpPlants);
@@ -148,7 +148,7 @@ public partial class TypeMgr : MonoBehaviour
 
 	public static bool IsWaterPlant(MixData.PlantType theSeedType) => IsWaterPlant((int)theSeedType);
 
-	public static bool IsLily(int theSeedType) => theSeedType == 12 || TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.LilyPlants);
+	public static bool IsLily(int theSeedType) => theSeedType == (int)MixData.PlantType.LilyPad || TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.LilyPlants);
 	public static bool IsLily(MixData.PlantType theSeedType) => IsLily((int)theSeedType);
 	public static bool IsLily(Plant plant) => plant != null && (plant.isLily || IsLily(plant.thePlantType));
 	public static bool IsPot(int theSeedType) => TypeConfiguration.HasPlantCategory(theSeedType, PlantCategory.PotPlants);
@@ -168,9 +168,9 @@ public partial class TypeMgr : MonoBehaviour
 			return set;
 		}
 	}
-	public static bool IsPickaxeStar(int seedType) => seedType == 1095 || TypeConfiguration.HasPlantCategory(seedType, PlantCategory.PickaxeStars);
+	public static bool IsPickaxeStar(int seedType) => seedType == (int)MixData.PlantType.PickaxeStar || TypeConfiguration.HasPlantCategory(seedType, PlantCategory.PickaxeStars);
 	public static bool IsPickaxeStar(MixData.PlantType seedType) => IsPickaxeStar((int)seedType);
-	public static bool IsGargantuar(int zombieType) => zombieType == 23 || zombieType == 38
+	public static bool IsGargantuar(int zombieType) => zombieType == (int)ZombieType.DollSilver || zombieType == (int)ZombieType.IronGargantuar
 		|| IsBossZombie(zombieType) || TypeConfiguration.HasZombieCategory(zombieType, ZombieCategory.IsGargantuar);
 	public static bool IsGargantuar(ZombieType zombieType) => IsGargantuar((int)zombieType);
 	public static bool IsLeaderZombie(int zombieType) => TypeConfiguration.HasZombieCategory(zombieType, ZombieCategory.LeaderZombies);

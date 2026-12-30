@@ -250,8 +250,8 @@ public class SeedLibrary : MonoBehaviour
     private void AttachDuplicateExtraCard(CardUI card)
     {
         if (card == null || card.parent == null || card.disabled) return;
-        if (card.theSeedType == 245 || card.theSeedType == 240) return;
-        if ((card.theSeedType == 250 || card.theSeedType == 256)
+        if (card.theSeedType == (int)MixData.PlantType.Imitater || card.theSeedType == (int)MixData.PlantType.ObsidianWheat) return;
+        if ((card.theSeedType == (int)MixData.PlantType.PresentZombie || card.theSeedType == (int)MixData.PlantType.Present)
             && !(board != null && (board.boardTag.isSuperRandom || board.boardTag.isHappyRandom)))
             return;
         if (card.parent.GetComponentInChildren<CardUI>(true) == null) return;
@@ -625,7 +625,7 @@ public void RemoveCardGroup(UIButton groupButton)
                 list.Add((PlantType)id);
         }
         if ((Lawnf.TravelAdvanced((AdvBuff)5002) || GameAPP.developerMode)
-            && (GameAPP.prePlantPrefab[300] != null || GameAPP.plantPrefab[300] != null)
+            && (GameAPP.prePlantPrefab[(int)MixData.PlantType.AbyssSwordStar] != null || GameAPP.plantPrefab[(int)MixData.PlantType.AbyssSwordStar] != null)
             && set.Add(300))
         {
             list.Add((PlantType)300);

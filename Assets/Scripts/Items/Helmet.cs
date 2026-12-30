@@ -17,16 +17,16 @@ public class Helmet : Bucket
 			{
 				switch (component.thePlantType)
 				{
-				case 1027:
+				case (int)MixData.PlantType.TallNut:
 					component.Die();
 					GameAPP.board.GetComponent<CreatePlant>().SetPlant(component.thePlantColumn, component.thePlantRow, 1028, isFreeSet: true);
 					Object.Destroy(base.gameObject);
 					break;
-				case 1028:
+				case (int)MixData.PlantType.TallNutFootball:
 					component.Recover(5000);
 					Object.Destroy(base.gameObject);
 					break;
-				case 906:
+				case (int)MixData.PlantType.ObsidianSpike:
 					component.Recover(200);
 					Object.Destroy(base.gameObject);
 					break;

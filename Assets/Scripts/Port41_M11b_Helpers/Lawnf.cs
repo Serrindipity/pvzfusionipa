@@ -240,7 +240,7 @@ public static class Lawnf
         if (board.freeCD) return 0f;
         if (board.boardTag.isIndestructible && board.boardTag.disableSummonZombie && board.enermyCount == 0)
             return 0f;
-        if (movedPlantType == 5009 || TravelAdvanced(1000))
+        if (movedPlantType == (int)MixData.PlantType.BigDoomNut || TravelAdvanced(1000))
             return 0f;
         if (TravelMgr.Instance?.data?.travelDebuffs != null
             && TravelMgr.Instance.data.travelDebuffs.Contains((TravelDebuff)3))
@@ -302,39 +302,39 @@ public static class Lawnf
     public static bool IsUltiPlant(int plantType)
     {
         if (plantType >= 5000) return true;
-        if (plantType == 912 || plantType == 918) return false;
+        if (plantType == (int)MixData.PlantType.UltimateFly || plantType == (int)MixData.PlantType.AshThreePeater) return false;
         if (plantType >= 900 && plantType < 1000) return true;
         switch (plantType)
         {
-            case 216:
-            case 219:
-            case 227:
-            case 234:
-            case 240:
-            case 242:
-            case 1109:
-            case 1151:
-            case 1165:
-            case 1167:
-            case 1168:
-            case 1271:
-            case 1272:
-            case 1290:
-            case 1292:
-            case 1327:
-            case 1329:
-            case 1405:
-            case 1407:
-            case 1423:
-            case 1424:
-            case 1429:
-            case 1432:
-            case 1445:
-            case 1448:
-            case 1471:
-            case 1473:
-            case 1478:
-            case 1484:
+            case (int)MixData.PlantType.SuperMachineShardPlant:
+            case (int)MixData.PlantType.VectorPlant:
+            case (int)MixData.PlantType.DiamondImitater:
+            case (int)MixData.PlantType.DiamondPotatoNut:
+            case (int)MixData.PlantType.ObsidianWheat:
+            case (int)MixData.PlantType.EndoFlameGirl:
+            case (int)MixData.PlantType.SniperPea:
+            case (int)MixData.PlantType.SuperMachineNut:
+            case (int)MixData.PlantType.SuperSnowGatling:
+            case (int)MixData.PlantType.FireSniper:
+            case (int)MixData.PlantType.SuperGatling:
+            case (int)MixData.PlantType.SuperThreeGatling:
+            case (int)MixData.PlantType.DoomSniper:
+            case (int)MixData.PlantType.SniperPuff:
+            case (int)MixData.PlantType.SuperHypnoGatling:
+            case (int)MixData.PlantType.ChomperPumpkin:
+            case (int)MixData.PlantType.GarlicSniper:
+            case (int)MixData.PlantType.SniperPot:
+            case (int)MixData.PlantType.SuperGatlingPumpkin:
+            case (int)MixData.PlantType.SuperNutShooter:
+            case (int)MixData.PlantType.SniperChomper:
+            case (int)MixData.PlantType.StarSniper:
+            case (int)MixData.PlantType.SuperGatlingPeaMine:
+            case (int)MixData.PlantType.SuperGatlingFume:
+            case (int)MixData.PlantType.SniperScaredy:
+            case (int)MixData.PlantType.SuperGatlingBlover:
+            case (int)MixData.PlantType.SniperLily:
+            case (int)MixData.PlantType.SniperCattail:
+            case (int)MixData.PlantType.SuperGatlingGloom:
                 return true;
         }
         return TypeConfiguration.HasPlantCategory(plantType, PlantCategory.RedPlant);
@@ -541,10 +541,10 @@ public static class Lawnf
                 if (zombie.theStatus == 1) continue;
                 if (theRow >= 0 && Mathf.Abs(zombie.theZombieRow - theRow) > 1) continue;
                 if (!zombie.isMindControlled && TravelDebuff(9) && !zombie.beforeDying
-                    && (zombie.theZombieType == 24 || zombie.theZombieType == 30))
+                    && (zombie.theZombieType == (int)ZombieType.JackboxZombie || zombie.theZombieType == (int)ZombieType.SuperJackboxZombie))
                 {
                     zombie.Die(2);
-                    CreateZombie.Instance?.SetZombie(0, zombie.theZombieRow, 209, zombie.transform.position.x);
+                    CreateZombie.Instance?.SetZombie(0, zombie.theZombieRow, (int)ZombieType.JackboxJumpZombie, zombie.transform.position.x);
                     continue;
                 }
                 if (hurtZombie || zombie.isMindControlled != isMindControlled)

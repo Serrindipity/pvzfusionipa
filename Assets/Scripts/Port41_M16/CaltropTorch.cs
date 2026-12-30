@@ -75,7 +75,7 @@ public class CaltropTorch : Plant
     }
     private void SummonCaltrop()
     {
-        if (Board.Instance != null && Board.Instance.createPlant != null) Board.Instance.createPlant.SetPlant(Mathf.Clamp(thePlantColumn + 1, 0, 8), thePlantRow, 1155, isFreeSet: true);
+        if (Board.Instance != null && Board.Instance.createPlant != null) Board.Instance.createPlant.SetPlant(Mathf.Clamp(thePlantColumn + 1, 0, 8), thePlantRow, (int)MixData.PlantType.FireCaltrop, isFreeSet: true);
         CreateParticle.SetParticle(11, transform.position, Mathf.Clamp(thePlantRow, 0, 5));
     }
     private void SummonFire()

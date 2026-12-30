@@ -114,7 +114,7 @@ public class UltimateChomper : SuperChomper
             foreach (var entry in board.plantArray)
             {
                 if (entry == null || !entry.TryGetComponent<Plant>(out var plant)) continue;
-                if (plant.thePlantType != 913 && plant.thePlantType != 925) continue;
+                if (plant.thePlantType != (int)MixData.PlantType.UltimateTallNut && plant.thePlantType != (int)MixData.PlantType.UltimatePotatoNut) continue;
                 cap = 1000000000L;
                 break;
             }

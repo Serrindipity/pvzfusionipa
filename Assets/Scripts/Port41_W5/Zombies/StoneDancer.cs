@@ -17,7 +17,7 @@ public class StoneDancer : MoneyZombie
         theZombieAttackCountDown = Mathf.Max(0f, theZombieAttackCountDown);
         if (theStatus != 1 && Board.Instance != null) theButterCountDown = Mathf.Max(0f, theButterCountDown);
         if (CreateZombie.Instance != null && Board.Instance != null)
-        CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 64, transform.position.x - 0.5f, isMindControlled);
+        CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.SandJackson, transform.position.x - 0.5f, isMindControlled);
     }
 
     protected override void DieEvent()

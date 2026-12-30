@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class MoneyCorn : Cornpult
 {
-    protected override int GetBulletType() => thePlantType == 1138 ? (int)CreateBullet.BulletType.Bullet_silverKernal : (int)CreateBullet.BulletType.Bullet_goldKernal;
-    protected override int GetBulletType2() => thePlantType == 1138 ? (int)CreateBullet.BulletType.Bullet_silverButter : (int)CreateBullet.BulletType.Bullet_goldButter;
+    protected override int GetBulletType() => thePlantType == (int)MixData.PlantType.SilverCorn ? (int)CreateBullet.BulletType.Bullet_silverKernal : (int)CreateBullet.BulletType.Bullet_goldKernal;
+    protected override int GetBulletType2() => thePlantType == (int)MixData.PlantType.SilverCorn ? (int)CreateBullet.BulletType.Bullet_silverButter : (int)CreateBullet.BulletType.Bullet_goldButter;
 
     public void AnimSuperShoot()
     {

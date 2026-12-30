@@ -64,7 +64,7 @@ namespace GameLevel.RogueShooting
                 Shooting_成群结队.SpawnEffectInProgress = true;
                 try
                 {
-                    var replacement = board.createZombie.SetZombie(0, zombie.theZombieRow, 133,
+                    var replacement = board.createZombie.SetZombie(0, zombie.theZombieRow, (int)ZombieType.SqualourZombie,
                         zombie.transform.position.x, false);
                     if (replacement == null || !replacement.TryGetComponent<Zombie>(out var spawned)) return;
                     long health = zombie.TotalAllHealth;

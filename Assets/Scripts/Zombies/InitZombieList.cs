@@ -669,7 +669,7 @@ public partial class InitZombieList : MonoBehaviour
 			if (!IsZombiePrefabReady(zombieType))
 			{
 				if (!IsZombiePrefabReady(0)) return cost;
-				zombieType = 0;
+				zombieType = (int)ZombieType.NormalZombie;
 			}
 		}
 

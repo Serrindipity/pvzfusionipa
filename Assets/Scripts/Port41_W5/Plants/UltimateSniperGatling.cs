@@ -76,7 +76,7 @@ public class UltimateSniperGatling : Shooter
         {
             if (board == null || board.createPlant == null || !this.IsPlantActive()) return;
             var offset = Random.insideUnitCircle * .5f;
-            board.createPlant.SetPlant(thePlantColumn, thePlantRow, 255, puffV: (Vector2)shadow.transform.position + offset,
+            board.createPlant.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.BigWallNut, puffV: (Vector2)shadow.transform.position + offset,
                 isFreeSet: true);
             if (await UniTask.Delay(80, cancellationToken: token).SuppressCancellationThrow()) return;
         }

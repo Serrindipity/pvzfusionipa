@@ -46,7 +46,7 @@ public class DancePolevaulterZombie : PolevaulterZombie
 			return;
 		}
 
-		if (!isMindControlled && theZombieType == 217)
+		if (!isMindControlled && theZombieType == (int)ZombieType.SuperDancePolZombie)
 		{
 			board.SetHealthInTravel(recruit);
 		}

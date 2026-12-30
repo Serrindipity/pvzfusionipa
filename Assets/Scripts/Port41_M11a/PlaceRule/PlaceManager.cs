@@ -121,12 +121,12 @@ namespace PlaceRule
             list.Add(gridItemRule);
             list.Add(doubleBoxOverlapRule);
 
-            if (plantType == 1169) // BigPumpkin
+            if (plantType == (int)MixData.PlantType.BigPumpkin) // BigPumpkin
             {
                 list.Add(bigPumpkinRule);
                 return list;
             }
-            if (plantType == 221) // MixAnim
+            if (plantType == (int)MixData.PlantType.MixAnim) // MixAnim
             {
                 return list;
             }
@@ -139,16 +139,16 @@ namespace PlaceRule
 
             list.Add(roofRule);
 
-            if (plantType == 244) // MixBomb
+            if (plantType == (int)MixData.PlantType.MixBomb) // MixBomb
             {
                 list.Add(mixBombRule);
                 return list;
             }
-            if (plantType == 245) // Imitater
+            if (plantType == (int)MixData.PlantType.Imitater) // Imitater
             {
                 return list;
             }
-            if (plantType == 256) // Present
+            if (plantType == (int)MixData.PlantType.Present) // Present
             {
                 list.Add(presentRule);
                 return list;

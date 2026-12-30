@@ -35,7 +35,7 @@ public class Bamboo : Plant
         if (zombie == null || multiplier <= 0f || thePlantHealth <= 0) return;
         switch (zombie.theZombieType)
         {
-            case 44: case 46: case 97: case 231: case 244: case 247: case 260: case 261: case 339:
+            case (int)ZombieType.ZombieBoss: case (int)ZombieType.ZombieBoss2: case (int)ZombieType.SnowCrab: case (int)ZombieType.HorseBoss: case (int)ZombieType.UltimateSwordZombie: case (int)ZombieType.VoodooDollZombie: case (int)ZombieType.FootballBoss: case (int)ZombieType.JacksonDriverBoss: case (int)ZombieType.UltimateFootballDrownBoss:
                 return;
         }
         float health = zombie.theHealth + zombie.theFirstArmorHealth;

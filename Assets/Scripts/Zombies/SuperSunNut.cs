@@ -30,7 +30,7 @@ public class SuperSunNut : WallNut
 			return;
 		}
 
-		GameObject spawned = CreatePlant.Instance?.SetPlant(thePlantColumn + 1, thePlantRow, 251, isFreeSet: true);
+		GameObject spawned = CreatePlant.Instance?.SetPlant(thePlantColumn + 1, thePlantRow, (int)MixData.PlantType.BigSunNut, isFreeSet: true);
 		if (spawned == null || !spawned.TryGetComponent(out summonedNut) || summonedNut.shadow == null) return;
 
 		Vector3 position = summonedNut.shadow.transform.position + Vector3.up * 0.5f;

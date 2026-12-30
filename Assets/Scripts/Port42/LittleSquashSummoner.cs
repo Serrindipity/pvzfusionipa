@@ -92,19 +92,19 @@ public class LittleSquashSummoner
 
 		string path = squash.thePlantType switch
 		{
-			1363 => "items/littlesquash/LittleSquash_corn",
-			1441 => "items/littlesquash/LittleSquash_star",
-			1343 => "items/littlesquash/LittleSquash_melon",
-			1344 => "items/littlesquash/LittleSquash_cherry",
-			965 => "items/littlesquash/LittleSquash_nuclear",
-			1229 => "items/littlesquash/LittleSquash_hypno",
-			248 => "items/littlesquash/LittleSquash_lour",
+			(int)MixData.PlantType.SquashCorn => "items/littlesquash/LittleSquash_corn",
+			(int)MixData.PlantType.StarSquash => "items/littlesquash/LittleSquash_star",
+			(int)MixData.PlantType.SquashMelon => "items/littlesquash/LittleSquash_melon",
+			(int)MixData.PlantType.CherrySquash => "items/littlesquash/LittleSquash_cherry",
+			(int)MixData.PlantType.NuclearSquash => "items/littlesquash/LittleSquash_nuclear",
+			(int)MixData.PlantType.HypnoSquash => "items/littlesquash/LittleSquash_hypno",
+			(int)MixData.PlantType.Squalour => "items/littlesquash/LittleSquash_lour",
 			902 or (int)PlantType.JalaSquash => "items/littlesquash/LittleSquash_jala",
 			_ => "items/littlesquash/LittleSquash"
 		};
 
 		GameObject prefab = Resources.Load<GameObject>(path);
-		if (prefab == null && squash.thePlantType == 965)
+		if (prefab == null && squash.thePlantType == (int)MixData.PlantType.NuclearSquash)
 			prefab = Resources.Load<GameObject>("items/littlesquash/LittleSquash_doom");
 		if (prefab == null)
 			prefab = prefabFallback?.Invoke(squash.thePlantType);
@@ -129,7 +129,7 @@ public class LittleSquashSummoner
 		summoned.maxCrashCount = 6;
 		summoned.theDamage = Mathf.Max(1, squash.attackDamage / 8);
 
-		if (squash.thePlantType == 1059)
+		if (squash.thePlantType == (int)MixData.PlantType.SquashTorch)
 		{
 			summoned.theDamage = 225;
 		}
@@ -169,7 +169,7 @@ public class LittleSquashSummoner
 				}
 			};
 		}
-		else if (squash.thePlantType == 902 || squash.thePlantType == (int)PlantType.JalaSquash)
+		else if (squash.thePlantType == (int)MixData.PlantType.UltimateTorch || squash.thePlantType == (int)PlantType.JalaSquash)
 		{
 			summoned.theDamage = 1800;
 			var boardRef = owner.board;

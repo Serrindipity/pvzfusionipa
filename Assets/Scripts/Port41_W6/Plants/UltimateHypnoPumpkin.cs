@@ -34,7 +34,7 @@ public class UltimateHypnoPumpkin : HypnoPumpkin
             if (!target.isMindControlled) continue;
             ParticleManager.Instance?.SetParticle(99, origin, pumpkin.thePlantRow);
             foreach (var plant in Lawnf.Get1x1Plants(pumpkin.thePlantColumn, pumpkin.thePlantRow))
-                if (plant != null && plant.thePlantType != 924)
+                if (plant != null && plant.thePlantType != (int)MixData.PlantType.UltimateHypno)
                     plant.ModifyTempDamage(PlantDamageAdder.UltimateHypnoPumpkin, bonus, 1f, false);
             break;
         }
@@ -76,7 +76,7 @@ public class UltimateHypnoPumpkin : HypnoPumpkin
 
         Plant next = null;
         foreach (var plant in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
-            if (plant != null && plant.thePlantType == 924) { next = plant; break; }
+            if (plant != null && plant.thePlantType == (int)MixData.PlantType.UltimateHypno) { next = plant; break; }
         if (boostedHypno != null && boostedHypno != next)
             boostedHypno.ModifyDamage(PlantDamageAdder.UltimateHypnoPumpkin, 0f);
         boostedHypno = next;

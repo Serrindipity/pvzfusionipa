@@ -75,7 +75,7 @@ public class Wheel : InGameTool
     }
     private static bool CanPickUp(Plant plant) =>
         plant != null && plant.thePlantHealth > 0 && !plant.dieMeansLose
-        && plant.thePlantType != 1151 && !(plant is Plantwalker);
+        && plant.thePlantType != (int)MixData.PlantType.SuperMachineNut && !(plant is Plantwalker);
 
     public override void Use(Mouse mouse)
     {

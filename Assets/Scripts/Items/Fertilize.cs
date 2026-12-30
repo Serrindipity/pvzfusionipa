@@ -107,7 +107,7 @@ public class Fertilize : Bucket
 			{
 				continue;
 			}
-			if (component.thePlantType == 906)
+			if (component.thePlantType == (int)MixData.PlantType.ObsidianSpike)
 			{
 				component.Recover(450);
 			}
@@ -123,29 +123,29 @@ public class Fertilize : Bucket
 			if (component is ThreeSeaShroom seaShroom) seaShroom.Mature();
 			switch (component.thePlantType)
 			{
-			case 3:
+			case (int)MixData.PlantType.WallNut:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1027, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.TallNut, null, default(Vector2), isFreeSet: true);
 				break;
-			case 1043:
+			case (int)MixData.PlantType.DoomFume:
 				component.GetComponent<DoomFume>().thePlantAttackCountDown = 0.5f;
 				break;
-			case 1031:
+			case (int)MixData.PlantType.SunShroom:
 				component.GetComponent<SunShroom>().Grow();
 				break;
-			case 1058:
+			case (int)MixData.PlantType.DarkThreePeater:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 14, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.ThreePeater, null, default(Vector2), isFreeSet: true);
 				break;
-			case 17:
+			case (int)MixData.PlantType.Caltrop:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1060, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.SpikeRock, null, default(Vector2), isFreeSet: true);
 				break;
-			case 7:
+			case (int)MixData.PlantType.FumeShroom:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1070, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.GloomShroom, null, default(Vector2), isFreeSet: true);
 				break;
-			case 12:
+			case (int)MixData.PlantType.LilyPad:
 			{
 				bool flag = false;
 				foreach (Transform item in gameObject.transform)
@@ -159,17 +159,17 @@ public class Fertilize : Bucket
 				if (!flag)
 				{
 					component.Die();
-					CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1067, null, default(Vector2), isFreeSet: true);
+					CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.CattailPlant, null, default(Vector2), isFreeSet: true);
 				}
 				break;
 			}
-			case 1062:
+			case (int)MixData.PlantType.JalaCaltrop:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1075, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.FireSpikeRock, null, default(Vector2), isFreeSet: true);
 				break;
-			case 1037:
+			case (int)MixData.PlantType.IceFumeShroom:
 				component.Die();
-				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, 1072, null, default(Vector2), isFreeSet: true);
+				CreatePlant.Instance.SetPlant(thePlantColumn, thePlantRow, (int)MixData.PlantType.IceGloom, null, default(Vector2), isFreeSet: true);
 				break;
 			}
 		}

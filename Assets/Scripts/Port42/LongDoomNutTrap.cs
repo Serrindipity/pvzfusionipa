@@ -315,7 +315,7 @@ internal sealed class LongDoomNutTrap : MonoBehaviour
 	{
 		if (zombie == null) return false;
 		if (zombie.theStatus is 10 or 12 or 20 or 21 or 22 or 23 or 24 or 44) return false;
-		if (zombie.theZombieType is 44 or 46 or 231 or 260 or 261 or 339) return false;
+		if (zombie.theZombieType is (int)ZombieType.ZombieBoss or (int)ZombieType.ZombieBoss2 or (int)ZombieType.HorseBoss or (int)ZombieType.FootballBoss or (int)ZombieType.JacksonDriverBoss or (int)ZombieType.UltimateFootballDrownBoss) return false;
 		return zombie is not UltimateSnowZombie snow || !snow.boss;
 	}
 

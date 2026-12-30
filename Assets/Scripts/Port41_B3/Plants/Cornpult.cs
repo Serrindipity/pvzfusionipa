@@ -22,7 +22,7 @@ public class Cornpult : Thrower
         if (board == null || board.plantArray == null) return false;
         foreach (GameObject pGo in board.plantArray)
         {
-            if (pGo != null && pGo.TryGetComponent<Plant>(out var pot) && pot.thePlantType == 1114 && pot.thePlantColumn == thePlantColumn && pot.thePlantRow == thePlantRow)
+            if (pGo != null && pGo.TryGetComponent<Plant>(out var pot) && pot.thePlantType == (int)MixData.PlantType.CornPot && pot.thePlantColumn == thePlantColumn && pot.thePlantRow == thePlantRow)
             {
                 return true;
             }

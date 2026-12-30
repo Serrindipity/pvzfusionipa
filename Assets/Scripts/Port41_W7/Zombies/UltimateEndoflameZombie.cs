@@ -216,7 +216,7 @@ public class UltimateEndoflameZombie : Zombie
                 if (board != null && board.createPlant != null)
                 {
                     int col = Mathf.Clamp(this.GetColumn(), 0, Mathf.Max(0, board.columnNum - 1));
-                    var spawned = board.createPlant.SetPlant(col, theZombieRow, 254, isFreeSet: true);
+                    var spawned = board.createPlant.SetPlant(col, theZombieRow, (int)MixData.PlantType.EndoFlame, isFreeSet: true);
                     if (spawned != null && spawned.TryGetComponent<Plant>(out var pl))
                         pl.Die(8);
                 }

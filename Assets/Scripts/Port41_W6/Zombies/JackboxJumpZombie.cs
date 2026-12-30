@@ -56,6 +56,6 @@ public class JackboxJumpZombie : SuperPogoZombie
     {
         if (Lawnf.TravelDebuff(8)) Lawnf.ZombieExplode(transform.position, 2.5f, 900, true, false);
         if (CreateZombie.Instance != null && Board.Instance != null)
-            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, 30, transform.position.x, isMindControlled);
+            CreateZombie.Instance.SpawnCombatZombie(theZombieRow, (int)ZombieType.SuperJackboxZombie, transform.position.x, isMindControlled);
     }
 }

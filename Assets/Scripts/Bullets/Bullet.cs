@@ -474,7 +474,7 @@ public partial class Bullet : MonoBehaviour
 			return true;
 		}
 		BulletMoveWay movement = HitMoveWay;
-		if (!isZombieBullet || plant.thePlantType == 254
+		if (!isZombieBullet || plant.thePlantType == (int)MixData.PlantType.EndoFlame
 			|| (movement != BulletMoveWay.Free && plant.thePlantRow != theBulletRow))
 			return false;
 
@@ -753,11 +753,11 @@ public partial class Bullet : MonoBehaviour
 		}
 		switch (zombie.theZombieType)
 		{
-		case 14:
-		case 16:
-		case 18:
-		case 200:
-		case 201:
+		case (int)ZombieType.SubmarineZombie:
+		case (int)ZombieType.DriverZombie:
+		case (int)ZombieType.SuperDriver:
+		case (int)ZombieType.SuperSubmarine:
+		case (int)ZombieType.JacksonDriver:
 			GameAPP.PlaySound(Random.Range(14, 16));
 			break;
 		default:

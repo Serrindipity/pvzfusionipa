@@ -138,8 +138,8 @@ public class LaserBullet : MonoBehaviour
             if (hits[i].collider != null && hits[i].collider.TryGetComponent<Plant>(out var p) && p.thePlantRow == row)
             {
                 res.hitPoint = hits[i].point;
-                if ((int)p.thePlantType == 21 || (int)p.thePlantType == 1030) { res.hitType = HitType.Doom; break; }
-                if ((int)p.thePlantType == 11) { res.hitType = HitType.Ice; break; }
+                if ((int)p.thePlantType == (int)MixData.PlantType.Cactus || (int)p.thePlantType == (int)MixData.PlantType.DoubleShooter) { res.hitType = HitType.Doom; break; }
+                if ((int)p.thePlantType == (int)MixData.PlantType.DoomShroom) { res.hitType = HitType.Ice; break; }
             }
         }
         return res;

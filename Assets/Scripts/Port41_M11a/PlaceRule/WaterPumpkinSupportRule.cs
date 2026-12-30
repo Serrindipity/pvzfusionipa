@@ -20,15 +20,15 @@ namespace PlaceRule
                 if (p == null) continue;
                 switch (p.thePlantType)
                 {
-                    case 12:   // LilyPad
-                    case 252:  // CattailGirl
-                    case 366:  // Tower_lilyPad
-                    case 950:  // SolarLily
-                    case 958:  // UltimateCattail
-                    case 1067: // CattailPlant
-                    case 1068: // IceCattail
-                    case 1069: // FireCattail
-                    case 1473: // SniperLily
+                    case (int)MixData.PlantType.LilyPad:   // LilyPad
+                    case (int)MixData.PlantType.CattailGirl:  // CattailGirl
+                    case (int)MixData.PlantType.Tower_lilyPad:  // Tower_lilyPad
+                    case (int)MixData.PlantType.SolarLily:  // SolarLily
+                    case (int)MixData.PlantType.UltimateCattail:  // UltimateCattail
+                    case (int)MixData.PlantType.CattailPlant: // CattailPlant
+                    case (int)MixData.PlantType.IceCattail: // IceCattail
+                    case (int)MixData.PlantType.FireCattail: // FireCattail
+                    case (int)MixData.PlantType.SniperLily: // SniperLily
                         return true;
                 }
             }
