@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class BulletMovement
+/// <summary>Movement sums shared by the projectiles that steer themselves.</summary>
+public static class BulletMovement
 {
-    public Bullet bullet;
     public static Vector3 MoveTowardsInPlane(Vector3 from, Vector2 target, float distance)
     {
         Vector2 position = Vector2.MoveTowards(from, target, distance);
@@ -40,30 +40,5 @@ public class BulletMovement
             travel -= distanceToEdge;
         }
         return true;
-    }
-
-    public bool CanHit(Zombie zombie)
-    {
-        if (bullet != null)
-            return !bullet.hasHitTarget && BulletHitFilter.CanHit(bullet, zombie);
-        if (zombie == null || zombie.theStatus == 1) return false;
-        return Lawnf.InLandStatus(zombie.theStatus);
-    }
-
-    public bool CanSearch(Zombie zombie)
-    {
-        if (bullet != null)
-            return BulletHitFilter.CanSearch(bullet, zombie);
-        if (zombie == null || zombie.theStatus == 1) return false;
-        if (zombie.shadow != null && zombie.shadow.transform.position.x > 9.6f) return false;
-        return Lawnf.InLandStatus(zombie.theStatus);
-    }
-
-    public virtual void ShadowUpdate()
-    {
-        if (bullet == null || bullet.shadow == null) return;
-        Vector3 pos = bullet.transform.position;
-        float landY = Mouse.Instance != null ? Mouse.Instance.GetLandY(pos.x, bullet.theBulletRow) : bullet.startPosition.y;
-        bullet.shadow.transform.SetPositionAndRotation(new Vector3(pos.x, landY, bullet.shadow.transform.position.z), Quaternion.identity);
     }
 }

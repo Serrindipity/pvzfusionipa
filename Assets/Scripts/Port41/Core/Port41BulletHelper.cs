@@ -9,6 +9,8 @@ public static class Port41BulletHelper
             return null;
         }
         int safeType = (bulletType >= 0 && GameAPP.bulletPrefab[bulletType] != null) ? bulletType : 0;
+        // Firing a plain pea instead hides a missing registration, so say which one it was.
+        if (safeType != bulletType) Debug.LogError($"Bullet type {bulletType} has no prefab; firing a pea instead.");
         GameObject go = CreateBullet.Instance.SetBullet(x, y, row, safeType, movingWay);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {

@@ -26,13 +26,12 @@ Medium value, small effort.
 
 ## Larger restructuring
 
-### 4. One way to spawn a projectile (mostly done)
-- **Done:** `Port41BulletHelper.SpawnBullet` now goes through `CreateBullet.SetBullet`, so one place creates bullets. `BulletHelper.Spawn<T>` is still separate.
-- **Problem:** `CreateBullet.SetBullet`, `Port41BulletHelper.SpawnBullet` (which instantiates prefabs on its own path), `SpawnDirectionalBullet` and `SpawnLobbedBullet` each set up a bullet slightly differently.
-- **Change:** one factory that takes a description (type, row, damage, source, movement) and does all of the setup.
+### 4. One way to spawn a projectile (done)
+- **Done:** `CreateBullet.SetBullet` is the only factory. `Port41BulletHelper.SpawnBullet` and its directional and lobbed variants go through it, and the unused second factory (`BulletHelper`) is deleted. A missing registration now logs an error instead of silently firing a pea.
 
 ### 5. Replace the movement integer (steps 1 and 2 done)
 - **Done:** `theMovingWay`, `SetBullet` and `SpawnBullet` take `BulletMoveWay`, so a bullet type can no longer be passed as a movement. Making it so exposed three shots using numbers no movement has (20, 23, 203).
+- **Also done:** the unused per-movement classes are deleted; only the lob arc (`MoveWay_throw`) had callers.
 - **Problem:** movement also depends on mover components added at run time and on the `FreeAim` flag, and the hit rules depend on all three. Homing stars fired in a direction can be moved by two of them at once.
 - **Change:** one movement object per bullet, which also states whether it may hit other lanes.
 

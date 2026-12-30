@@ -50,12 +50,12 @@ using PVPScaryPot;
 using HuaLun;
 using UI;
 
-public class MoveWay_throw : BulletMovement
+/// <summary>The arc of a lobbed shot, for plants that step it themselves.</summary>
+public sealed class MoveWay_throw
 {
-    public MoveWay_throw()
-    {
-    }
-    public virtual void PositionUpdate()
+    public Bullet bullet;
+
+    public void PositionUpdate()
     {
         if (bullet == null || bullet.isLand) return;
         float dt = Time.deltaTime;
@@ -87,9 +87,5 @@ public class MoveWay_throw : BulletMovement
         float ground = mouse != null && Board.Instance != null
             ? mouse.GetLandY(x, bullet.theBulletRow) : bullet.originY;
         return ground + 0.5f;
-    }
-    public virtual void UpdateHitFilter()
-    {
-        if (bullet != null) bullet.zombieBlockType = 0;
     }
 }

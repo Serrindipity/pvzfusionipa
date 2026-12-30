@@ -205,7 +205,6 @@ public partial class Bullet : MonoBehaviour
 	private void OnDestroy()
 	{
 		UntrackFromBoard();
-		BulletHelper.hitBullets.Remove(this);
 	}
 
 	protected bool TryRecordDistinctHit(GameObject target)

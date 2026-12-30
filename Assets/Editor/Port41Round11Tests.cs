@@ -276,6 +276,19 @@ public static class Port41Round11Tests
         Require(target.Cancellations == 2 && target.Releases == 1, "E14 release over HUD cancels aim.");
     }
 
+    /// <summary>Fires a registered bullet with a chosen flight component.</summary>
+    private static T SpawnAs<T>(int type, Vector3 position, int row, int damage = -1) where T : Bullet
+    {
+        var instance = UnityEngine.Object.Instantiate(GameAPP.bulletPrefab[type], position, Quaternion.identity,
+            CreateBullet.Instance.transform);
+        var bullet = instance.AddComponent<T>();
+        bullet.theBulletType = type;
+        bullet.theBulletRow = row;
+        if (damage >= 0) bullet.theBulletDamage = damage;
+        CreateBullet.Instance.SetLayer(row, instance);
+        return bullet;
+    }
+
     private static IEnumerator TestProjectilesLive()
     {
         using var lawn = new Port41Round8BattleFixture();
@@ -284,7 +297,7 @@ public static class Port41Round11Tests
         var anotherLane = lawn.Spawn(0, 1, 5f);
         foreach (var zombie in new[] { first, second, anotherLane }) zombie.theHealth = zombie.theMaxHealth = 1000;
         var origin = new Vector3(-3f, 0.5f, 1f);
-        var piercing = BulletHelper.Spawn<Bullet_pierce>(0, origin, 0, damage: 20);
+        var piercing = SpawnAs<Bullet_pierce>(0, origin, 0, damage: 20);
         Require(piercing != null, "E14 compatible projectile template spawns through the live factory.");
         piercing.maxDistinctHits = 2;
         var primary = first.GetComponent<Collider2D>();
@@ -295,7 +308,7 @@ public static class Port41Round11Tests
             && piercing.hasHitTarget && Near(second.theHealth, 980),
             "E14 distinct targets consume the hit budget and retire the projectile.");
 
-        var track = BulletHelper.Spawn<Bullet_magicTrack>(0, origin, 0, damage: 20);
+        var track = SpawnAs<Bullet_magicTrack>(0, origin, 0, damage: 20);
         Require(track != null, "E14 homing projectile uses the same factory.");
         float deadline = Time.realtimeSinceStartup + 1f;
         while (track != null && track.zombie == null && Time.realtimeSinceStartup < deadline) yield return null;
@@ -309,8 +322,8 @@ public static class Port41Round11Tests
             "E14 homing projectile reselects a target after losing it.");
         lost.theStatus = status;
 
-        var bounce = BulletHelper.Spawn<Bullet_zombieBlock>(0, new Vector3(0.95f, -2f, 1f), 2);
-        var doubleBounce = BulletHelper.Spawn<Bullet_zombieBlock2>(0, new Vector3(0.95f, -2.5f, 1f), 3);
+        var bounce = SpawnAs<Bullet_zombieBlock>(0, new Vector3(0.95f, -2f, 1f), 2);
+        var doubleBounce = SpawnAs<Bullet_zombieBlock2>(0, new Vector3(0.95f, -2.5f, 1f), 3);
         Require(bounce != null && doubleBounce != null, "E14 both bounce types use the shared runtime path.");
         bounce.leftEdge = doubleBounce.leftEdge = -1f;
         bounce.rightEdge = doubleBounce.rightEdge = 1f;
