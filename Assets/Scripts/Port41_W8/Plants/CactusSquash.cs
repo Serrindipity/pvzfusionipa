@@ -55,7 +55,7 @@ public class CactusSquash : Squash
         {
             float ang = i * 45f;
             Vector2 dir = new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad));
-            var go = Port41BulletHelper.SpawnDirectionalBullet(transform.position.x, transform.position.y + 0.3f, thePlantRow, dir, 37, dmg, 8f, false);
+            var go = Port41BulletHelper.SpawnDirectionalBullet(transform.position.x, transform.position.y + 0.3f, thePlantRow, dir, (int)CreateBullet.BulletType.Bullet_cactus, dmg, 8f, false);
             if (go != null && go.TryGetComponent<Bullet>(out var b)) b.transform.rotation = Quaternion.Euler(0f, 0f, ang);
         }
         shootRound++;

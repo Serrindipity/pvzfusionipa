@@ -10,7 +10,7 @@ public class Weapon_star : PlayerWeapon
         for (int i = 0; i < count; i++)
         {
             float angle = i * (360f / count);
-            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 12, BulletMoveWay.Free, AttackDamage);
+            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, (int)CreateBullet.BulletType.Bullet_threeSpike, BulletMoveWay.Free, AttackDamage);
             if (go != null)
             {
                 go.transform.rotation = Quaternion.Euler(0f, 0f, angle);

@@ -21,7 +21,7 @@ public class Bullet_silverButter : Bullet_butter
 
     private void DropCoin()
     {
-        bool isSilver = theBulletType == 78;
+        bool isSilver = theBulletType == (int)CreateBullet.BulletType.Bullet_silverButter;
         Vector3 position = transform.position;
         GameAPP.PlaySound(100, 0.5f, 1f);
         CreateParticle.SetParticle(isSilver ? 67 : 44, position, theBulletRow);

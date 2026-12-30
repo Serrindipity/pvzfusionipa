@@ -20,7 +20,7 @@ public class IceBlover : DoomBlover
         for (int i = board.bulletArray.Count - 1; i >= 0; i--)
         {
             var bullet = board.bulletArray[i];
-            if (bullet != null && !bullet.isZombieBullet && bullet.theBulletType == 15)
+            if (bullet != null && !bullet.isZombieBullet && bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_snowPea)
                 board.boardAction.FirePeas(bullet, this, bullet.Damage, 97, false);
         }
     }

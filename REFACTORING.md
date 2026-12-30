@@ -35,9 +35,10 @@ Medium value, small effort.
 - **Problem:** movement also depends on mover components added at run time and on the `FreeAim` flag, and the hit rules depend on all three. Homing stars fired in a direction can be moved by two of them at once.
 - **Change:** one movement object per bullet, which also states whether it may hit other lanes.
 
-### 6. One registry for plants and bullets
-- **Problem:** numeric IDs are registered in `ResourceCatalog`, in the JSON manifests and in `CreateBullet.AddUniqueComponent`, with priority rules between them. ID 30 meaning a different projectile than the code expected broke Star Puff.
-- **Change:** one table (or ScriptableObject per entry) and named IDs.
+### 6. One registry for plants and bullets (bullet names done)
+- **Done:** `CreateBullet.BulletType` holds all 266 projectiles under the original game's names (checked against the decompiled enum), and code uses those names instead of numbers.
+- **Problem:** IDs are still registered in `ResourceCatalog`, in the JSON manifests and in `CreateBullet.AddUniqueComponent`, with priority rules between them. Plant and zombie IDs are still bare numbers.
+- **Change:** one table (or ScriptableObject per entry); name plant and zombie IDs the same way.
 
 ### 7. Catch broken links between animations and code (done)
 - **Done:** `AnimationEventTests` fails CI when a plant or zombie animation calls a method nothing has. The known unanswered events are listed there; the original has no code for them either.

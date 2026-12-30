@@ -15,7 +15,7 @@ public class Bullet_superMelon : Bullet_melon
             {
                 // Split into corn melon & melon fragments
                 var fragment = Port41BulletHelper.SpawnLobbedBullet(transform.position.x, transform.position.y + 0.3f,
-                    theBulletRow, zombie, 66, 140, 1.1f, 0.45f);
+                    theBulletRow, zombie, (int)CreateBullet.BulletType.Bullet_cornMelon, 140, 1.1f, 0.45f);
                 if (fragment != null && fragment.TryGetComponent<Bullet>(out var child))
                 {
                     child.fromType = fromType;

@@ -4,7 +4,7 @@ public class LunarCabbage : SolarCabbage
 {
     private int lightContribution;
 
-    protected override int GetBulletType() => 169;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_lunarCabbage;
 
     // LunarCabbage has no SolarCabbage recharge effect (PC AttributeEvent returns immediately).
     public override void AttributeEvent() { }

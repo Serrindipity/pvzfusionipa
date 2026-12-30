@@ -33,7 +33,7 @@ public class EndoFlameGirl : Shooter
     {
         if (board == null) return null;
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 90);
-        var go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.45f, transform.position.y + 0.35f, thePlantRow, 2, 0, dmg);
+        var go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.45f, transform.position.y + 0.35f, thePlantRow, (int)CreateBullet.BulletType.Bullet_nut, 0, dmg);
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
         return go != null ? go.GetComponent<Bullet>() : null;
     }

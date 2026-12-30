@@ -3,7 +3,7 @@ using UnityEngine;
 public class MelonPuff : Thrower
 {
 
-    protected override int GetBulletType() => 156;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_melon_small;
 
     protected override GameObject FireShot()
     {

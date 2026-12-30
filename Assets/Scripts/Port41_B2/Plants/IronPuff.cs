@@ -18,7 +18,7 @@ public class IronPuff : Shooter
 
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.3f, 0.2f, 0f));
         int damage = attackDamage;
-        GameObject shot = Port41BulletHelper.SpawnBullet(position.x + 0.1f, position.y, thePlantRow, 90, 0, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(position.x + 0.1f, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puffIronPea, 0, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet))
             return null;
 

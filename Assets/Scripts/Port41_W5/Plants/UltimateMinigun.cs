@@ -28,8 +28,8 @@ public class UltimateMinigun : Shooter
         Transform shootTr = transform.Find("Shoot");
         if (shootTr == null) shootTr = transform.Find("shoot");
         Vector3 pos = shootTr != null ? shootTr.position : (transform.position + new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f));
-        GameObject go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, 3, 0, dmg);
-        Port41BulletHelper.SpawnBullet(pos.x + 0.2f, pos.y + 0.05f, thePlantRow, 3, 0, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_superCherry, 0, dmg);
+        Port41BulletHelper.SpawnBullet(pos.x + 0.2f, pos.y + 0.05f, thePlantRow, (int)CreateBullet.BulletType.Bullet_superCherry, 0, dmg);
         GameAPP.PlaySound(Random.Range(3, 5));
         return go;
     }

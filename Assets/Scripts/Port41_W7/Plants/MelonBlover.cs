@@ -23,7 +23,7 @@ public class MelonBlover : CabbageBlover
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override int GetBulletType() => 59;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_melon;
 
     protected override GameObject FireShot() => base.FireShot();
 }

@@ -10,7 +10,7 @@ public class SuperCherryShooter : Shooter
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.SuperCherry, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_superCherry, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

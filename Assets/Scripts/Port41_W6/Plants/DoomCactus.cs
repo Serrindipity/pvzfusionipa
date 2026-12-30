@@ -11,7 +11,7 @@ public class DoomCactus : UltimateCactus
         ResetShots();
     }
 
-    protected override int GetBulletType() => 102;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_doomCactus;
 
     private void ResetShots() => shotsUntilSuper = Random.Range(1, 22);
 

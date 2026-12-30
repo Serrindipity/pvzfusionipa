@@ -41,7 +41,7 @@ public class KelpPuff : Plant
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, null, Vector3.up * 0.4f);
         int bulletType = this.GetPlantStatus() == PlantStatus.Raised
-            ? 115 : (int)CreateBullet.BulletType.Tangkelp;
+            ? 115 : (int)CreateBullet.BulletType.Bullet_kelp;
         if (GameAPP.bulletPrefab[bulletType] != null)
         {
             for (int i = 0; i < 30; i++)

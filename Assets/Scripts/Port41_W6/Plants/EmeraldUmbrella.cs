@@ -31,7 +31,7 @@ public class EmeraldUmbrella : SuperUmbrella
         shot.Damage *= Lawnf.TravelAdvanced(15) ? 4 : 2;
         shot.UmbrellaRedirected = true;
         shot.theBulletRow = row;
-        if (shot.theBulletType == 53)
+        if (shot.theBulletType == (int)CreateBullet.BulletType.Bullet_sunCabbage)
             CreateItem.Instance?.SetCoin(0, 0, (int)ItemType.LittleSun, 0, shot.transform.position);
         if (board.theMoney < board.maxMoney)
             CreateItem.Instance?.SetCoin(0, 0, (int)ItemType.SilverCoin, 0, shot.transform.position);

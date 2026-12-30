@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class MoneyMelon : Melonpult
 {
-    protected override int GetBulletType() => thePlantType == 1141 ? 81 : 82;
+    protected override int GetBulletType() => thePlantType == 1141 ? (int)CreateBullet.BulletType.Bullet_silverMelon : (int)CreateBullet.BulletType.Bullet_goldMelon;
 
     public void AnimSuperShoot()
     {
         var muzzle = transform.Find("Shoot");
-        var go = CreateBullet.Instance.SetBullet(muzzle.position.x, muzzle.position.y, thePlantRow, 83, BulletMoveWay.Cannon);
+        var go = CreateBullet.Instance.SetBullet(muzzle.position.x, muzzle.position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_goldMelonCannon, BulletMoveWay.Cannon);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

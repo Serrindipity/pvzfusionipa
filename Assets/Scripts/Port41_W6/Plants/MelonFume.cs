@@ -10,7 +10,7 @@ public class MelonFume : Melonpult
         this.SetAttributeCountdown(1f);
     }
 
-    protected override int GetBulletType() => 103;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_bigMelon;
 
     public override void AttributeEvent()
     {

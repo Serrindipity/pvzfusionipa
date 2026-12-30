@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet_cabbage_three : Bullet_cabbage
 {
-    private const int SecondaryCabbageType = 52;
+    private const int SecondaryCabbageType = (int)CreateBullet.BulletType.Bullet_cabbage;
 
     protected override void HitZombie(GameObject zombie)
     {

@@ -20,7 +20,7 @@ public class PeaChomper : Chomper
 		Vector3 position = muzzle.position;
 		// The Live mover uses 1 for rolling projectiles. PC's PeaNut mode also routes through RollingUpdate.
 		GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow,
-			(int)CreateBullet.BulletType.ZombieBlock1, BulletMoveWay.Puff);
+			(int)CreateBullet.BulletType.Bullet_zombieBlock, BulletMoveWay.Puff);
 		if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
 		{
 			bullet.Damage = attackDamage;

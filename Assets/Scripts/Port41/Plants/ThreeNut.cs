@@ -49,14 +49,14 @@ public class ThreeNut : Shooter
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.45f, 0f));
         int dmg = _crackStage == 0 ? 80 : (_crackStage == 1 ? 60 : 40);
         GameAPP.PlaySound(Random.Range(3, 5));
-        GameObject mainBullet = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow, 2, BulletMoveWay.Puff, dmg);
+        GameObject mainBullet = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Puff, dmg);
         if (thePlantRow > 0)
         {
-            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow - 1, 2, BulletMoveWay.Fly, dmg);
+            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow - 1, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Fly, dmg);
         }
         if (board != null && thePlantRow < board.roadNum - 1)
         {
-            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow + 1, 2, BulletMoveWay.Free, dmg);
+            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow + 1, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Free, dmg);
         }
         return mainBullet;
     }
@@ -86,11 +86,11 @@ public class ThreeNut : Shooter
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.45f, 0f));
         int dmg = crack == 0 ? 80 : (crack == 1 ? 60 : 40);
         GameAPP.PlaySound(Random.Range(3, 5));
-        GameObject mainBullet = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow, 2, BulletMoveWay.Puff, dmg);
+        GameObject mainBullet = Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Puff, dmg);
         if (thePlantRow > 0)
-            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow - 1, 2, BulletMoveWay.Fly, dmg);
+            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow - 1, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Fly, dmg);
         if (board != null && thePlantRow < board.roadNum - 1)
-            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow + 1, 2, BulletMoveWay.Free, dmg);
+            Port41BulletHelper.SpawnBullet(origin.x + 0.1f, origin.y, thePlantRow + 1, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Free, dmg);
         return mainBullet != null ? mainBullet.GetComponent<Bullet>() : null;
     }
 }

@@ -93,7 +93,7 @@ public class Player : Entity
             || direction.sqrMagnitude <= 0.0001f) return false;
         Vector3 origin = AimOrigin;
         var projectile = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, Row,
-            direction, 0, Mathf.Max(1, Mathf.RoundToInt(40f * basicDamage)), speed: 7f, rotateRoot: true);
+            direction, (int)BulletType.Bullet_pea, Mathf.Max(1, Mathf.RoundToInt(40f * basicDamage)), speed: 7f, rotateRoot: true);
         if (projectile == null) return false;
         if (projectile.TryGetComponent<Bullet>(out var bullet)) bullet.FreeAim = true;
         ShootingManager.SortProjectile(projectile);

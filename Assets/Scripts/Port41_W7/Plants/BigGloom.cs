@@ -30,7 +30,7 @@ public class BigGloom : Shooter
         {
             Vector2 direction = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
             var shot = Port41BulletHelper.SpawnDirectionalBullet(position.x, position.y, thePlantRow,
-                direction, (int)CreateBullet.BulletType.Puff, damage, rotateRoot: true);
+                direction, (int)CreateBullet.BulletType.Bullet_puff, damage, rotateRoot: true);
             if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
             {
                 bullet.Damage = damage;

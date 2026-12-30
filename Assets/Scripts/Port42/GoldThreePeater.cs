@@ -157,7 +157,7 @@ public class GoldThreePeater : ThreePeater
 
     private void ShootSuperVolley(int volleyIndex)
     {
-        TierTwoSweep.Fire(this, (int)CreateBullet.BulletType.Pea, volleyIndex, "Gold", 1);
+        TierTwoSweep.Fire(this, (int)CreateBullet.BulletType.Bullet_pea, volleyIndex, "Gold", 1);
     }
 
     private void StopSuper()

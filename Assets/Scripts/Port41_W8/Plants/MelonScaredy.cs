@@ -15,7 +15,7 @@ public class MelonScaredy : Melonpult
     public bool HasChargedShot { get; private set; }
     public float ChargeTime { get; private set; }
 
-    protected override int GetBulletType() => 268;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_scaredyMelon;
 
     private bool HasNearZombie()
     {

@@ -4,12 +4,12 @@ public class Cornpult : Thrower
 {
     protected override int GetBulletType()
     {
-        return 54;
+        return (int)CreateBullet.BulletType.Bullet_kernal;
     }
 
     protected override int GetBulletType2()
     {
-        return 55;
+        return (int)CreateBullet.BulletType.Bullet_butter;
     }
 
     protected virtual int GetButterDamage()

@@ -51,7 +51,7 @@ public class PetKirov : MiniPet
         Vector3 p = shoot != null ? shoot.position : transform.position;
         if (CreateBullet.Instance != null)
         {
-            var go = CreateBullet.Instance.SetBullet(p.x, p.y, thePetRow, (int)BulletType.NormalTrack, BulletMoveWay.MoveRight);
+            var go = CreateBullet.Instance.SetBullet(p.x, p.y, thePetRow, (int)BulletType.Bullet_normalTrack, BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
             {
                 b.theBulletDamage = Mathf.Max(60, Mathf.RoundToInt(damage));

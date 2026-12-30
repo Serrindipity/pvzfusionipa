@@ -10,8 +10,8 @@ public class EliteTorchWood : Plant
 			|| (bullet.theMovingWay != BulletMoveWay.MoveRight_threePeater && bullet.theBulletRow != thePlantRow))
 			return;
 
-		if (bullet.theBulletType == (int)CreateBullet.BulletType.Pea
-			|| bullet.theBulletType == (int)CreateBullet.BulletType.Potato)
+		if (bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_pea
+			|| bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_potato)
 			board.OrangeFirePea(bullet, this);
 	}
 }

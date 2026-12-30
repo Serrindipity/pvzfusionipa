@@ -45,7 +45,7 @@ public class CabbagePuff : Thrower
         return shot;
     }
 
-    protected override int GetBulletType() => 157;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_small;
 
     protected override GameObject FireShot() => FirePortBullet();
 

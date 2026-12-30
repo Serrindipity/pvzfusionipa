@@ -9,7 +9,7 @@ public class SuperSpruce : WaterSpruce
         if (board == null) return null;
 
         bool iceShot = this.GetAttributeCount() > 0;
-        int bulletType = iceShot ? 138 : 136;
+        int bulletType = iceShot ? (int)CreateBullet.BulletType.Bullet_shulkLeaf_ice : (int)CreateBullet.BulletType.Bullet_shulkLeaf_water;
         if (!GameAPP.bulletPrefab.TryGetValue(bulletType, out _)) return null;
 
         if (iceShot)

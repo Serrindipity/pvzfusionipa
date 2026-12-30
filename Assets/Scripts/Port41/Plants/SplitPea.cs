@@ -90,7 +90,7 @@ public class SplitPea : PeaShooter
             return base.Shoot1();
         }
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject obj = Port41BulletHelper.SpawnBullet(pos.x + 0.1f, pos.y, thePlantRow, 0, 0, 20);
+        GameObject obj = Port41BulletHelper.SpawnBullet(pos.x + 0.1f, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea, 0, 20);
         if (obj == null) return null;
         Bullet b = obj.GetComponent<Bullet>();
         if (b != null)

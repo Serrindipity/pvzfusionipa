@@ -27,7 +27,7 @@ public class GarlicTorch : TorchWood
             || !AdvancedTorchWood.TryGetBullet(collision, this, out var bullet))
             return;
 
-        const int redPea = (int)CreateBullet.BulletType.FirePea_red;
+        const int redPea = (int)CreateBullet.BulletType.Bullet_firePea_red;
         int damage = Mathf.RoundToInt(bullet.theBulletDamage * 1.5f);
         bool ignited = (bullet.GetType() == typeof(Pea) || bullet is PotatoPea)
             && CreateBullet.Instance != null && GameAPP.bulletPrefab[redPea] != null

@@ -22,7 +22,7 @@ public class Bullet_ultimateSun : Bullet_pierce
             foreach (var hit in Physics2D.OverlapCircleAll(center, 1.5f, LayerMask.GetMask("Bullet")))
             {
                 var bullet = hit.GetComponentInParent<Bullet>();
-                if (bullet == null || bullet.isZombieBullet != isZombieBullet || bullet.theBulletType == 165 || !consumed.Add(bullet)) continue;
+                if (bullet == null || bullet.isZombieBullet != isZombieBullet || bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateSun || !consumed.Add(bullet)) continue;
                 ParticleManager.Instance?.SetParticle(33, bullet.transform.position, bullet.theBulletRow);
                 Explode(bullet.transform.position, Damage / 10);
                 bullet.Die();

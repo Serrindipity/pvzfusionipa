@@ -23,7 +23,7 @@ public class CabbageBlover : Shooter
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override int GetBulletType() => 52;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage;
 
     protected GameObject FirePortBullet(int altOffsetY = 0)
     {

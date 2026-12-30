@@ -19,7 +19,7 @@ public class ThronsShulk : Shulkflower
         Vector3 origin = (transform.Find("Shoot") ?? transform).position;
         Vector2 direction = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
         var shot = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, thePlantRow, direction,
-            white ? 101 : 224, white ? attackDamage : attackDamage * 4, 6f, true);
+            white ? (int)CreateBullet.BulletType.Bullet_snowBall : (int)CreateBullet.BulletType.Bullet_snowBall_black, white ? attackDamage : attackDamage * 4, 6f, true);
         if (shot != null && shot.TryGetComponent(out Bullet bullet)) bullet.fromType = (MixData.PlantType)thePlantType;
     }
 }

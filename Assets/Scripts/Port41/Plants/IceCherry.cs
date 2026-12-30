@@ -8,9 +8,9 @@ public class IceCherry : Plant
     {
         if (collision.TryGetComponent<Bullet>(out var b) && !b.isZombieBullet)
         {
-            if (b.theBulletType == 1 || b.theBulletType == 3)
+            if (b.theBulletType == (int)CreateBullet.BulletType.Bullet_cherry || b.theBulletType == (int)CreateBullet.BulletType.Bullet_superCherry)
             {
-                _energy += (b.theBulletType == 3) ? 10 : 2;
+                _energy += (b.theBulletType == (int)CreateBullet.BulletType.Bullet_superCherry) ? 10 : 2;
                 b.Die();
                 FlashOnce();
                 if (_energy >= 100)

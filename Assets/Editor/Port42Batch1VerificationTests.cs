@@ -126,10 +126,10 @@ public static class Port42Batch1VerificationTests
         bucket.Die(2);
 
         // 5. Bullet manifest default damage via CreateBullet.SetBullet
-        var doomPea = CreateBullet.Instance.SetBullet(0f, 0f, 0, 123, 0);
+        var doomPea = CreateBullet.Instance.SetBullet(0f, 0f, 0, (int)CreateBullet.BulletType.Bullet_pea_doom, 0);
         Require(doomPea != null && doomPea.GetComponent<Bullet>().theBulletDamage == 40, "Bullet 123 must default to 40 damage.");
         UnityEngine.Object.Destroy(doomPea);
-        var fireCherry = CreateBullet.Instance.SetBullet(0f, 0f, 0, 105, 0);
+        var fireCherry = CreateBullet.Instance.SetBullet(0f, 0f, 0, (int)CreateBullet.BulletType.Bullet_fireCherry, 0);
         Require(fireCherry != null && fireCherry.GetComponent<Bullet>().theBulletDamage == 80, "Bullet 105 must default to 80 damage.");
         UnityEngine.Object.Destroy(fireCherry);
 

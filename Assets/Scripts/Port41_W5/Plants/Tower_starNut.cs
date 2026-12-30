@@ -63,7 +63,7 @@ public class Tower_starNut : TowerNut
         Vector3 position = shootPoint.position;
         int damage = (int)(attackDamage * basicDamage);
         // The old bullet loop translates straight shots along local right.
-        GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, 39, 0, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_star, 0, damage);
         if (shot == null) return;
 
         shot.transform.rotation = Quaternion.Euler(0f, 0f, angle);

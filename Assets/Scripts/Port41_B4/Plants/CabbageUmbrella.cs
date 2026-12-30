@@ -22,7 +22,7 @@ public class CabbageUmbrella : CornUmbrella
         var arc = bullet.GetComponent<Port41LobbedBulletMover>();
         if (arc != null) arc.InitArc(bullet.transform.position, target.Position, target.gameObject, 1.5f, 0.5f);
         else bullet.ThrowTo(target, duration: 0.5f);
-        if (bullet.theBulletType == 53)
+        if (bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_sunCabbage)
             CreateItem.Instance?.SetCoin(0, 0, (int)ItemType.LittleSun, 0, bullet.transform.position);
     }
 

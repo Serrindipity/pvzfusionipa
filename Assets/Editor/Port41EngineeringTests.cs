@@ -316,10 +316,10 @@ public static class Port41EngineeringTests
 			Require(GameAPP.plantPrefab[5008] == null && GameAPP.plantPrefab[-1] == null, "Missing asset IDs must return null.");
 			GameAPP.plantPrefab[5008] = asset;
 			GameAPP.zombiePrefab[339] = asset;
-			GameAPP.bulletPrefab[268] = asset;
+			GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_scaredyMelon] = asset;
 			GameAPP.plantPrefab[-1] = asset;
 			Require(GameAPP.plantPrefab.TryGetValue(5008, out GameObject registered) && registered == asset, "Plant above legacy maximum.");
-			Require(GameAPP.zombiePrefab[339] == asset && GameAPP.bulletPrefab[268] == asset, "High zombie and bullet IDs.");
+			Require(GameAPP.zombiePrefab[339] == asset && GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_scaredyMelon] == asset, "High zombie and bullet IDs.");
 			Require(!GameAPP.plantPrefab.TryGetValue(-1, out _), "Negative ID must stay unregistered.");
 			GameAPP.plantPrefab.Clear();
 			GameAPP.zombiePrefab.Clear();
@@ -370,7 +370,7 @@ public static class Port41EngineeringTests
 		Require(legacyAlmanac.plants.Count == 106, "Legacy LawnStrings entries.");
 
 		typeof(GameAPP).GetMethod("LoadResources", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
-		Require(GameAPP.plantPrefab[0] && GameAPP.zombiePrefab[0] && GameAPP.bulletPrefab[0] && GameAPP.audioPrefab[38] && GameAPP.musicPrefab[0], "Representative legacy assets still resolve.");
+		Require(GameAPP.plantPrefab[0] && GameAPP.zombiePrefab[0] && GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_pea] && GameAPP.audioPrefab[38] && GameAPP.musicPrefab[0], "Representative legacy assets still resolve.");
 		Debug.Log("[E1 PASS] High and missing IDs, board capacity, legacy saves, 159 preserved recipe assignments, and almanac.");
 	}
 

@@ -153,7 +153,7 @@ public class UltimateChomper : SuperChomper
 
     private Bullet FireCherry(Vector3 pos)
     {
-        var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, (int)BulletType.SuperCherry, BulletMoveWay.MoveRight);
+        var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, (int)BulletType.Bullet_superCherry, BulletMoveWay.MoveRight);
         if (go == null || !go.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = (int)((long)attackDamage * 3 / 10);
         bullet.fromType = (MixData.PlantType)thePlantType;
@@ -200,7 +200,7 @@ public class UltimateChomper : SuperChomper
                 float x = origin.x + Random.Range(-0.3f, 0.3f);
                 float y = origin.y + Random.Range(-0.3f, 0.3f);
                 GameObject projectile = CreateBullet.Instance.SetBullet(
-                    x, y, thePlantRow, (int)BulletType.SuperCherry, BulletMoveWay.Throw);
+                    x, y, thePlantRow, (int)BulletType.Bullet_superCherry, BulletMoveWay.Throw);
                 if (projectile == null || !projectile.TryGetComponent<SuperCherryBullet>(out var cherry)) continue;
                 float vx = Random.Range(6f, 10f);
                 float vy = -vx * Random.Range(0.2f, 0.5f);

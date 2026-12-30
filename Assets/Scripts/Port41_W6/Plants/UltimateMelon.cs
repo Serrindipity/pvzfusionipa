@@ -22,7 +22,7 @@ public class UltimateMelon : SuperMelon
         base.Start();
     }
 
-    protected override int GetBulletType() => skin ? 252 : 72;
+    protected override int GetBulletType() => skin ? (int)CreateBullet.BulletType.Bullet_ultimateMelon1 : (int)CreateBullet.BulletType.Bullet_ultimateMelon;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 
@@ -56,7 +56,7 @@ public class UltimateMelon : SuperMelon
     protected override void UniqueEffect(Bullet bullet)
     {
         base.UniqueEffect(bullet);
-        if (starUp && bullet is Bullet_ultimateMelon melon && (melon.theBulletType == 72 || melon.theBulletType == 252))
+        if (starUp && bullet is Bullet_ultimateMelon melon && (melon.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateMelon || melon.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateMelon1))
             melon.MarkRaised();
         if (Lawnf.TravelUltimate(12) || Random.Range(0, 100) < 35) ExtraShoot();
     }
@@ -67,7 +67,7 @@ public class UltimateMelon : SuperMelon
 
         bullet.parentPlant = gameObject;
         bullet.fromType = (MixData.PlantType)thePlantType;
-        if (bullet is Bullet_ultimateMelon melon && (melon.theBulletType == 72 || melon.theBulletType == 252))
+        if (bullet is Bullet_ultimateMelon melon && (melon.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateMelon || melon.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateMelon1))
         {
             melon.p = this.GetExtraState().butterP;
             if (starUp) melon.MarkRaised();

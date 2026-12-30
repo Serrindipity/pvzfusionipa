@@ -47,7 +47,7 @@ public class ScaredyShroom : Shooter
 
         Vector3 position = (transform.Find("Shoot") ?? transform).position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.Puff, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_puff, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

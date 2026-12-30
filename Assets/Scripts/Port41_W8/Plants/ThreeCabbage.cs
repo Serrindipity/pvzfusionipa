@@ -46,7 +46,7 @@ public class ThreeCabbage : Cabbage
         return go;
     }
 
-    protected override int GetBulletType() => 242;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_three;
 
     protected override GameObject FireShot() => FirePortBullet();
 

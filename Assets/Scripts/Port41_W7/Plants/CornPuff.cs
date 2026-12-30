@@ -22,9 +22,9 @@ public class CornPuff : Cornpult
 
     protected GameObject FirePortBullet(int altOffsetY = 0) => FireCornPuff(GetBulletType(), attackDamage, altOffsetY);
 
-    protected override int GetBulletType() => 112;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_smallKernal;
 
-    protected override int GetBulletType2() => 113;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_smallButter;
 
     protected override GameObject FireShot() => FirePortBullet();
 

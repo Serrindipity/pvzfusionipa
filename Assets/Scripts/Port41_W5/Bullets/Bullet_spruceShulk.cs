@@ -24,7 +24,7 @@ public class Bullet_spruceShulk : Bullet_spruce
             return;
 
         leaf.SetActive(false);
-        const int leafType = 94;
+        const int leafType = (int)CreateBullet.BulletType.Bullet_shulkLeaf;
         if (!GameAPP.bulletPrefab.TryGetValue(leafType, out _)) return;
 
         float side = currentDireciton.x < 0f ? -1f : 1f;

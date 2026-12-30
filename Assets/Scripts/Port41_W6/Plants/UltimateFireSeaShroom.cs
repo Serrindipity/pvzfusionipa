@@ -33,14 +33,14 @@ public class UltimateFireSeaShroom : Shooter, IChargeByFire
     protected override Bullet Shoot1()
     {
         if (board == null || board != Board.Instance || GameAPP.theGameStatus != 0
-            || GameAPP.bulletPrefab[180] == null) return null;
+            || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_ultimateCattail] == null) return null;
 
         ChargeByFire();
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.45f, 0.35f, 0f));
         float chargeScale = Lawnf.TravelUltimate(UltiBuff.炙热射线) ? .012f : .004f;
         int damage = (int)(attackDamage * (1f + this.GetAttributeCount() * chargeScale) * (1f + thisCount * .08f));
         if (Lawnf.TravelUltimate(UltiBuff.三昧真火)) damage *= 3;
-        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 180,
+        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_ultimateCattail,
             BulletMoveWay.MoveRight, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 

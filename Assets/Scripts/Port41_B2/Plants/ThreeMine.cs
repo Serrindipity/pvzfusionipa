@@ -38,7 +38,7 @@ public class ThreeMine : ThreePeater
         if (IsRaised && shootingTimer <= 0f) base.PlantShootUpdate();
     }
 
-    protected override int GetBulletType() => Lawnf.TravelAdvanced(AdvBuff.Shooting_三线雷质变) ? 231 : 7;
+    protected override int GetBulletType() => Lawnf.TravelAdvanced(AdvBuff.Shooting_三线雷质变) ? (int)CreateBullet.BulletType.Bullet_potato_explode : (int)CreateBullet.BulletType.Bullet_potato;
 
     private Vector3 ShootOrigin => Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.3f));
 

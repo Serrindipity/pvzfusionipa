@@ -24,7 +24,7 @@ public class StarPuff : StarFruit
     // Mini-stars: the ordinary star projectile, drawn smaller.
     private const float MiniStarScale = 0.6f;
 
-    protected override int GetBulletType() => 39;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_star;
 
     protected override GameObject SetBullet(Vector3 origin, Vector2 direction, int bulletType, int damage)
     {

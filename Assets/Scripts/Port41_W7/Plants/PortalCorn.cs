@@ -49,8 +49,8 @@ public class PortalCorn : Cornpult
         return shot;
     }
 
-    protected override int GetBulletType() => 119;
-    protected override int GetBulletType2() => 120;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_portal;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_portal;
 
     protected override GameObject FireShot() => FirePortBullet();
 

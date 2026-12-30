@@ -16,7 +16,7 @@ public class UltimateHypno : Shooter
         if (mag3 != null) mag3.SetActive(charge >= 3);
     }
 
-    protected override int GetBulletType() => 14;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_puffLove;
 
     public override void AttributeEvent() => this.SetPlantStatus(
         Lawnf.TravelUltimate(UltiBuff.永动机) ? PlantStatus.UltimateHypno_Charge2 : PlantStatus.Default);

@@ -64,7 +64,7 @@ public class BulletPoolManager : MonoBehaviour
         Instance = this;
         board = Board.Instance;
         pools ??= new Dictionary<BulletType, ObjectPool<Bullet>>();
-        foreach (BulletType bt in new[] { BulletType.Pea, BulletType.SnowPea, BulletType.FirePea_orange, BulletType.Cherry })
+        foreach (BulletType bt in new[] { BulletType.Bullet_pea, BulletType.Bullet_snowPea, BulletType.Bullet_firePea_orange, BulletType.Bullet_cherry })
         {
             if (!pools.ContainsKey(bt))
             {

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet_silverCoin : Bullet
 {
-    private bool IsSilver => theBulletType == 98;
+    private bool IsSilver => theBulletType == (int)CreateBullet.BulletType.Bullet_silverCoin;
 
     protected override void CheckZombie(GameObject zombie)
     {

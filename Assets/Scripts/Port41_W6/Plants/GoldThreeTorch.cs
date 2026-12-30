@@ -56,7 +56,7 @@ public class GoldThreeTorch : TorchWood
             int r = thePlantRow + dr;
             if (r >= 0 && r < 6)
             {
-                Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, transform.position.y + dr * 0.25f, r, 2, 0, finalDmg);
+                Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, transform.position.y + dr * 0.25f, r, (int)BulletType.Bullet_nut, 0, finalDmg);
             }
         }
     }
@@ -67,9 +67,9 @@ public class GoldThreeTorch : TorchWood
             return;
         b.torchWood = gameObject;
         int dmg = Mathf.RoundToInt(Mathf.Max(20, b.theBulletDamage) * (Lawnf.TravelAdvanced(20) ? 3f : 2f));
-        SetBullet(Mathf.Max(0, thePlantRow - 1), BulletType.FirePea_red, dmg, 6f, BulletMoveWay.MoveRight, -1f);
-        SetBullet(thePlantRow, BulletType.FirePea_red, dmg, 6f, BulletMoveWay.MoveRight, 0f);
-        SetBullet(Mathf.Min(5, thePlantRow + 1), BulletType.FirePea_red, dmg, 6f, BulletMoveWay.MoveRight, 1f);
+        SetBullet(Mathf.Max(0, thePlantRow - 1), BulletType.Bullet_firePea_red, dmg, 6f, BulletMoveWay.MoveRight, -1f);
+        SetBullet(thePlantRow, BulletType.Bullet_firePea_red, dmg, 6f, BulletMoveWay.MoveRight, 0f);
+        SetBullet(Mathf.Min(5, thePlantRow + 1), BulletType.Bullet_firePea_red, dmg, 6f, BulletMoveWay.MoveRight, 1f);
         b.Die();
     }
 

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SunGatlingPuff : Shooter
 {
-    private const int SunSpike = 95;
+    private const int SunSpike = (int)CreateBullet.BulletType.Bullet_sunSpike;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 

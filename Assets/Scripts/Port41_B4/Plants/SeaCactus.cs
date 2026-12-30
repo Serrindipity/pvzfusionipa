@@ -25,7 +25,7 @@ public class SeaCactus : Shooter
     protected override Bullet Shoot1()
     {
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Puff, 0, attackDamage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puff, 0, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.fromType = (MixData.PlantType)thePlantType;
@@ -80,7 +80,7 @@ public class SeaCactus : Shooter
         if (board == null || GameAPP.theGameStatus != 0) return null;
 
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot2, new Vector3(0.45f, 0.35f, 0f));
-        GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, 37, BulletMoveWay.Left, attackDamage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_cactus, BulletMoveWay.Left, attackDamage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.fromType = (MixData.PlantType)thePlantType;

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SplitPuff : SplitPea
 {
-    private const int ProjectileType = (int)CreateBullet.BulletType.PuffPea;
+    private const int ProjectileType = (int)CreateBullet.BulletType.Bullet_puffPea;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 

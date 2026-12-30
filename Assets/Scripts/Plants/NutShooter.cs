@@ -38,7 +38,7 @@ public class NutShooter : Shooter
 
 		Vector3 position = (transform.Find("Shoot") ?? transform).position;
 		// The stock Bullet maps the PC PeaNut movement (10) to its rolling branch (1).
-		GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.2f, position.y, thePlantRow, 2, BulletMoveWay.Puff);
+		GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.2f, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_nut, BulletMoveWay.Puff);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
 		bullet.Damage = attackDamage;

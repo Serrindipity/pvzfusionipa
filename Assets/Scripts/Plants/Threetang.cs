@@ -29,7 +29,7 @@ public class Threetang : Tanglekelp
 	private void FireAtRow(CreateBullet factory, Vector3 position, int row, BulletMoveWay movement)
 	{
 		if (row < 0 || row >= board.roadNum) return;
-		GameObject projectile = factory.SetBullet(position.x, position.y, row, 29, movement);
+		GameObject projectile = factory.SetBullet(position.x, position.y, row, (int)CreateBullet.BulletType.Bullet_kelp, movement);
 		if (projectile != null && projectile.TryGetComponent<Bullet>(out var bullet))
 			bullet.theBulletDamage = 20;
 	}

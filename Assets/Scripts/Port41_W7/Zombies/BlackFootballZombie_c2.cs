@@ -24,12 +24,12 @@ public class BlackFootballZombie_c2 : BlackFootballZombie_b
         origin.x += isMindControlled ? 0.4f : -0.4f;
         BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
         GameObject projectile = CreateBullet.Instance.SetBullet(
-            origin.x, origin.y, theZombieRow, (int)CreateBullet.BulletType.IronPea, movement);
+            origin.x, origin.y, theZombieRow, (int)CreateBullet.BulletType.Bullet_ironPea, movement);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;
 
         bullet.theBulletDamage = 80;
         bullet.isZombieBullet = !isMindControlled;
-        bullet.theBulletType = 268;
+        bullet.theBulletType = (int)CreateBullet.BulletType.Bullet_scaredyMelon;
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
     }
 

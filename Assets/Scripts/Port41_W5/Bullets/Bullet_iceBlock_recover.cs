@@ -9,7 +9,7 @@ public class Bullet_iceBlock_recover : Bullet_cabbage
 
     internal static void LaunchHome(Plant source, Vector3 origin, BulletStatus status = BulletStatus.Default)
     {
-        const int projectile = 137;
+        const int projectile = (int)CreateBullet.BulletType.Bullet_iceBlock_recover;
         if (source.board == null || GameAPP.theGameStatus != 0 || GameAPP.bulletPrefab[projectile] == null) return;
 
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, source.thePlantRow,

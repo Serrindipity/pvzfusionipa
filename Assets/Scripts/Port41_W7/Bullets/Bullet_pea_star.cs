@@ -9,7 +9,7 @@ public class Bullet_pea_star : Bullet
     {
         base.FixedUpdate();
         if (IsDestructionRequested || GameAPP.theGameStatus != 0 || burstsRemaining == 0
-            || CreateBullet.Instance == null || GameAPP.bulletPrefab[39] == null)
+            || CreateBullet.Instance == null || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_star] == null)
             return;
 
         timeToBurst -= Time.fixedDeltaTime;
@@ -23,7 +23,7 @@ public class Bullet_pea_star : Bullet
             float angle = (-36f + 72f * i) * Mathf.Deg2Rad;
             var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
             var shot = Port41BulletHelper.SpawnDirectionalBullet(position.x, position.y, theBulletRow,
-                direction, 39, theBulletDamage, rotateRoot: true);
+                direction, (int)CreateBullet.BulletType.Bullet_star, theBulletDamage, rotateRoot: true);
             if (shot != null && shot.TryGetComponent<Bullet>(out var star))
             {
                 star.theBulletDamage = theBulletDamage;

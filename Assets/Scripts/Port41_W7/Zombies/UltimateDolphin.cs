@@ -110,8 +110,8 @@ public class UltimateDolphin : Zombie
     }
 
     public virtual CreateBullet.BulletType GetBulletType() => theStatus == (int)ZombieStatus.Raised
-        ? CreateBullet.BulletType.SuperCherry
-        : CreateBullet.BulletType.Cherry;
+        ? CreateBullet.BulletType.Bullet_superCherry
+        : CreateBullet.BulletType.Bullet_cherry;
 
     private Bullet SpawnCherry(Vector2 position, int row, BulletMoveWay movement)
     {

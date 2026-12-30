@@ -46,7 +46,7 @@ public class PeaMelon : Melonpult
         }
     }
 
-    protected override int GetBulletType() => 264;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_peaMelon;
     public virtual int GetHeadBulletType() => 265;
     public virtual PlantType GetBasePlantType() => PlantType.Melonpult;
 

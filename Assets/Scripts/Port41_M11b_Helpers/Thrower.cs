@@ -30,7 +30,7 @@ public class Thrower : Shooter
         return nearest;
     }
 
-    protected override int GetBulletType() => 0;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea;
     protected virtual int GetBulletType2() => GetBulletType();
 
     protected override GameObject SearchZombie() => ThrowerSearchZombie()?.gameObject;

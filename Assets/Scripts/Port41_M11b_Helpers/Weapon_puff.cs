@@ -10,7 +10,7 @@ public class Weapon_puff : PlayerWeapon
         for (int i = 0; i < count; i++)
         {
             float spread = (i - (count - 1) * 0.5f) * 10f;
-            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, 9, BulletMoveWay.MoveRight_threePeater, AttackDamage);
+            var go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, row, (int)CreateBullet.BulletType.Bullet_puff, BulletMoveWay.MoveRight_threePeater, AttackDamage);
             if (go != null)
             {
                 go.transform.rotation = Quaternion.Euler(0f, 0f, spread);

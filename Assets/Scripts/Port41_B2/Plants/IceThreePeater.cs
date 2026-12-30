@@ -4,7 +4,7 @@ using UnityEngine;
 public class IceThreePeater : ThreePeater
 {
 
-    private const int IceBeanPea = 97;
+    private const int IceBeanPea = (int)CreateBullet.BulletType.Bullet_extremeSnowPea;
 
     protected override GameObject SearchZombie()
     {
@@ -30,7 +30,7 @@ public class IceThreePeater : ThreePeater
         foreach (Plant plant in nearby)
             if (plant != null && plant.thePlantType == (int)MixData.PlantType.IceBean)
                 return (CreateBullet.BulletType)IceBeanPea;
-        return CreateBullet.BulletType.SnowPea;
+        return CreateBullet.BulletType.Bullet_snowPea;
     }
 
     public new virtual Bullet Shoot1()

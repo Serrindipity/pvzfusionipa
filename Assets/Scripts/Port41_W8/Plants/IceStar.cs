@@ -22,7 +22,7 @@ public class IceStar : StarFruit
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override int GetBulletType() => 102;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_doomCactus;
 
     protected override GameObject FireShot()
     {
@@ -39,7 +39,7 @@ public class IceStar : StarFruit
 
     public new virtual Bullet Shoot1()
     {
-        if (board == null || GameAPP.bulletPrefab[243] == null)
+        if (board == null || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_star_ice] == null)
             return null;
 
         Transform origin = transform.Find("Starfruit_body");
@@ -48,7 +48,7 @@ public class IceStar : StarFruit
         Bullet first = null;
         for (int angle = 0; angle < 360; angle += 72)
         {
-            GameObject instance = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, 243, BulletMoveWay.External, attackDamage);
+            GameObject instance = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_star_ice, BulletMoveWay.External, attackDamage);
             if (instance == null || !instance.TryGetComponent<Bullet>(out var bullet))
                 continue;
 

@@ -1,6 +1,6 @@
 public class MoneyCabbage : Cabbage
 {
-    protected override int GetBulletType() => thePlantType == 1134 ? 74 : 75;
+    protected override int GetBulletType() => thePlantType == 1134 ? (int)CreateBullet.BulletType.Bullet_silverCabbage : (int)CreateBullet.BulletType.Bullet_goldCabbage;
 
     public void AnimSuperShoot()
     {

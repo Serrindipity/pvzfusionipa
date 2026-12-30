@@ -16,7 +16,7 @@ public class SnowGatlingPuff : IcePuff
     {
         if (board == null || CreateBullet.Instance == null) return null;
 
-        int projectile = attributeCountdown == 0f ? (int)CreateBullet.BulletType.IceSpark_small : 183;
+        int projectile = attributeCountdown == 0f ? (int)CreateBullet.BulletType.Bullet_smallIceSpark : (int)CreateBullet.BulletType.Bullet_smallIceSpark_skin2;
         if (GameAPP.bulletPrefab[projectile] == null) return null;
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.3f, 0.2f, 0f));
         GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, projectile, 0);

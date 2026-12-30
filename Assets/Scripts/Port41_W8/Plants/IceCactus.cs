@@ -21,7 +21,7 @@ public class IceCactus : Cactus
         EvolutionSnowSystem.RegisterSnowImmunePlant(this);
     }
 
-    protected override int GetBulletType() => 234;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cactus_ice;
 
     public override GameObject Shoot1() => ApplySource(base.Shoot1());
 

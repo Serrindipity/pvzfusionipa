@@ -4,12 +4,12 @@ public class CornMelon : Cornpult
 {
     protected override int GetBulletType()
     {
-        return 66;
+        return (int)CreateBullet.BulletType.Bullet_cornMelon;
     }
 
     protected override int GetBulletType2()
     {
-        return 67;
+        return (int)CreateBullet.BulletType.Bullet_butterMelon;
     }
 
     protected override int GetButterDamage()

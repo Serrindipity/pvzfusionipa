@@ -62,7 +62,7 @@ public class CornUmbrella : Umbrellaleaf
         var target = NearestThrowTarget(1);
         int damage = attackDamage * (UmbrellaPot != null ? 2 : 1);
         var melon = Port41BulletHelper.SpawnLobbedBullet(pos.x, pos.y, target != null ? target.theZombieRow : thePlantRow,
-            target != null ? target.gameObject : null, 59, damage);
+            target != null ? target.gameObject : null, (int)CreateBullet.BulletType.Bullet_melon, damage);
         if (melon != null && melon.TryGetComponent(out Bullet shot)) shot.fromType = (MixData.PlantType)thePlantType;
         base.Block(incoming);
     }

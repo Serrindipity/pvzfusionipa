@@ -15,7 +15,7 @@ public class SolarCabbage : Thrower
         SetAttributeCountdown(10f);
     }
 
-    protected override int GetBulletType() => 53;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_sunCabbage;
 
     public override void AttributeEvent()
     {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SuperGatlingGloom : GloomShroom
 {
-    private const int GreenPuffType = 257;
+    private const int GreenPuffType = (int)CreateBullet.BulletType.Bullet_puff_green;
 
     protected override GameObject FireShot()
     {

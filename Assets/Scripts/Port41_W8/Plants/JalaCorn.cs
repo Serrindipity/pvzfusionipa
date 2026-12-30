@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class JalaCorn : Cornpult
 {
-    protected override int GetBulletType() => 220;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_jala;
 
-    protected override int GetBulletType2() => 221;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_jala;
 
     protected override int GetButterDamage() => attackDamage + 20;
 

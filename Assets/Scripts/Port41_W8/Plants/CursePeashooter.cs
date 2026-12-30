@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CursePeashooter : PeaShooter
 {
-    private const int CursePea = 248;
+    private const int CursePea = (int)CreateBullet.BulletType.Bullet_pea_curse;
     private bool deathHandled;
 
     protected override void Start()

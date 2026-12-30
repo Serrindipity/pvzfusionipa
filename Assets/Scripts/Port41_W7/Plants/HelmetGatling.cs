@@ -28,7 +28,7 @@ public class HelmetGatling : Shooter
         if (board == null || GameAPP.theGameStatus != 0 || CreateBullet.Instance == null)
             return null;
 
-        int type = (int)CreateBullet.BulletType.IronPea;
+        int type = (int)CreateBullet.BulletType.Bullet_ironPea;
         if (++shotsSinceHelmet == 12)
         {
             shotsSinceHelmet = 0;

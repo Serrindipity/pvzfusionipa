@@ -137,7 +137,7 @@ public class PaperCherryZ : ArmorZombie
 
 		Vector3 position = head.GetChild(0).position;
 		BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
-		GameObject projectile = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y - 0.1f, theZombieRow, 3, movement);
+		GameObject projectile = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y - 0.1f, theZombieRow, (int)CreateBullet.BulletType.Bullet_superCherry, movement);
 		if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet))
 			return null;
 

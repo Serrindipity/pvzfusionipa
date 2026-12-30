@@ -64,7 +64,7 @@ public class UltimateSeaShroom : Shooter
 
     private Bullet FireSeaBullet(Vector3 origin)
     {
-        var unit = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, 182, BulletMoveWay.MoveRight);
+        var unit = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_seaShroom, BulletMoveWay.MoveRight);
         if (unit == null || !unit.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.parentPlant = gameObject;

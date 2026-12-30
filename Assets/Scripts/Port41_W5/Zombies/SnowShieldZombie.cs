@@ -22,7 +22,7 @@ public class SnowShieldZombie : ArmorZombie
     {
         if (board != null && CreateBullet.Instance != null)
         {
-            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.4f, transform.position.y + 0.3f, theZombieRow, 1, BulletMoveWay.MoveRight);
+            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.4f, transform.position.y + 0.3f, theZombieRow, (int)CreateBullet.BulletType.Bullet_cherry, BulletMoveWay.MoveRight);
             if (bGo != null && bGo.TryGetComponent<Bullet>(out var b)) { b.isZombieBullet = true; b.theBulletDamage = Mathf.Max(20, theAttackDamage); }
         }
         GameAPP.PlaySound(1);

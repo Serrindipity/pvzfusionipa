@@ -45,7 +45,7 @@ public class UltimateGatling : SuperCherryShooter
             {
                 float x = origin.x + Random.Range(-0.1f, 0.1f);
                 float y = origin.y + Random.Range(-0.1f, 0.1f);
-                var go = CreateBullet.Instance.SetBullet(x, y, thePlantRow, 16, BulletMoveWay.Track);
+                var go = CreateBullet.Instance.SetBullet(x, y, thePlantRow, (int)CreateBullet.BulletType.Bullet_snowPuffPea, BulletMoveWay.Track);
                 if (go != null && go.TryGetComponent<Bullet>(out var b))
                 {
                     b.transform.rotation = Quaternion.Euler(0f, 0f, Random.Range(-15f, 15f));
@@ -117,7 +117,7 @@ public class UltimateGatling : SuperCherryShooter
         for (int row = 0; row < board.roadNum; row++)
         {
             float y = Mouse.Instance.GetLandY(x, row) + 1f;
-            var shot = CreateBullet.Instance.SetBullet(x, y, row, 3, BulletMoveWay.MoveRight);
+            var shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Bullet_superCherry, BulletMoveWay.MoveRight);
             if (shot != null && shot.TryGetComponent<Bullet>(out var b))
             {
                 b.fromType = (MixData.PlantType)thePlantType;
@@ -129,7 +129,7 @@ public class UltimateGatling : SuperCherryShooter
     private void FireWave(Vector2 origin, float phase)
     {
         var shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow,
-            (int)CreateBullet.BulletType.SuperCherry, BulletMoveWay.Sin);
+            (int)CreateBullet.BulletType.Bullet_superCherry, BulletMoveWay.Sin);
         if (shot == null || !shot.TryGetComponent(out Bullet bullet)) return;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

@@ -5,9 +5,9 @@ public class GatlingBlackFootball : GatlingFootballZombie
 {
     public override void AnimShoot()
     {
-        int shotType = Lawnf.TravelDebuff(37) && !isMindControlled ? 229 : (int)CreateBullet.BulletType.IronPea;
+        int shotType = Lawnf.TravelDebuff(37) && !isMindControlled ? (int)CreateBullet.BulletType.Bullet_ironPea_curse : (int)CreateBullet.BulletType.Bullet_ironPea;
         Bullet bullet = FireShot(shotType, 80);
-        if (bullet != null) bullet.theBulletType = 268;
+        if (bullet != null) bullet.theBulletType = (int)CreateBullet.BulletType.Bullet_scaredyMelon;
     }
 
     public virtual void CanAttack()

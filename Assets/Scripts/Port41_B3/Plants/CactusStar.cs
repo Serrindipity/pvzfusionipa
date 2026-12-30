@@ -4,7 +4,7 @@ public class CactusStar : StarFruit
 {
     protected override int GetBulletType()
     {
-        return 42;
+        return (int)CreateBullet.BulletType.Bullet_cactusStar;
     }
 
     protected override bool SearchUniqueZombie(Zombie zombie)

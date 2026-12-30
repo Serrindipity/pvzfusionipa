@@ -4,7 +4,7 @@ public class SuperMelon : Thrower
 {
     protected override int GetBulletType()
     {
-        return 71;
+        return (int)CreateBullet.BulletType.Bullet_superMelon;
     }
 
     protected override Bullet Shoot1()

@@ -16,7 +16,7 @@ public class StarFruit : Shooter
 
     protected override int GetBulletType()
     {
-        return 39;
+        return (int)CreateBullet.BulletType.Bullet_star;
     }
 
     protected override GameObject SearchZombie()

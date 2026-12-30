@@ -16,7 +16,7 @@ public class JalaPeashooter : Shooter
 
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
         int damage = attackDamage > 0 ? attackDamage : this.CalculateAttackDamage(30);
-        GameObject obj = Port41BulletHelper.SpawnBullet(pos.x + 0.1f, pos.y, thePlantRow, 175, 0, damage);
+        GameObject obj = Port41BulletHelper.SpawnBullet(pos.x + 0.1f, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea_jala, 0, damage);
         if (obj != null && obj.TryGetComponent<Bullet>(out var bullet))
             bullet.fromType = (MixData.PlantType)thePlantType;
         GameAPP.PlaySound(Random.Range(3, 5));

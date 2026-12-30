@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class FlyingThreePeater_sp : SuperThreePeater_sp
 {
-    private const int SuperFirePea = 87;
+    private const int SuperFirePea = (int)CreateBullet.BulletType.Bullet_firePea_super;
     private bool retiring;
 
     protected override void Awake()
@@ -18,7 +18,7 @@ public class FlyingThreePeater_sp : SuperThreePeater_sp
         Transform muzzle = transform.Find("Shoot") ?? transform.Find("shoot");
         Vector3 origin = muzzle != null ? muzzle.position : transform.position + new Vector3(0.45f, 0.35f, 0f);
         int damage = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
-        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 0, 0, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea, 0, damage);
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
         return shot;
     }

@@ -3,8 +3,8 @@ using PlantType = MixData.PlantType;
 
 public class ThornsSpruce : Plant
 {
-    private const int Snowball = 101;
-    private const int BlackSnowball = 224;
+    private const int Snowball = (int)CreateBullet.BulletType.Bullet_snowBall;
+    private const int BlackSnowball = (int)CreateBullet.BulletType.Bullet_snowBall_black;
     private bool launchedResponse;
     private PlantType capturedSource;
 

@@ -4,7 +4,7 @@ public class UltimateSpring : MelonFume
 {
     private Vector2 cannonTarget;
 
-    protected override int GetBulletType() => 111;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_springMelon;
 
     protected override void UniqueEffect(Bullet bullet)
     {

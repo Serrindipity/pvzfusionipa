@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet_starFume : Bullet_pierce
 {
-    private const int StarBullet = 39;
+    private const int StarBullet = (int)CreateBullet.BulletType.Bullet_star;
 
     protected override void Awake()
     {

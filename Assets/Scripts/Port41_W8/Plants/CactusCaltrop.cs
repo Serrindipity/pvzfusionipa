@@ -18,7 +18,7 @@ public class CactusCaltrop : Caltrop
         {
             Vector2 direction = Quaternion.Euler(0f, 0f, angle) * Vector2.right;
             GameObject projectile = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, thePlantRow,
-                direction, 37, attackDamage, rotateRoot: true);
+                direction, (int)CreateBullet.BulletType.Bullet_cactus, attackDamage, rotateRoot: true);
             if (projectile != null && projectile.TryGetComponent<Bullet_cactus>(out var bullet))
             {
                 bullet.parentPlant = gameObject;

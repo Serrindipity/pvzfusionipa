@@ -443,7 +443,7 @@ public static class Port41Round98V42ParityTests
         yield return null;
         star.Shoot1();
         Require(board.bulletArray.Count(shot => shot != null && shot.fromType == PlantType.CacstusStar
-            && shot.theBulletType == 42 && shot.Damage == 30) == 5, "R98 Cactus Starfruit launches five 30-damage shots.");
+            && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_cactusStar && shot.Damage == 30) == 5, "R98 Cactus Starfruit launches five 30-damage shots.");
         ClearCombatants(board);
 
         const int landLane = 1;
@@ -451,9 +451,9 @@ public static class Port41Round98V42ParityTests
         var spike = Place<ThreeSpike>(board, PlantType.ThreeSpike, 4, landLane);
         yield return null;
         Invoke(spike, "AnimShoot");
-        yield return Wait(() => board.bulletArray.Count(shot => shot != null && shot.theBulletType == 12) == 3,
+        yield return Wait(() => board.bulletArray.Count(shot => shot != null && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_threeSpike) == 3,
             "Three Spike compensates the missing water-lane shot");
-        Require(board.bulletArray.Where(shot => shot != null && shot.theBulletType == 12)
+        Require(board.bulletArray.Where(shot => shot != null && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_threeSpike)
             .Select(shot => shot.theBulletRow).OrderBy(row => row).SequenceEqual(new[] { 0, landLane, landLane }),
             "R98 the compensation shot stays on the firing lane.");
         ClearCombatants(board);
@@ -462,7 +462,7 @@ public static class Port41Round98V42ParityTests
         Spawn(board, ZombieType.NormalZombie, 0, 7).theHealth = 10000;
         gatling.thePlantAttackCountDown = .05f;
         yield return Wait(() => board.bulletArray.Count(shot => shot != null && shot.fromType == PlantType.UltimateGatling
-            && shot.theBulletType == 3 && shot.Damage == gatling.attackDamage) >= 4, "Ultimate Gatling's animation fires four explosive peas");
+            && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_superCherry && shot.Damage == gatling.attackDamage) >= 4, "Ultimate Gatling's animation fires four explosive peas");
         gatling.SetAttributeCount(2);
         int previous = board.bulletArray.Count(shot => shot != null && shot.fromType == PlantType.UltimateGatling);
         gatling.AnimShoot();

@@ -24,7 +24,6 @@ using Unity.VisualScripting;
 using UnityEngine.U2D;
 using PlantType = MixData.PlantType;
 using Towards = Corner.Towards;
-using BulletType = CreateBullet.BulletType;
 using Layer = PlaceRule.Layer;
 using BoardTag = Board.BoardTag;
 using BLiveConfig = OpenBLive.Runtime.BLiveConfig;
@@ -59,7 +58,6 @@ public class ResourcesManager
     public readonly Dictionary<PlantType, int> plantSkinDic = new Dictionary<PlantType, int>();
     public readonly Dictionary<ZombieType, GameObject> zombiePrefabs = new Dictionary<ZombieType, GameObject>();
     public readonly Dictionary<ZombieType, Sprite> zombieSprites = new Dictionary<ZombieType, Sprite>();
-    public readonly Dictionary<BulletType, GameObject> bulletPrefabs = new Dictionary<BulletType, GameObject>();
     public readonly Dictionary<ParticleType, GameObject> particlePrefabs = new Dictionary<ParticleType, GameObject>();
     public readonly Dictionary<GridItemType, GameObject> gridItemPrefabs = new Dictionary<GridItemType, GameObject>();
     public readonly Dictionary<EquipmentType, GameObject> equipmentPrefabs = new Dictionary<EquipmentType, GameObject>();
@@ -69,7 +67,6 @@ public class ResourcesManager
     public readonly Dictionary<PetType, GameObject> petPrefabs = new Dictionary<PetType, GameObject>();
     public readonly List<PlantType> allPlants = new List<PlantType>();
     public readonly List<ZombieType> allZombieTypes = new List<ZombieType>();
-    public readonly List<BulletType> allBullets = new List<BulletType>();
     public readonly List<ParticleType> allParticles = new List<ParticleType>();
     public readonly List<GameObject> gravePrefabs = new List<GameObject>();
     public readonly Dictionary<GardenToolType, AnimTool> ToolAnimPrefabs = new Dictionary<GardenToolType, AnimTool>();
@@ -212,19 +209,6 @@ public class ResourcesManager
         return (preview ? _plantPreviews : _plantPrefabs)[type][index];
     }
 
-    private void LoadBullet()
-    {
-        foreach (BulletType bt in Enum.GetValues(typeof(BulletType)))
-        {
-            int id = (int)bt;
-            var go = GameAPP.bulletPrefab[id] ?? Resources.Load<GameObject>($"Bullet/Prefabs/{bt}");
-            if (go != null)
-            {
-                bulletPrefabs[bt] = go;
-                if (!allBullets.Contains(bt)) allBullets.Add(bt);
-            }
-        }
-    }
     private void LoadCursePlant()
     {
         LoadNormalSkin();

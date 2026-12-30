@@ -50,7 +50,7 @@ public class PetDrown : MiniPet
         Vector3 p = shoot != null ? shoot.position : transform.position;
         if (CreateBullet.Instance != null)
         {
-            var go = CreateBullet.Instance.SetBullet(p.x, p.y, nz.theZombieRow, (int)BulletType.ThreeSpike, BulletMoveWay.MoveRight);
+            var go = CreateBullet.Instance.SetBullet(p.x, p.y, nz.theZombieRow, (int)BulletType.Bullet_threeSpike, BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
                 b.theBulletDamage = Mathf.Max(40, Mathf.RoundToInt(damage));
         }

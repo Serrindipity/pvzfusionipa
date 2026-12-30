@@ -57,7 +57,7 @@ public class UltimateFume : IceDoomFume
         var source = (MixData.PlantType)thePlantType;
         for (int i = 0; i < 3; i++)
         {
-            var go = CreateBullet.Instance.SetBullet(p.x + UnityEngine.Random.Range(-0.1f, 0.2f), p.y + (i - 1) * 0.15f, thePlantRow, 24, BulletMoveWay.MoveRight);
+            var go = CreateBullet.Instance.SetBullet(p.x + UnityEngine.Random.Range(-0.1f, 0.2f), p.y + (i - 1) * 0.15f, thePlantRow, (int)CreateBullet.BulletType.Bullet_iceDoom, BulletMoveWay.MoveRight);
             if (go != null && go.TryGetComponent<Bullet>(out var b))
             {
                 b.theBulletDamage = dmg;

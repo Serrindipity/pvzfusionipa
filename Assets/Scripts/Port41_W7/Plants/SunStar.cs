@@ -30,7 +30,7 @@ public class SunStar : Plant
             if (muzzle == null) continue;
             Vector2 heading = i == 3 ? Vector2.left : (Vector2)muzzle.right;
             var shot = Port41BulletHelper.SpawnDirectionalBullet(muzzle.position.x, muzzle.position.y,
-                thePlantRow, heading, 39, attackDamage, rotateRoot: true);
+                thePlantRow, heading, (int)CreateBullet.BulletType.Bullet_star, attackDamage, rotateRoot: true);
             if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
             {
                 bullet.fromType = (MixData.PlantType)thePlantType;

@@ -5,7 +5,7 @@ public class Bullet_doom_ulti : Bullet_doom
 {
     internal DoomPaper FiringDoomPaper { get; set; }
 
-    protected override bool IsBigDoom => theBulletType == 195;
+    protected override bool IsBigDoom => theBulletType == (int)CreateBullet.BulletType.Bullet_doom_big_ulti;
 
     public static void ActionOnZombie(Zombie zombie, Bullet bullet)
     {

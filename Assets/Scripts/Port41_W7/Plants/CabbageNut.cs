@@ -1,6 +1,6 @@
 public class CabbageNut : MelonNut
 {
-    protected override int GetBulletType() => 52;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage;
 
     protected override void SaveDamage(int damage)
     {

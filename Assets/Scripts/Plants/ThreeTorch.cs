@@ -7,7 +7,7 @@ public class ThreeTorch : Plant
 	private void OnTriggerEnter2D(Collider2D collision)
 	{
 		if (!collision.TryGetComponent<Bullet>(out var bullet) || bullet.torchWood == gameObject
-			|| bullet.isZombieBullet || bullet.isHot || bullet.theBulletType != (int)CreateBullet.BulletType.Pea
+			|| bullet.isZombieBullet || bullet.isHot || bullet.theBulletType != (int)CreateBullet.BulletType.Bullet_pea
 			|| bullet.theBulletRow != thePlantRow || bullet.FreeAim || board == null || CreateBullet.Instance == null)
 			return;
 
@@ -42,7 +42,7 @@ public class ThreeTorch : Plant
 	private void LaunchFirePea(Bullet source, float x, float y, int row, BulletMoveWay moveWay)
 	{
 		// The stock board attaches the type-25 flame visual to its pea projectile.
-		GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Pea, moveWay);
+		GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Bullet_pea, moveWay);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 
 		board.YellowFirePea(bullet, this, fromThreeTorch: true);

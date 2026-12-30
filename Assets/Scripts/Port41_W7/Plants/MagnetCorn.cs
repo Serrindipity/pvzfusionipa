@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class MagnetCorn : Cornpult
 {
-    protected override int GetBulletType() => 117;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_magnet;
 
-    protected override int GetBulletType2() => 118;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_magnet;
 
     protected override int GetButterDamage() => attackDamage + 20;
 

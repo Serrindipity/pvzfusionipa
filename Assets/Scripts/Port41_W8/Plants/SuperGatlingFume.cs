@@ -41,14 +41,14 @@ public class SuperGatlingFume : PeaFume
             SuperShoot(ang, spd, pos.x + Random.Range(-0.1f, 0.2f), pos.y + Random.Range(-0.15f, 0.15f), BulletMoveWay.Free, bonusDmg);
         }
     }
-    public virtual void AnimShoot2() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, 9, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
+    public virtual void AnimShoot2() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puff, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
     public virtual Bullet Shoot2()
     {
         if (board == null) return null;
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 55);
         Transform sTr = shoot2 != null ? shoot2 : (shoot != null ? shoot : transform);
         Vector3 pos = sTr.position;
-        GameObject go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, 9, 0, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puff, 0, dmg);
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
         if (super) AddDamage();
         return go != null ? go.GetComponent<Bullet>() : null;
@@ -58,7 +58,7 @@ public class SuperGatlingFume : PeaFume
         if (board == null) return;
         float rad = angle * Mathf.Deg2Rad;
         Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-        GameObject go = Port41BulletHelper.SpawnDirectionalBullet(x, y, thePlantRow, dir, 9, dmg, speed, false);
+        GameObject go = Port41BulletHelper.SpawnDirectionalBullet(x, y, thePlantRow, dir, (int)CreateBullet.BulletType.Bullet_puff, dmg, speed, false);
         if (go != null && go.TryGetComponent<Bullet>(out var b))
         {
             b.transform.Rotate(0f, 0f, angle);

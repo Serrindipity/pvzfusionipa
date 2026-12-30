@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SnowGunZombie : Zombie
 {
-    private const int SnowballType = 101;
+    private const int SnowballType = (int)CreateBullet.BulletType.Bullet_snowBall;
     private const float TargetHeight = 0.5f;
     private bool shooting;
     private Vector2 targetPosition;

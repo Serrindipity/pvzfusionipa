@@ -22,7 +22,7 @@ public class StarSniper : SniperPea
         {
             var rotation = Quaternion.Euler(0f, 0f, angle);
             Vector2 position = center + (Vector2)(rotation * Vector3.right) * 3f;
-            var go = CreateBullet.Instance.SetBullet(position.x, position.y, row, 39, BulletMoveWay.External);
+            var go = CreateBullet.Instance.SetBullet(position.x, position.y, row, (int)CreateBullet.BulletType.Bullet_star, BulletMoveWay.External);
             if (go == null || !go.TryGetComponent<Bullet_star>(out var star)) continue;
             star.Damage = attackDamage;
             star.zombie = target.gameObject;

@@ -4,7 +4,7 @@ public class CabbageMelon : Cabbage
 {
     protected override int GetBulletType()
     {
-        return 70;
+        return (int)CreateBullet.BulletType.Bullet_cabbageMelon;
     }
 
     public override void OnCreate(int theColumn, int theRow)

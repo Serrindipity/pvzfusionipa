@@ -3,7 +3,7 @@ using UnityEngine;
 public class HypnoPeashooter : Shooter
 {
 
-    protected override int GetBulletType() => 153;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_hypnoPea;
 
     protected override void Awake()
     {

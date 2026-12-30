@@ -103,7 +103,7 @@ public static class Port41Round97VariantTests
             yield return Wait(() => plant == null && Object.FindObjectsOfType<BigStar>().Any(star =>
                 star.type == 6 && (int)star.fromType == id), $"plant {id} launches the Doom meteor");
             yield return Wait(() => board.bulletArray.Count(b => b != null && (int)b.fromType == id
-                && b.theBulletType == 41 && b.theBulletDamage == 20) >= 180, $"plant {id} emits five 36-star rings");
+                && b.theBulletType == (int)CreateBullet.BulletType.Bullet_seaStar && b.theBulletDamage == 20) >= 180, $"plant {id} emits five 36-star rings");
             foreach (var bullet in board.bulletArray.ToArray())
                 if (bullet != null && (int)bullet.fromType == id) Object.DestroyImmediate(bullet.gameObject);
         }

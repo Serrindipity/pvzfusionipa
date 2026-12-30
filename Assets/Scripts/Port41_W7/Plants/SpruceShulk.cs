@@ -24,7 +24,7 @@ public class SpruceShulk : Shooter
 
     protected GameObject FirePortBullet(int altOffsetY = 0)
     {
-        const int bulletType = 128;
+        const int bulletType = (int)CreateBullet.BulletType.Bullet_spruceShulk;
         const float muzzleOffset = 0.1f;
         if (board == null || !GameAPP.bulletPrefab.TryGetValue(bulletType, out _)) return null;
 

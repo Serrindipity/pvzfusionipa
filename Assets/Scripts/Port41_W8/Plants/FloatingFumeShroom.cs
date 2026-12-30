@@ -3,7 +3,7 @@ using System.Collections;
 
 public class FloatingFumeShroom : FumeShroom
 {
-    private const int SporeBullet = 263;
+    private const int SporeBullet = (int)CreateBullet.BulletType.Bullet_floatingFumeSpore;
     private const int RainWaves = 3;
     private uint rainGeneration;
 

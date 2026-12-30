@@ -106,9 +106,9 @@ public class SuperSnowGatling : Shooter
     {
         foreach (Plant plant in Lawnf.Get3x3Plants(thePlantColumn, thePlantRow))
         {
-            if (plant != null && plant.thePlantType == 241) return 97;
+            if (plant != null && plant.thePlantType == 241) return (int)CreateBullet.BulletType.Bullet_extremeSnowPea;
         }
-        return 15;
+        return (int)CreateBullet.BulletType.Bullet_snowPea;
     }
 
     public override void AttributeEvent()

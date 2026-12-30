@@ -11,7 +11,7 @@ public class GatlingPea : Shooter
         Transform muzzle = head != null && head.childCount > 0 ? head.GetChild(0) : transform;
         Vector3 position = muzzle.position;
         GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.Pea, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_pea, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
         bullet.Damage = attackDamage;

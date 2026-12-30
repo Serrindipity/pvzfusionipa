@@ -6,10 +6,10 @@ public class LunarMower : SolarMower
 {
     private const float BaseRecoveryPercent = 30f;
     private const float RecoveryShield = 1000f;
-    private const int LunarEssenceType = 247;
+    private const int LunarEssenceType = (int)CreateBullet.BulletType.Bullet_lunarEssence;
     private const float LunarEssenceHeight = 5f;
 
-    protected override int ShotType => (int)CreateBullet.BulletType.SnowPea;
+    protected override int ShotType => (int)CreateBullet.BulletType.Bullet_snowPea;
     protected override bool IsReactorLane(Board lawn) => true;
     protected override float ReactorInterval => 10f;
 

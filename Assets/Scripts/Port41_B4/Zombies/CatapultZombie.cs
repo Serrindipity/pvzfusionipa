@@ -90,7 +90,7 @@ public class CatapultZombie : Zombie
         basketballNum--;
         Vector3 pos = _shootPos != null ? _shootPos.position : transform.position + new Vector3(-0.4f, 0.8f, 0f);
         // Lobbed onto the plant, as the original does; a straight shot sank through the lawn.
-        GameObject bGo = Port41BulletHelper.SpawnBullet(pos.x, pos.y, theZombieRow, 58, BulletMoveWay.Throw, 60);
+        GameObject bGo = Port41BulletHelper.SpawnBullet(pos.x, pos.y, theZombieRow, (int)CreateBullet.BulletType.Bullet_basketball, BulletMoveWay.Throw, 60);
         if (bGo != null && bGo.TryGetComponent<Bullet>(out var b))
         {
             b.isZombieBullet = !isMindControlled;

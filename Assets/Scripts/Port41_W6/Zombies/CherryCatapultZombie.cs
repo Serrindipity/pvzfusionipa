@@ -4,8 +4,8 @@ public class CherryCatapultZombie : CatapultZombie
 {
     private const int StartingAmmo = 25;
     private const int CherryAmmo = 20;
-    private const int BasketballProjectile = 58;
-    private const int CherryProjectile = 3;
+    private const int BasketballProjectile = (int)CreateBullet.BulletType.Bullet_basketball;
+    private const int CherryProjectile = (int)CreateBullet.BulletType.Bullet_superCherry;
     private static readonly int ShootingParameter = Animator.StringToHash("shooting");
 
     private Plant releaseTarget;

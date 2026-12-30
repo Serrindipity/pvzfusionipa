@@ -19,7 +19,7 @@ public class UltimateHolyStar : StarFruit
         thePlantAttackCountDown += 2f;
     }
 
-    protected override int GetBulletType() => 249;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_star_holy;
     protected override bool Shootable() => true;
 
     public override void AttributeEvent()

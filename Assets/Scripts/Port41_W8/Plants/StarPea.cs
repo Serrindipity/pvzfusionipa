@@ -9,7 +9,7 @@ public class StarPea : Shooter
 
         Vector3 muzzle = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.35f, 0f));
         int damage = attackDamage;
-        GameObject shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, thePlantRow, 227, 0, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea_star, 0, damage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet))
             return shot;
 

@@ -23,7 +23,7 @@ public class CornBlover : CabbageBlover
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    protected override int GetBulletType() => Random.Range(0, 4) == 0 ? 55 : 54;
+    protected override int GetBulletType() => Random.Range(0, 4) == 0 ? (int)CreateBullet.BulletType.Bullet_butter : (int)CreateBullet.BulletType.Bullet_kernal;
 
     protected override GameObject FireShot() => base.FireShot();
 

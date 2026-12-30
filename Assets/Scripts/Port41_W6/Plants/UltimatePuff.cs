@@ -3,7 +3,7 @@ using UnityEngine;
 public class UltimatePuff : UltimateMelon
 {
 
-    protected override int GetBulletType() => CheckBuff() ? 216 : 159;
+    protected override int GetBulletType() => CheckBuff() ? (int)CreateBullet.BulletType.Bullet_ultimatePuff2 : (int)CreateBullet.BulletType.Bullet_ultimatePuff;
 
     protected override GameObject FireShot()
     {

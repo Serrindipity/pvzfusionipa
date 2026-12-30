@@ -4,6 +4,6 @@ public class GarlicCabbage : Cabbage
 {
     protected override int GetBulletType()
     {
-        return 63;
+        return (int)CreateBullet.BulletType.Bullet_garlicCabbage;
     }
 }

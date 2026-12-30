@@ -6,7 +6,7 @@ public class GarlicUltimateChomper : UltimateChomper
     {
         if (board == null || CreateBullet.Instance == null) return;
         Vector3 pos = (transform.Find("Shoot") ?? transform).position;
-        var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, 89, BulletMoveWay.MoveRight);
+        var go = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_garlicBomb, BulletMoveWay.MoveRight);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
             bullet.Damage = 300;
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);

@@ -20,7 +20,7 @@ public class SnowPeaZombie : PeaShooterZ
         if (isMindControlled) origin.x += 0.4f;
         BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
         GameObject projectile = CreateBullet.Instance.SetBullet(
-            origin.x, origin.y, theZombieRow, (int)CreateBullet.BulletType.SnowPea, movement);
+            origin.x, origin.y, theZombieRow, (int)CreateBullet.BulletType.Bullet_snowPea, movement);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet))
             return null;
 

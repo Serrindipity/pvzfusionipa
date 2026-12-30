@@ -20,7 +20,7 @@ public class ThreeSeaShroom : ThreePeater
             shoot = transform.Find("headPos2/Shoot") ?? Port41BulletHelper.FindChildRecursive(transform, "Shoot");
     }
 
-    protected override int GetBulletType() => (int)CreateBullet.BulletType.Puff;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_puff;
 
     protected override void Start()
     {

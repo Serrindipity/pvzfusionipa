@@ -13,15 +13,15 @@ public class TorchFume : TorchWood
 
         switch (AdvancedTorchWood.TorchBulletType(bullet))
         {
-            case (int)CreateBullet.BulletType.Pea:
+            case (int)CreateBullet.BulletType.Bullet_pea:
                 storedDamage = Mathf.Min(300, storedDamage + bullet.Damage);
                 foreach (Collider2D collider in bullet.GetComponentsInChildren<Collider2D>())
                     collider.enabled = false;
                 bullet.Die();
                 AnimShoot();
                 break;
-            case (int)CreateBullet.BulletType.SnowPea:
-                AdvancedTorchWood.ConvertBullet(bullet, this, (int)CreateBullet.BulletType.Pea, 0);
+            case (int)CreateBullet.BulletType.Bullet_snowPea:
+                AdvancedTorchWood.ConvertBullet(bullet, this, (int)CreateBullet.BulletType.Bullet_pea, 0);
                 break;
         }
     }

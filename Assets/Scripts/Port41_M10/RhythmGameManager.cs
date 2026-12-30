@@ -640,8 +640,8 @@ namespace RhythmGame
         {
             var creator = CreateBullet.Instance;
             if (creator == null || board == null || board != Board.Instance || board.roadNum <= 0) return;
-            var type = result == JudgeResult.Perfect ? CreateBullet.BulletType.SuperCherry
-                : result == JudgeResult.Great ? CreateBullet.BulletType.Cherry : CreateBullet.BulletType.Pea;
+            var type = result == JudgeResult.Perfect ? CreateBullet.BulletType.Bullet_superCherry
+                : result == JudgeResult.Great ? CreateBullet.BulletType.Bullet_cherry : CreateBullet.BulletType.Bullet_pea;
             int damage = result == JudgeResult.Good ? 100 : 300;
             int count = 1 + Mathf.Min(comboManager.currentCombo / 10, 5);
             float x = Lawnf.GetBoxXFromColumn(-1);

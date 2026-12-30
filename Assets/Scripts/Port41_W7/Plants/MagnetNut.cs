@@ -15,8 +15,8 @@ public class MagnetNut : WallNut
     private const float OrbitRadius = 2f;
     private const float OrbitSpeed = 3f;
     private const float BulletLifetime = 20f;
-    private const int UltimateSunBullet = 165;
-    private const int RogueBullet = 245;
+    private const int UltimateSunBullet = (int)BulletType.Bullet_ultimateSun;
+    private const int RogueBullet = (int)BulletType.Bullet_pea2;
     private const BulletMoveWay Stationary = BulletMoveWay.External;
 
     private sealed class CapturedBullet

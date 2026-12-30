@@ -43,7 +43,7 @@ public class NuclearDoomCherry : Plant
         {
             float rad = i * 45f * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-            Port41BulletHelper.SpawnDirectionalBullet(shootPos.x, shootPos.y, thePlantRow, dir, 3, dmg, 8f, true);
+            Port41BulletHelper.SpawnDirectionalBullet(shootPos.x, shootPos.y, thePlantRow, dir, (int)CreateBullet.BulletType.Bullet_superCherry, dmg, 8f, true);
         }
     }
 

@@ -46,7 +46,7 @@ public class UltimateDoomScared : GatlingDoomScaredy
     {
         int shotLimit = Lawnf.TravelAdvanced(AdvBuff.核能威慑) ? 4 : 16;
         bool largeShot = ++doomTimes >= shotLimit;
-        var shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, largeShot ? 195 : 194, BulletMoveWay.MoveRight);
+        var shot = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, largeShot ? (int)CreateBullet.BulletType.Bullet_doom_big_ulti : (int)CreateBullet.BulletType.Bullet_doom_ulti, BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = (largeShot ? 6 * attackDamage : attackDamage) + bonusDamage;

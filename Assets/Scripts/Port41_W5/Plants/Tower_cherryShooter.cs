@@ -53,7 +53,7 @@ public class Tower_cherryShooter : TowerPlant
     private GameObject SpawnCherry(Vector3 position, BulletMoveWay moveWay, int damage)
     {
         GameObject projectile = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow,
-            (int)CreateBullet.BulletType.SuperCherry, moveWay, damage);
+            (int)CreateBullet.BulletType.Bullet_superCherry, moveWay, damage);
         if (projectile != null && projectile.TryGetComponent<Bullet_superCherry>(out var cherry))
         {
             cherry.fromType = (MixData.PlantType)thePlantType;

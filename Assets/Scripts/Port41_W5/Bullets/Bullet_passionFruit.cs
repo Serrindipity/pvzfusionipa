@@ -8,7 +8,7 @@ public class Bullet_passionFruit : Bullet
         if (IsDestructionRequested || zombie == null || !zombie.TryGetComponent<Zombie>(out var target)) return;
         GameAPP.PlaySound(40, .2f, 1f);
         ParticleManager.Instance?.SetParticle(102, transform.position, theBulletRow);
-        if (theBulletType != 131)
+        if (theBulletType != (int)CreateBullet.BulletType.Bullet_passionFruit2)
             target.TakeSourcedDamage(DamageType.NormalAll, Damage + (int)(target.theFirstArmorHealth * .2f), fromType);
         else
         {

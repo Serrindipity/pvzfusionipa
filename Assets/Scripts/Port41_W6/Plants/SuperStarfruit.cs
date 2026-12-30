@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SuperStarfruit : LanternStarFruit
 {
-    protected override int GetBulletType() => this.GetLightLevel() > 0 ? 48 : 39;
+    protected override int GetBulletType() => this.GetLightLevel() > 0 ? (int)CreateBullet.BulletType.Bullet_superStar : (int)CreateBullet.BulletType.Bullet_star;
 
     protected override void OnUpdate()
     {

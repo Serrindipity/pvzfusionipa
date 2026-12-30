@@ -262,7 +262,7 @@ public partial class Bullet : MonoBehaviour
     {
         ResetRebound();
         int damageToPlant;
-        if (theBulletType is 3 or 23 or 194)
+        if (theBulletType is (int)CreateBullet.BulletType.Bullet_superCherry or (int)CreateBullet.BulletType.Bullet_doom or (int)CreateBullet.BulletType.Bullet_doom_ulti)
         {
             Damage = 1000;
             damageToPlant = 500;

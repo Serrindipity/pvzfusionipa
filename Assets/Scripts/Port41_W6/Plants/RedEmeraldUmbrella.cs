@@ -10,7 +10,7 @@ public class RedEmeraldUmbrella : EmeraldUmbrella
         Vector3 origin = incoming.transform.position;
         var nearest = NearestThrowTarget(1);
         var melon = Port41BulletHelper.SpawnLobbedBullet(origin.x, origin.y, incoming.theBulletRow,
-            nearest != null ? nearest.gameObject : null, 59, attackDamage * (UmbrellaPot != null ? 2 : 1));
+            nearest != null ? nearest.gameObject : null, (int)CreateBullet.BulletType.Bullet_melon, attackDamage * (UmbrellaPot != null ? 2 : 1));
         if (melon != null && melon.TryGetComponent(out Bullet shot)) shot.fromType = (MixData.PlantType)thePlantType;
         base.Block(incoming);
     }

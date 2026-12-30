@@ -45,7 +45,7 @@ namespace GameLevel.RogueShooting
 {
     public class ShootingManager : MonoBehaviour
     {
-        internal const int TouchBoardType = 16;
+        internal const int TouchBoardType = (int)BulletType.Bullet_snowPuffPea;
         public static ShootingManager Instance;
         public static RandomZombieType randomType;
         private ShootingAlmanacDirectory unlockCatalog;

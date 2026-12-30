@@ -33,7 +33,7 @@ public class DoomPeashooter : PeaShooter
         }
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, 123, BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea_doom, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage + bonusDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

@@ -1,6 +1,6 @@
 public class IFVStar : StarFruit
 {
-    protected override int GetBulletType() => 199;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_star_ifv;
 
     protected override void Start()
     {

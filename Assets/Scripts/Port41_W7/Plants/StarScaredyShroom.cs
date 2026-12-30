@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class StarScaredyShroom : ScaredyShroom
 {
-    private const int StarProjectile = 39;
+    private const int StarProjectile = (int)CreateBullet.BulletType.Bullet_star;
     public List<Transform> shoots;
 
     protected override void Start()

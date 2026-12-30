@@ -38,7 +38,7 @@ public class SuperThreePeater_sp : SuperThreePeater
         if (await UniTask.Delay(100, cancellationToken: token).SuppressCancellationThrow()) return;
         new BoardAction(board).CreateFireLine(thePlantRow, dmg);
         float y = Mouse.Instance != null ? Mouse.Instance.GetBoxYFromRow(thePlantRow) : transform.position.y;
-        Port41BulletHelper.SpawnBullet(transform.position.x, y, thePlantRow, 87, 0, dmg);
+        Port41BulletHelper.SpawnBullet(transform.position.x, y, thePlantRow, (int)CreateBullet.BulletType.Bullet_firePea_super, 0, dmg);
     }
     public virtual async void Shoot(int row)
     {
@@ -49,10 +49,10 @@ public class SuperThreePeater_sp : SuperThreePeater
         {
             if (await UniTask.Delay(90, cancellationToken: token).SuppressCancellationThrow()) return;
             float y = Mouse.Instance != null ? Mouse.Instance.GetBoxYFromRow(row) : transform.position.y;
-            Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, y, row, 0, 0, dmg);
+            Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, y, row, (int)CreateBullet.BulletType.Bullet_pea, 0, dmg);
         }
     }
-    public virtual void Shoot1() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, 107, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
+    public virtual void Shoot1() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_firePea_ultimate, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } } }
     public virtual Bullet Shoot2()
     {
         if (board == null) return null;
@@ -61,7 +61,7 @@ public class SuperThreePeater_sp : SuperThreePeater
         {
             Shoot(r);
             float y = Mouse.Instance != null ? Mouse.Instance.GetBoxYFromRow(r) : transform.position.y;
-            var go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, y, r, 0, 0, Port41ContentBootstrap.GetPlantAttackDamage(this, 40));
+            var go = Port41BulletHelper.SpawnBullet(transform.position.x + 0.4f, y, r, (int)CreateBullet.BulletType.Bullet_pea, 0, Port41ContentBootstrap.GetPlantAttackDamage(this, 40));
             if (first == null && go != null) first = go.GetComponent<Bullet>();
         }
         return first;
@@ -79,7 +79,7 @@ public class SuperThreePeater_sp : SuperThreePeater
     {
         for (int i = 0; i < 3; i++)
         {
-            { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, 107, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
+            { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_firePea_ultimate, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
             yield return new WaitForSeconds(0.12f);
         }
     }

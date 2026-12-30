@@ -74,7 +74,7 @@ public class PlayerWeapon : MonoBehaviour, IDamageMaker
     }
     public virtual bool CanAttack(IDamageable target) => target != null && target.Team != Team;
     public virtual void OnEvoluted() { evolution++; }
-    protected virtual int GetBulletType() => 0;
+    protected virtual int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea;
 
     private void Update() => OnUpdate();
 
@@ -98,7 +98,7 @@ public class PlayerWeapon : MonoBehaviour, IDamageMaker
     {
         bool star = theWeaponType == PlayerWeaponType.Star;
         bool puff = theWeaponType == PlayerWeaponType.Puff;
-        int projectile = star ? 49 : puff ? 14 : 3;
+        int projectile = star ? (int)CreateBullet.BulletType.Bullet_ultimateStar : puff ? (int)CreateBullet.BulletType.Bullet_puffLove : (int)CreateBullet.BulletType.Bullet_superCherry;
         Vector3 origin = transform.position;
         int row = Lawnf.GetRowFromY(origin.x, origin.y);
         for (int i = 0; i < Mathf.Max(1, shootCount); i++)

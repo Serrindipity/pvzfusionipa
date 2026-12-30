@@ -56,7 +56,7 @@ public class LotusSpruce : Plant
 
     protected virtual void AnimShoot()
     {
-        const int bulletType = 139;
+        const int bulletType = (int)CreateBullet.BulletType.Bullet_lotusSpruce;
         if (board == null || !GameAPP.bulletPrefab.TryGetValue(bulletType, out _)) return;
 
         Transform muzzle = transform.Find("Shoot") ?? transform.Find("shoot");

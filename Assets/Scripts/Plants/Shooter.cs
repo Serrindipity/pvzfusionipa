@@ -90,7 +90,7 @@ public class Shooter : Attacker
         return shot != null ? shot.GetComponent<Bullet>() : null;
     }
 
-    protected virtual int GetBulletType() => 0;
+    protected virtual int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea;
     protected virtual BulletMoveWay GetBulletMoveWay() => BulletMoveWay.MoveRight;
 
     protected virtual Bullet Shoot1()

@@ -21,7 +21,7 @@ public class Bullet_helmetPea_black_big : Bullet_pierce
                 float radians = angle * Mathf.Deg2Rad;
                 Vector2 direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
                 GameObject shot = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y,
-                    theBulletRow, direction, 204, damage, 6f + 0.5f * speedStep, rotateRoot: true);
+                    theBulletRow, direction, (int)CreateBullet.BulletType.Bullet_helmetPea_black, damage, 6f + 0.5f * speedStep, rotateRoot: true);
                 if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 
                 bullet.Damage = damage;

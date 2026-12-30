@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class WaterAloes : Thrower
 {
-    private const int WaterProjectile = 132;
-    private const int IceBlockProjectile = 133;
+    private const int WaterProjectile = (int)CreateBullet.BulletType.Bullet_water;
+    private const int IceBlockProjectile = (int)CreateBullet.BulletType.Bullet_iceBlock;
     private int iceShots;
     protected override void Awake()
     {

@@ -35,10 +35,10 @@ public class CherryFume : FumeShroom
             Bullet candidate = board.bulletArray[i];
             if (!CanConvert(candidate, origin)) continue;
             Vector3 position = candidate.transform.position;
-            GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, candidate.theBulletRow, 3, candidate.theMovingWay);
+            GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, candidate.theBulletRow, (int)CreateBullet.BulletType.Bullet_superCherry, candidate.theMovingWay);
             if (shot == null || !shot.TryGetComponent<Bullet>(out var replacement)) continue;
             replacement.transform.SetPositionAndRotation(position, candidate.transform.rotation);
-            replacement.Damage = candidate.Damage * (candidate.theBulletType == 1 ? 2 : 1);
+            replacement.Damage = candidate.Damage * (candidate.theBulletType == (int)CreateBullet.BulletType.Bullet_cherry ? 2 : 1);
             replacement.fromType = candidate.fromType;
             replacement.parentPlant = candidate.parentPlant;
             replacement.StraightSpeed = candidate.StraightSpeed;
@@ -54,7 +54,7 @@ public class CherryFume : FumeShroom
     private bool CanConvert(Bullet candidate, float origin)
     {
         if (candidate == null || candidate.hasHitTarget || candidate.isZombieBullet || candidate.theBulletRow != thePlantRow
-            || candidate.theMovingWay != BulletMoveWay.MoveRight || (candidate.theBulletType != 1 && candidate.theBulletType != 105))
+            || candidate.theMovingWay != BulletMoveWay.MoveRight || (candidate.theBulletType != (int)CreateBullet.BulletType.Bullet_cherry && candidate.theBulletType != (int)CreateBullet.BulletType.Bullet_fireCherry))
             return false;
         float distance = candidate.transform.position.x - origin;
         return distance >= 0f && distance <= 7.5f;

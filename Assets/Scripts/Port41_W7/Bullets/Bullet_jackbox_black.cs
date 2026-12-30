@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Bullet_jackbox_black : Bullet
 {
-    internal const int ProjectileType = 233;
+    internal const int ProjectileType = (int)CreateBullet.BulletType.Bullet_jackbox_black;
     private bool exploded;
 
     protected override void Update()

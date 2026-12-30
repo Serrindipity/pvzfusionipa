@@ -22,7 +22,7 @@ public class CherrySuperGatling : SuperGatling
     }
 
 
-    protected override int GetBulletType() => timer > 0f ? 179 : 178;
+    protected override int GetBulletType() => timer > 0f ? (int)CreateBullet.BulletType.Bullet_pea_bombCherry : (int)CreateBullet.BulletType.Bullet_pea_threeCherry;
 
     protected override GameObject FireShot() => base.FireShot();
 }

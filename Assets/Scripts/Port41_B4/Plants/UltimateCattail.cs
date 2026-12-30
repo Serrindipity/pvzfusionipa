@@ -3,7 +3,7 @@ using UnityEngine;
 public class UltimateCattail : CattailPlant, IChargeByFire
 {
     public Transform laserFrom;
-    private const int UltimateCattailSpike = 180;
+    private const int UltimateCattailSpike = (int)CreateBullet.BulletType.Bullet_ultimateCattail;
     protected override void Awake()
     {
         base.Awake();

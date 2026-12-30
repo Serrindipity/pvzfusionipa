@@ -33,7 +33,7 @@ public class SuperDoorZombie : DoorZombie
             return;
 
         float offset = FacesRight ? 0.4f : -0.4f;
-        FireDoorProjectile(muzzle.position + Vector3.right * offset, (int)CreateBullet.BulletType.IronPea, 80);
+        FireDoorProjectile(muzzle.position + Vector3.right * offset, (int)CreateBullet.BulletType.Bullet_ironPea, 80);
     }
 
     public virtual void AttributeEvent()

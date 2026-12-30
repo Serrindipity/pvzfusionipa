@@ -49,7 +49,7 @@ public class MelonNut : WallNut
         {
             Zombie tz = allZ[Random.Range(0, allZ.Count)];
             if (tz != null && tz.theStatus != 1 && Lawnf.InLandStatus(tz.theStatus))
-                Port41BulletHelper.SpawnLobbedBullet(transform.position.x, transform.position.y + 0.4f, thePlantRow, tz.gameObject, originalBullet != null ? originalBullet.theBulletType : 59, 120, 1.5f, 0.55f);
+                Port41BulletHelper.SpawnLobbedBullet(transform.position.x, transform.position.y + 0.4f, thePlantRow, tz.gameObject, originalBullet != null ? originalBullet.theBulletType : (int)CreateBullet.BulletType.Bullet_melon, 120, 1.5f, 0.55f);
         }
     }
     public override void DieEventMustExecute(DieReason reason = DieReason.Default)
@@ -195,7 +195,7 @@ public class MelonNut : WallNut
         return closest;
     }
 
-    protected virtual int GetBulletType() => 59;
+    protected virtual int GetBulletType() => (int)CreateBullet.BulletType.Bullet_melon;
 
     protected override void FixedUpdate()
     {

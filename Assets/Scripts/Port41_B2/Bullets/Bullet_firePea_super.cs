@@ -10,7 +10,7 @@ public class Bullet_firePea_super : Bullet_pierce
 
     public override void OnFire(Plant torch)
     {
-        const int ultimateFirePea = 107;
+        const int ultimateFirePea = (int)CreateBullet.BulletType.Bullet_firePea_ultimate;
         var board = Board.Instance;
         if (torch == null || torch.thePlantType != 948 || board == null || !Lawnf.TravelAdvanced(3010)
             || ((int)fromType != 999 && (int)fromType != 5000)

@@ -114,7 +114,7 @@ public class Bullet_squashMelon : Bullet
             if (field != null && field == Board.Instance && GameAPP.bulletPrefab.TryGetValue(59, out _))
             {
                 GameObject shot = Port41BulletHelper.SpawnBullet(landing.x, landing.y + 0.7f, row,
-                    59, BulletMoveWay.Throw, damage);
+                    (int)CreateBullet.BulletType.Bullet_melon, BulletMoveWay.Throw, damage);
                 if (shot != null && shot.TryGetComponent<Bullet_melon>(out var melon))
                 {
                     melon.Damage = damage;

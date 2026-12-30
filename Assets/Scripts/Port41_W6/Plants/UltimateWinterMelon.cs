@@ -65,7 +65,7 @@ public class UltimateWinterMelon : Shooter
     {
         Vector3 origin = shoot != null ? shoot.position : transform.position;
         var go = Port41BulletHelper.SpawnLobbedBullet(origin.x, origin.y, target.theZombieRow, target.gameObject,
-            176, attackDamage, 1.8f, 1f);
+            (int)CreateBullet.BulletType.Bullet_winterMelon_ultimate, attackDamage, 1.8f, 1f);
         if (go == null || !go.TryGetComponent<Bullet_winterMelon_ultimate>(out var melon)) return null;
         melon.Damage = attackDamage;
         melon.fromType = (MixData.PlantType)thePlantType;

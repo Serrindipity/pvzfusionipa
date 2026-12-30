@@ -67,7 +67,7 @@ public class Prismflower : Attacker
             int damage = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
             Transform muzzle = transform.Find("Shoot") ?? transform.Find("shoot");
             Vector3 origin = muzzle != null ? muzzle.position : transform.position + new Vector3(0.45f, 0.35f, 0f);
-            Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 0, 0, damage);
+            Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea, 0, damage);
             GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
         }
     }
@@ -96,7 +96,7 @@ public class Prismflower : Attacker
     }
     public override void AttributeEvent()
     {
-        { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, 0, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
+        { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea, 0, _portDmg); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
     }
     public virtual GameObject CreateLine(Vector2 startPosition, Vector2 endPosition, float width = 0.14f, int row = 11)
     {

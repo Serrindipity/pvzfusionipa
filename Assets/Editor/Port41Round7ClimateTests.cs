@@ -102,9 +102,9 @@ public static class Port41Round7ClimateTests
             {
                 if (bullet == null)
                     continue;
-                sawSpruceProjectile |= bullet.theBulletRow == 1 && bullet.theBulletType == 127;
+                sawSpruceProjectile |= bullet.theBulletRow == 1 && bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_spruce;
                 sawAloeProjectile |= bullet.theBulletRow == 4 && bullet.TryGetComponent<Port41LobbedBulletMover>(out _);
-                sawCattailProjectile |= bullet.theBulletRow == 4 && bullet.theBulletType == 13;
+                sawCattailProjectile |= bullet.theBulletRow == 4 && bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_puffRandomColor;
             }
             if (spineAttacked && sawSpruceProjectile && sawAloeProjectile && sawCattailProjectile)
                 break;

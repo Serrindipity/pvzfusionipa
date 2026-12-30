@@ -40,9 +40,9 @@ public class IceCorn : Cornpult
         return shot;
     }
 
-    protected override int GetBulletType() => 201;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_ice;
 
-    protected override int GetBulletType2() => 202;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_ice;
 
     protected override GameObject FireShot() => FirePortBullet();
 

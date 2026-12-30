@@ -103,7 +103,7 @@ public class LittleSquash : MonoBehaviour
             int dmg = Mathf.Max(1, theDamage / 15);
             for (int angle = 0; angle < 360; angle += 72)
             {
-                var shotGo = CreateBullet.Instance.SetBullet(pos.x, pos.y + 0.5f, theRow, 39, BulletMoveWay.Free);
+                var shotGo = CreateBullet.Instance.SetBullet(pos.x, pos.y + 0.5f, theRow, (int)CreateBullet.BulletType.Bullet_star, BulletMoveWay.Free);
                 if (shotGo != null && shotGo.TryGetComponent<Bullet>(out var bullet))
                 {
                     bullet.Damage = dmg;
@@ -151,13 +151,13 @@ public class LittleSquash : MonoBehaviour
         {
             Vector3 position = AxisPosition;
             board.boardAction?.CreateCherryExplode(position, theRow, damage: theDamage, fromType: thePlantType);
-            if (board == Board.Instance && GameAPP.bulletPrefab[181] != null)
+            if (board == Board.Instance && GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_nuclear] != null)
             {
                 for (int angle = 0; angle < 360; angle += 30)
                 {
                     Vector2 heading = Quaternion.Euler(0f, 0f, angle) * Vector3.right;
                     var shot = Port41BulletHelper.SpawnDirectionalBullet(position.x, position.y,
-                        theRow, heading, 181, theDamage, 10f, rotateRoot: true);
+                        theRow, heading, (int)CreateBullet.BulletType.Bullet_nuclear, theDamage, 10f, rotateRoot: true);
                     if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
                         bullet.fromType = (MixData.PlantType)thePlantType;
                 }

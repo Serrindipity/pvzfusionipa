@@ -6,7 +6,7 @@ public class SeaStarfruit : StarFruit
 
     protected override int GetBulletType()
     {
-        return 41;
+        return (int)CreateBullet.BulletType.Bullet_seaStar;
     }
 
     protected override void Start()

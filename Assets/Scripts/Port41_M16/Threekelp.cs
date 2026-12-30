@@ -59,7 +59,7 @@ public class Threekelp : Tanglekelp
     {
         if (board != null && CreateBullet.Instance != null)
         {
-            var bGo = CreateBullet.Instance.SetBullet(transform.position.x + 0.4f, transform.position.y + 0.3f, thePlantRow, 5, BulletMoveWay.MoveRight);
+            var bGo = CreateBullet.Instance.SetBullet(transform.position.x + 0.4f, transform.position.y + 0.3f, thePlantRow, (int)BulletType.Bullet_zombieBlock2, BulletMoveWay.MoveRight);
             if (bGo != null && bGo.TryGetComponent<Bullet>(out var b)) b.theBulletDamage = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
         }
         GameAPP.PlaySound(5);

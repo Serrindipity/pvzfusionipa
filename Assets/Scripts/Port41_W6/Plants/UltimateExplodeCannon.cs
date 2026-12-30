@@ -36,7 +36,7 @@ public class UltimateExplodeCannon : CobCannon
     private void AnimShoot2()
     {
         Vector3 muzzle = transform.GetChild(0).position;
-        var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y + .24f, thePlantRow, 192, BulletMoveWay.Cannon);
+        var go = CreateBullet.Instance.SetBullet(muzzle.x, muzzle.y + .24f, thePlantRow, (int)CreateBullet.BulletType.Bullet_cannon_jalaNut, BulletMoveWay.Cannon);
         if (go != null && go.TryGetComponent<Bullet>(out var shot))
         {
             shot.Damage = attackDamage;

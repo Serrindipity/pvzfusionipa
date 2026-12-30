@@ -24,7 +24,7 @@ public class CabbageCannon : Thrower
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 
-    protected override int GetBulletType() => 52;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage;
 
     protected override bool DetactiveEnermy() => ThrowerSearchZombie() != null;
 

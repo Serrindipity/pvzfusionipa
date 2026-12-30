@@ -130,7 +130,7 @@ namespace GameLevel.RogueShooting
                     var target = Lawnf.GetNearestZombie(plant.transform.position, plant.thePlantRow, 14f);
                     if (target != null && target.theStatus != 1)
                     {
-                        var go = CreateBullet.Instance.SetBullet(plant.transform.position.x + 0.3f, plant.transform.position.y + 0.3f, plant.thePlantRow, 0, BulletMoveWay.MoveRight);
+                        var go = CreateBullet.Instance.SetBullet(plant.transform.position.x + 0.3f, plant.transform.position.y + 0.3f, plant.thePlantRow, (int)BulletType.Bullet_pea, BulletMoveWay.MoveRight);
                         if (go != null && go.TryGetComponent<Bullet>(out var b))
                             b.theBulletDamage = Mathf.RoundToInt(3.14159f * 100f * (1f + plant.GetAttributeFloat()));
                     }

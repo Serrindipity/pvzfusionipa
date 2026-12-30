@@ -100,7 +100,7 @@ public class BigStar : MonoBehaviour
                     var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                     Vector2 position = (Vector2)transform.position + direction * (0.5f * ring);
                     var shot = Port41BulletHelper.SpawnDirectionalBullet(position.x, position.y, 2,
-                        direction, 41, 20, 6f, true);
+                        direction, (int)CreateBullet.BulletType.Bullet_seaStar, 20, 6f, true);
                     if (shot != null && shot.TryGetComponent(out Bullet bullet)) bullet.fromType = fromType;
                 }
         }
@@ -121,7 +121,7 @@ public class BigStar : MonoBehaviour
         MixData.PlantType source, float speedMultiplier)
     {
         const int PerFrame = 30;
-        bool lumos = bulletType == 48, emperor = bulletType == 49;
+        bool lumos = bulletType == (int)CreateBullet.BulletType.Bullet_superStar, emperor = bulletType == (int)CreateBullet.BulletType.Bullet_ultimateStar;
         int row = Mathf.Clamp(Lawnf.GetRowFromY(origin.x, origin.y), 0, 5);
         for (int i = 0; i < StarsPerSplit; i++)
         {

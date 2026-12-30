@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CornFume : Plant
 {
-    private const int ButterProjectile = 55;
+    private const int ButterProjectile = (int)CreateBullet.BulletType.Bullet_butter;
     private const int ShotHealthCost = 30;
 
     protected float _portAttackTimer;

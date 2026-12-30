@@ -23,14 +23,14 @@ public class Bullet_silverCabbage : Bullet_cabbage
         else
             target.TakeSourcedDamage(DamageType.Shieldless, Damage, fromType);
 
-        CreateParticle.SetParticle(theBulletType == 74 ? 67 : 44, transform.position, theBulletRow);
+        CreateParticle.SetParticle(theBulletType == (int)CreateBullet.BulletType.Bullet_silverCabbage ? 67 : 44, transform.position, theBulletRow);
         PlaySound(target);
         Die();
     }
 
     public override void HitLand()
     {
-        CreateParticle.SetParticle(theBulletType == 74 ? 67 : 44, transform.position, theBulletRow);
+        CreateParticle.SetParticle(theBulletType == (int)CreateBullet.BulletType.Bullet_silverCabbage ? 67 : 44, transform.position, theBulletRow);
         GameAPP.PlaySound(Random.Range(0, 3), 0.5f, 1f);
         Die();
     }

@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class IronCorn : Cornpult
 {
-    protected override int GetBulletType() => 121;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_iron;
 
-    protected override int GetBulletType2() => 122;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_iron;
 
     protected override int GetButterDamage() => attackDamage + 20;
 

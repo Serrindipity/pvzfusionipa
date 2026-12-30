@@ -24,7 +24,7 @@ public class UltimatePaperZombie : Zombie
     {
         if (CreateBullet.Instance != null && Board.Instance != null)
         {
-            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.5f, transform.position.y + 0.4f, theZombieRow, 0, BulletMoveWay.MoveRight);
+            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.5f, transform.position.y + 0.4f, theZombieRow, (int)CreateBullet.BulletType.Bullet_pea, BulletMoveWay.MoveRight);
             if (bGo != null && bGo.TryGetComponent<Bullet>(out var b)) { b.isZombieBullet = true; b.theBulletDamage = Mathf.Max(20, theAttackDamage); }
         }
     }
@@ -32,7 +32,7 @@ public class UltimatePaperZombie : Zombie
     {
         if (board != null && CreateBullet.Instance != null)
         {
-            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.4f, transform.position.y + 0.3f, theZombieRow, 60, BulletMoveWay.MoveRight);
+            var bGo = CreateBullet.Instance.SetBullet(transform.position.x - 0.4f, transform.position.y + 0.3f, theZombieRow, (int)CreateBullet.BulletType.Bullet_winterMelon, BulletMoveWay.MoveRight);
             if (bGo != null && bGo.TryGetComponent<Bullet>(out var b)) { b.isZombieBullet = true; b.theBulletDamage = Mathf.Max(20, theAttackDamage); }
         }
         GameAPP.PlaySound(60);

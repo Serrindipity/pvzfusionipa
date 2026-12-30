@@ -22,7 +22,7 @@ public class DoomGatling : Shooter
         bool big = ++doomTimes >= shotLimit;
         Transform nozzle = shoot != null && shoot.childCount > 0 ? shoot.GetChild(0) : shoot;
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, nozzle, new Vector3(0.5f, 0.4f, 0f));
-        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, big ? 126 : 23, 0,
+        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, big ? (int)CreateBullet.BulletType.Bullet_doom_big : (int)CreateBullet.BulletType.Bullet_doom, 0,
             big ? attackDamage * 6 : attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 

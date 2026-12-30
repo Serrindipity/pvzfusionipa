@@ -4,6 +4,6 @@ public class FireMelon : Melonpult
 {
     protected override int GetBulletType()
     {
-        return 86;
+        return (int)CreateBullet.BulletType.Bullet_fireMelon;
     }
 }

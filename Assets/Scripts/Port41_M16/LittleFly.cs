@@ -79,7 +79,7 @@ public class LittleFly : MonoBehaviour
             return;
 
         Vector3 origin = shoot != null ? shoot.transform.position : transform.position;
-        const int cactusBulletType = 37;
+        const int cactusBulletType = (int)BulletType.Bullet_cactus;
         const BulletMoveWay flyMovement = BulletMoveWay.Fly;
         var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, target.theZombieRow, cactusBulletType, flyMovement, 30);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet))

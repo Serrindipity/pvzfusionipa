@@ -50,5 +50,5 @@ public class UltimateKelp : SuperKelp
         this.SetPlantStatus(PlantStatus.Default);
     }
 
-    protected override int KelpProjectileType => 115;
+    protected override int KelpProjectileType => (int)CreateBullet.BulletType.Bullet_goldSquashKelp;
 }

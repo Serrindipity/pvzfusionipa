@@ -3,7 +3,7 @@ using UnityEngine;
 public class SuperThreePeater : ThreePeater
 {
 
-    private const int ProjectileType = 87;
+    private const int ProjectileType = (int)CreateBullet.BulletType.Bullet_firePea_super;
     private bool retiring;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;

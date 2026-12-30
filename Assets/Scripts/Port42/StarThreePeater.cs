@@ -5,7 +5,7 @@ public class StarThreePeater : ThreePeater
     private const float sweepDuration = 10f;
     private const float sweepShotInterval = 0.1f;
     private const int sweepVolleyCount = 100;
-    private const int bulletPeaStarId = 227;
+    private const int bulletPeaStarId = (int)CreateBullet.BulletType.Bullet_pea_star;
     private const int bulletStarId = 39;
 
     private double sweepElapsed;

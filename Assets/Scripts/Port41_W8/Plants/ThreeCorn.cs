@@ -20,7 +20,7 @@ public class ThreeCorn : Cornpult
         base.Start();
     }
 
-    protected override int GetBulletType() => 28;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_squash;
 
     protected override GameObject FireShot()
     {
@@ -44,7 +44,7 @@ public class ThreeCorn : Cornpult
     }
     public virtual void LowerShoot()
     {
-        { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, 28, 0, _portDmg, thePlantType); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
+        { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40); Transform _portTr = transform.Find("Shoot") ?? transform.Find("shoot"); Vector3 _portOrig = _portTr != null ? _portTr.position : (transform.position + new Vector3(0.45f, 0.35f, 0f)); Port41BulletHelper.SpawnBullet(_portOrig.x, _portOrig.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_squash, 0, _portDmg, thePlantType); GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f); } }
     }
     protected virtual Bullet Shoot1()
     {

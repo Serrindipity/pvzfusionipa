@@ -13,7 +13,7 @@ public class MagicSnow : Shooter
         if (strongSign != null) strongSign.SetActive(Lawnf.TravelAdvanced(1022));
     }
 
-    protected override int GetBulletType() => 97;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_extremeSnowPea;
 
     protected override Bullet Shoot1()
     {

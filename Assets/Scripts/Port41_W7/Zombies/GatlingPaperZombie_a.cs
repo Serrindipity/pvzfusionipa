@@ -51,7 +51,7 @@ public class GatlingPaperZombie_a : ArmorZombie
 
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, muzzle, new Vector3(-0.5f, 0.4f, 0f));
         var spawned = CreateBullet.Instance.SetBullet(position.x, position.y, theZombieRow,
-            (int)CreateBullet.BulletType.SuperCherry, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_superCherry, BulletMoveWay.MoveRight);
         if (spawned == null || !spawned.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.isZombieBullet = !isMindControlled;
         bullet.Damage = 300;
@@ -132,7 +132,7 @@ public class GatlingPaperZombie_a : ArmorZombie
         Vector3 position = Port41BulletHelper.GetShootOrigin(transform, origin != null ? origin : muzzle,
             new Vector3(-0.5f, 0.4f, 0f));
         var spawned = CreateBullet.Instance.SetBullet(position.x, position.y, theZombieRow,
-            (int)CreateBullet.BulletType.SuperCherry, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_superCherry, BulletMoveWay.MoveRight);
         if (spawned == null || !spawned.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.isZombieBullet = !isMindControlled;
         bullet.Damage = damage;

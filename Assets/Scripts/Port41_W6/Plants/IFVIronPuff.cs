@@ -46,7 +46,7 @@ public class IFVIronPuff : IronPuff
     protected override Bullet Shoot1()
     {
         if (shoot == null || board == null) return null;
-        var shot = Port41BulletHelper.SpawnBullet(shoot.position.x, shoot.position.y, thePlantRow, 90, 0, attackDamage);
+        var shot = Port41BulletHelper.SpawnBullet(shoot.position.x, shoot.position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puffIronPea, 0, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.fromType = (MixData.PlantType)thePlantType;
         bullet.parentPlant = gameObject;
@@ -94,7 +94,7 @@ public class IFVIronPuff : IronPuff
     {
         if (shoot_pult == null || board == null) return;
         var shot = Port41BulletHelper.SpawnBullet(shoot_pult.position.x, shoot_pult.position.y, thePlantRow,
-            116, BulletMoveWay.Track, attackDamage);
+            (int)CreateBullet.BulletType.Bullet_ironPea_air, BulletMoveWay.Track, attackDamage);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.fromType = (MixData.PlantType)thePlantType;
         bullet.parentPlant = gameObject;

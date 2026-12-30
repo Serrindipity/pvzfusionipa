@@ -14,8 +14,8 @@ public class DoomCorn : Cornpult
         EventManager.AddListener_obj(GameEvent.ZombieDeath, OnZombieDeath, this);
     }
 
-    protected override int GetBulletType() => 225;
-    protected override int GetBulletType2() => 226;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_doom;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_butter_doom;
     protected override int GetButterDamage() => attackDamage + 20;
 
     protected override GameObject FireShot()

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UltimatePresentKelp : ThreePeater
 {
-    private const int GoldSquashKelpType = 115;
+    private const int GoldSquashKelpType = (int)CreateBullet.BulletType.Bullet_goldSquashKelp;
     private float travelPointsSpeed;
 
     protected override void Start()

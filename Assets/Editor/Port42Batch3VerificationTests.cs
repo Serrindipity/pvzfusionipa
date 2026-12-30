@@ -195,7 +195,7 @@ public static class Port42Batch3VerificationTests
         var zSnow = Spawn(board, ZombieType.NormalZombie, 4, 6);
         zSnow.SetFreeze(4f);
         long snowBefore = zSnow.CurrentAllHealth;
-        var snowPeaGo = CreateBullet.Instance.SetBullet(zSnow.transform.position.x - 0.1f, zSnow.transform.position.y, 4, (int)CreateBullet.BulletType.SnowPea, 0);
+        var snowPeaGo = CreateBullet.Instance.SetBullet(zSnow.transform.position.x - 0.1f, zSnow.transform.position.y, 4, (int)CreateBullet.BulletType.Bullet_snowPea, 0);
         var snowPea = snowPeaGo.GetComponent<SnowPea>();
         snowPea.theBulletDamage = 20;
         typeof(SnowPea).GetMethod("HitZombie", AnyInstance).Invoke(snowPea, new object[] { zSnow.gameObject });

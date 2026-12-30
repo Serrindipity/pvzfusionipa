@@ -39,7 +39,7 @@ public class FireCabbage : Cabbage
         return shot;
     }
 
-    protected override int GetBulletType() => 211;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_fire;
 
     protected override GameObject FireShot() => FirePortBullet();
 }

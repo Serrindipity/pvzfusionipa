@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet_nuclear : Bullet_pierce
 {
-    internal const int TypeId = 181;
+    internal const int TypeId = (int)CreateBullet.BulletType.Bullet_nuclear;
 
     protected override void HitZombie(GameObject target)
     {

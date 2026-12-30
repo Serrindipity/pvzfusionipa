@@ -40,7 +40,7 @@ public class JalaTorch : TorchWood
 
     internal static int TorchBulletType(Bullet bullet)
     {
-        if (bullet.theBulletType != 0) return bullet.theBulletType;
+        if (bullet.theBulletType != (int)CreateBullet.BulletType.Bullet_pea) return bullet.theBulletType;
         // The original bullet factory stores a yellow fire pea as Pea.
         return bullet.fireLevel >= 1 ? 24 + Mathf.Min(bullet.fireLevel, 3) : 0;
     }

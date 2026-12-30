@@ -37,7 +37,7 @@ public class PortalCabbage : Cabbage
         return shot;
     }
 
-    protected override int GetBulletType() => 260;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_portal;
 
     protected override void PlantShootUpdate()
     {

@@ -6,7 +6,7 @@ public class LanternStarFruit : StarFruit
 
     protected override int GetBulletType()
     {
-        return 40;
+        return (int)CreateBullet.BulletType.Bullet_lanternStar;
     }
 
     protected override void Awake()
@@ -68,7 +68,7 @@ public class LanternStarFruit : StarFruit
         if (board == null) return null;
 
         int lightLevel = this.GetLightLevel();
-        int bulletType = lightLevel >= 1 ? 40 : 39;
+        int bulletType = lightLevel >= 1 ? (int)CreateBullet.BulletType.Bullet_lanternStar : (int)CreateBullet.BulletType.Bullet_star;
         BulletStatus status = lightLevel >= 3 ? BulletStatus.Lanternstar_advanced : BulletStatus.Default;
         GameObject last = null;
         for (int i = 1; i <= 5; i++)
@@ -93,7 +93,7 @@ public class LanternStarFruit : StarFruit
     {
         if (board == null || _transform == null) return;
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
-        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, 30, theMovingWay, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_fireKelp, theMovingWay, dmg);
         if (go != null && go.TryGetComponent<Bullet>(out var b))
             b.transform.rotation = _transform.rotation;
     }

@@ -6,7 +6,7 @@ public class SuperGatlingPeaMine : SuperSnowGatling
     private bool deathBlastFired;
 
 
-    protected override int GetBulletType() => Lawnf.TravelUltimate(50) ? 231 : 7;
+    protected override int GetBulletType() => Lawnf.TravelUltimate(50) ? (int)CreateBullet.BulletType.Bullet_potato_explode : (int)CreateBullet.BulletType.Bullet_potato;
 
     protected override GameObject FireShot() => timer > 0f ? null : base.FireShot();
 

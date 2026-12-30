@@ -15,7 +15,7 @@ public class Cactus : Shooter
 
     protected override int GetBulletType()
     {
-        return 37;
+        return (int)CreateBullet.BulletType.Bullet_cactus;
     }
 
     protected override bool SearchUniqueZombie(Zombie zombie)

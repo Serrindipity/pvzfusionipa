@@ -1,6 +1,6 @@
 public class UltimateMelonCannon : MelonCannon
 {
-    protected override int CannonBulletType => 187;
+    protected override int CannonBulletType => (int)CreateBullet.BulletType.Bullet_melonCannon2;
 
     public override void StartShoot()
     {

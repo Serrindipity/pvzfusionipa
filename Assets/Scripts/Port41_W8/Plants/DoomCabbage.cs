@@ -39,7 +39,7 @@ public class DoomCabbage : Cabbage
         return shot;
     }
 
-    protected override int GetBulletType() => 219;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_doom;
 
     protected override GameObject FireShot() => FirePortBullet();
 

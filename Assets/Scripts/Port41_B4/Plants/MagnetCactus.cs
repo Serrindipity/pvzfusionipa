@@ -4,7 +4,7 @@ public class MagnetCactus : Cactus
 {
     protected override int GetBulletType()
     {
-        return 47;
+        return (int)CreateBullet.BulletType.Bullet_magnetCactus;
     }
 
     public override GameObject Shoot1()

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class RedLunarCabbage : LunarCabbage
 {
-    private const int RedLunarCabbageBulletId = 170;
+    private const int RedLunarCabbageBulletId = (int)CreateBullet.BulletType.Bullet_redLunarCabbage;
 
     protected override void Awake()
     {

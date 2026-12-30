@@ -11,7 +11,7 @@ public class GatlingDoomScaredy : ScaredyDoom
 
         int shotLimit = Lawnf.TravelAdvanced(AdvBuff.核能威慑) ? 4 : 16;
         bool largeShot = doomTimes + 1 >= shotLimit;
-        int bulletType = largeShot ? 126 : (int)CreateBullet.BulletType.Doom;
+        int bulletType = largeShot ? (int)CreateBullet.BulletType.Bullet_doom_big : (int)CreateBullet.BulletType.Bullet_doom;
         if (GameAPP.bulletPrefab[bulletType] == null) return null;
 
         Transform muzzle = Port41BulletHelper.FindChildRecursive(transform, "Shoot");

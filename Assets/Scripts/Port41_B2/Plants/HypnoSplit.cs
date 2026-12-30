@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class HypnoSplit : SplitPea
 {
-    private const int ProjectileType = 153;
+    private const int ProjectileType = (int)CreateBullet.BulletType.Bullet_hypnoPea;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 

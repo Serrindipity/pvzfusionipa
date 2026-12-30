@@ -32,7 +32,7 @@ public class UltimateDoomGatling : Shooter
 
         int shot = this.GetAttributeCount() + 1;
         bool largeShot = shot >= (Lawnf.TravelAdvanced(AdvBuff.核能威慑) ? 4 : 16);
-        int bulletType = largeShot ? 195 : 194;
+        int bulletType = largeShot ? (int)CreateBullet.BulletType.Bullet_doom_big_ulti : (int)CreateBullet.BulletType.Bullet_doom_ulti;
         if (GameAPP.bulletPrefab[bulletType] == null) return null;
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, transform.Find("Shoot") ?? transform.Find("shoot"),

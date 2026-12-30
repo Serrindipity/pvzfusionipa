@@ -4,7 +4,7 @@ public class UltimatePoisonFume : Shooter
 {
     public ParticleSystem particle;
 
-    private const int PoisonSparkType = 207;
+    private const int PoisonSparkType = (int)CreateBullet.BulletType.Bullet_poisonSpark;
 
     protected override void PlantShootUpdate()
     {

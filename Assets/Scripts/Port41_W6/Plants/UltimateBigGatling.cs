@@ -167,7 +167,7 @@ public class UltimateBigGatling : BigGatling
         Bullet first = null;
         for (int i = 0; i < 4; i++)
         {
-            var go = Port41BulletHelper.SpawnBullet(origin.x + i * .12f, origin.y, thePlantRow, 93, 0, dmg);
+            var go = Port41BulletHelper.SpawnBullet(origin.x + i * .12f, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_steelPea, 0, dmg);
             if (go != null && go.TryGetComponent<Bullet>(out var shot))
             {
                 shot.fromType = (MixData.PlantType)thePlantType;

@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class HypnoCattailGirl : CattailGirl, ITouchSkillTarget
 {
-    private const int HypnoTrackBullet = (int)CreateBullet.BulletType.MagicTrackHypno;
+    private const int HypnoTrackBullet = (int)CreateBullet.BulletType.Bullet_magicTrack_hypno;
     private Zombie manualAimTarget;
     private bool isManualAiming;
     protected override void Awake()

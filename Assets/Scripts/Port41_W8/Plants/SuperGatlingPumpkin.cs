@@ -38,5 +38,5 @@ public class SuperGatlingPumpkin : SuperGatling
         for (int i = 0; i < 3; i++)
             transform.GetChild(i).gameObject.SetActive(i == activeStage);
     }
-    protected override int GetBulletType() => 0;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea;
 }

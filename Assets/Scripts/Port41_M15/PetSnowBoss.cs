@@ -101,7 +101,7 @@ public class PetSnowBoss : MiniPet
             {
                 if (charge == null || board == null) yield break;
                 Vector3 origin = charge.transform.position;
-                Bullet bullet = Fire((int)CreateBullet.BulletType.IceSpark, origin, Quaternion.identity, 2f);
+                Bullet bullet = Fire((int)CreateBullet.BulletType.Bullet_iceSpark, origin, Quaternion.identity, 2f);
                 if (snow && bullet is Bullet_pierce pierce)
                     pierce.maxDistinctHits = int.MaxValue;
                 GameAPP.PlaySound(68, 0.5f, 1f);

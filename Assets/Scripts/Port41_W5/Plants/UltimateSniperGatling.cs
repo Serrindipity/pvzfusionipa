@@ -11,7 +11,7 @@ public class UltimateSniperGatling : Shooter
     private int attackCount;
     private bool headshotVolley;
 
-    protected override int GetBulletType() => 240;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea_chomper;
 
     protected override GameObject SearchZombie()
     {

@@ -26,7 +26,7 @@ public class SuperGatling : SuperSnowGatling
 
     protected override int GetBulletType()
     {
-        if (timer <= 0f) return 0;
-        return BurstProjectileTypes[Random.Range(0, BurstProjectileTypes.Length)];
+        if (timer <= 0f) return (int)CreateBullet.BulletType.Bullet_pea;
+        return BurstProjectileTypes[Random.Range((int)CreateBullet.BulletType.Bullet_pea, BurstProjectileTypes.Length)];
     }
 }

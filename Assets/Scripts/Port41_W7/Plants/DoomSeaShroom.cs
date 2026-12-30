@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DoomSeaShroom : Plant
 {
-    private const int DoomProjectile = 152;
+    private const int DoomProjectile = (int)CreateBullet.BulletType.Bullet_doom_throw;
     private const float FlightTime = 1.5f;
     private const float UntargetedReach = 8f;
 

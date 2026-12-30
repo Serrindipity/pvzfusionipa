@@ -16,7 +16,7 @@ public class Bullet_silverMelon : Bullet_melon
     {
         if (IsDestructionRequested) return;
 
-        int particle = theBulletType == 81 ? 70 : 71;
+        int particle = theBulletType == (int)CreateBullet.BulletType.Bullet_silverMelon ? 70 : 71;
         int row = target != null ? target.theZombieRow : theBulletRow;
         CreateParticle.SetParticle(particle, transform.position, row);
         if (target != null)

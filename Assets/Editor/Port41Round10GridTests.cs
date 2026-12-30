@@ -162,8 +162,8 @@ internal static class Port41Round10GridTests
                 {
                     if (bullet == null || bullet.isZombieBullet)
                         continue;
-                    solarFired |= bullet.theBulletType == 8 && bullet.theBulletRow == 0;
-                    lunarFired |= bullet.theBulletType == 15 && bullet.theBulletRow == 1;
+                    solarFired |= bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_smallSun && bullet.theBulletRow == 0;
+                    lunarFired |= bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_snowPea && bullet.theBulletRow == 1;
                 }
                 yield return null;
             }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class StarHypno : Plant
 {
-    private const int StarProjectile = 39;
+    private const int StarProjectile = (int)CreateBullet.BulletType.Bullet_star;
     private const int SpiralSteps = 60;
     private const float StepInterval = 0.1f;
     private bool consumed;

@@ -4,7 +4,7 @@ public class StarfruitMagnet : StarFruit
 {
     protected override int GetBulletType()
     {
-        return 45;
+        return (int)CreateBullet.BulletType.Bullet_magnetStar;
     }
 
     protected override GameObject SetBullet(Vector3 origin, Vector2 dir, int bType, int dmg)

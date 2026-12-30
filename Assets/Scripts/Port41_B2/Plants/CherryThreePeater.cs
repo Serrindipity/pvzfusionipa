@@ -27,7 +27,7 @@ public class CherryThreePeater : ThreePeater
 
     private GameObject SpawnCherryPea(Vector3 position, int row, BulletMoveWay moveWay)
     {
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, 178, moveWay);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, (int)CreateBullet.BulletType.Bullet_pea_threeCherry, moveWay);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

@@ -43,7 +43,7 @@ public class PeaDolphinriderZombie : SnowDolphinrider
         attributeCountDown = 0.75f;
     }
 
-    protected virtual int ShotType => (int)CreateBullet.BulletType.Pea;
+    protected virtual int ShotType => (int)CreateBullet.BulletType.Bullet_pea;
     protected virtual int ShotDamage => 20;
 
     public virtual void GetBulletType() { AnimShoot(); }

@@ -4,7 +4,7 @@ public class SuperNutShooter : SuperSnowGatling
 {
     public SpriteRenderer nutBody;
 
-    protected override int GetBulletType() => 2;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_nut;
 
     protected override Bullet Shoot1()
     {

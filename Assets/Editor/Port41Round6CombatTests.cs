@@ -120,7 +120,7 @@ public static class Port41Round6CombatTests
             && GameAPP.zombiePrefab[35].GetComponent<Gargantuar>() != null
             && GameAPP.zombiePrefab[37].GetComponent<ImpZombie>() != null
             && GameAPP.zombiePrefab[45].GetComponent<BungiZombie>() != null
-            && GameAPP.bulletPrefab[58].GetComponent<Bullet_basketball>() != null,
+            && GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_basketball].GetComponent<Bullet_basketball>() != null,
             "E10 real combat prefabs must use their registered runtime components.");
         var oldWaves = InitZombieList.zombieList;
         try
@@ -211,7 +211,7 @@ public static class Port41Round6CombatTests
             yield return null;
             shot = f.board.bulletArray.Find(b => b is Bullet_basketball && b != null) as Bullet_basketball;
         }
-        Require(shot != null && shot.isZombieBullet && shot.theBulletType == 58 && shot.theBulletRow == row
+        Require(shot != null && shot.isZombieBullet && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_basketball && shot.theBulletRow == row
             && shot.theBulletDamage == 60, "E10 Catapult must fire the registered hostile basketball into its lane.");
         Vector2 toRear = rear.transform.position - shot.transform.position;
         var mover = shot.GetComponent<Port41DirectionalBulletMover>();

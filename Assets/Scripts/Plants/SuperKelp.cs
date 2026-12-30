@@ -9,7 +9,7 @@ public class SuperKelp : SquashKelp
             PlantShootUpdate();
     }
 
-    protected virtual int KelpProjectileType => (int)CreateBullet.BulletType.SquashKelp;
+    protected virtual int KelpProjectileType => (int)CreateBullet.BulletType.Bullet_squashKelp;
 
     protected virtual void AnimShoot()
     {

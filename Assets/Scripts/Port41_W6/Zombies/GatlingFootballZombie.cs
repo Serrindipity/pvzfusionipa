@@ -19,7 +19,7 @@ public class GatlingFootballZombie : Zombie
 
     public virtual void AnimShoot()
     {
-        FireShot((int)CreateBullet.BulletType.Pea, (int)(theAttackDamage * 0.4f));
+        FireShot((int)CreateBullet.BulletType.Bullet_pea, (int)(theAttackDamage * 0.4f));
     }
 
     protected Bullet FireShot(int bulletType, int damage)
@@ -28,7 +28,7 @@ public class GatlingFootballZombie : Zombie
         Vector3 origin = shoot.position;
         origin.x += isMindControlled ? 0.4f : -0.4f;
         BulletMoveWay movement = isMindControlled ? BulletMoveWay.MoveRight : BulletMoveWay.Left;
-        GameObject projectile = bulletType == 229
+        GameObject projectile = bulletType == (int)CreateBullet.BulletType.Bullet_ironPea_curse
             ? Port41BulletHelper.SpawnBullet(origin.x, origin.y, theZombieRow, bulletType, movement)
             : CreateBullet.Instance.SetBullet(origin.x, origin.y, theZombieRow, bulletType, movement);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return null;

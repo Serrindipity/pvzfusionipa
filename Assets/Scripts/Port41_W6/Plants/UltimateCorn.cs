@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class UltimateCorn : Cornpult
 {
-    protected override int GetBulletType() => Lawnf.TravelAdvanced(AdvBuff.永寂新星) ? 141 : 140;
+    protected override int GetBulletType() => Lawnf.TravelAdvanced(AdvBuff.永寂新星) ? (int)CreateBullet.BulletType.Bullet_BlackHole_gold : (int)CreateBullet.BulletType.Bullet_kernal_ultimate;
 
-    protected override int GetBulletType2() => 141;
+    protected override int GetBulletType2() => (int)CreateBullet.BulletType.Bullet_BlackHole_gold;
 
     protected override int GetButterDamage() => attackDamage + 20;
 

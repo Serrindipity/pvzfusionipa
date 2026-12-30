@@ -45,7 +45,7 @@ public class SquashMelon : Melonpult
         return shot;
     }
 
-    protected override int GetBulletType() => 186;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_squashMelon;
 
     protected override GameObject FireShot() => FirePortBullet();
 }

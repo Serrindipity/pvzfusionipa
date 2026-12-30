@@ -71,7 +71,7 @@ public class FlyingThreePeater : ThreePeater
 
     private GameObject FirePea(Vector3 origin, int row, BulletMoveWay movement)
     {
-        const int superFirePea = 87;
+        const int superFirePea = (int)CreateBullet.BulletType.Bullet_firePea_super;
         if (GameAPP.bulletPrefab[superFirePea] == null) return null;
 
         // Legacy threepeater movement modes 4 and 5 carry shots into the neighbouring lane.

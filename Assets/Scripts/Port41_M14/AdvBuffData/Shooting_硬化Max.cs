@@ -48,7 +48,7 @@ namespace AdvBuffData
                         || !board.TryGetComponent<CreateBullet>(out var factory)) return;
                     if (Lawnf.TravelDebuff(TravelDebuff.Shooting_正当防卫)) return;
                     Vector3 pos = p.transform.position;
-                    var bGo = factory.SetBullet(pos.x, pos.y + 0.5f, p.thePlantRow, 0, BulletMoveWay.MoveRight);
+                    var bGo = factory.SetBullet(pos.x, pos.y + 0.5f, p.thePlantRow, (int)BulletType.Bullet_pea, BulletMoveWay.MoveRight);
                     if (bGo != null && bGo.TryGetComponent<Bullet>(out var bullet))
                     {
                         bullet.Damage = p.thePlantMaxHealth;

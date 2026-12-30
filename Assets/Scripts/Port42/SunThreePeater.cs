@@ -11,7 +11,7 @@ public class SunThreePeater : ThreePeater
             shoot = transform.Find("headPos2/Shoot") ?? Port41BulletHelper.FindChildRecursive(transform, "Shoot");
     }
 
-    protected override int GetBulletType() => (int)CreateBullet.BulletType.SmallSun;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_smallSun;
 
     protected override void PlantShootUpdate()
     {

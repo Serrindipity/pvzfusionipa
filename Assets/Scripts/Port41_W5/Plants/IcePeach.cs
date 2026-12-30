@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class IcePeach : Shooter
 {
-    private const int IcePeachBulletType = 129;
+    private const int IcePeachBulletType = (int)CreateBullet.BulletType.Bullet_icePeach;
     protected override void Awake()
     {
         base.Awake();

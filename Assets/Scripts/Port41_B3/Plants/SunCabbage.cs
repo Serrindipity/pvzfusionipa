@@ -4,6 +4,6 @@ public class SunCabbage : Cabbage
 {
     protected override int GetBulletType()
     {
-        return 53;
+        return (int)CreateBullet.BulletType.Bullet_sunCabbage;
     }
 }

@@ -30,7 +30,7 @@ public class StarFume : Shooter
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, muzzle,
             new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f));
         GameObject shot = CreateBullet.Instance.SetBullet(origin.x, origin.y, thePlantRow,
-            193, BulletMoveWay.MoveRight);
+            (int)CreateBullet.BulletType.Bullet_starFume, BulletMoveWay.MoveRight);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = attackDamage;

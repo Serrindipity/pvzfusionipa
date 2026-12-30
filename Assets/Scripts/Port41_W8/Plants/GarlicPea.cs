@@ -29,7 +29,7 @@ public class GarlicPea : PeaShooter
         Vector3 position = shootTr != null ? shootTr.position
             : transform.position + new Vector3(0.45f, 0.35f + altOffsetY * 0.12f, 0f);
         int damage = attackDamage;
-        GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, 177, 0, damage);
+        GameObject shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea_garlic, 0, damage);
         if (shot != null && shot.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = damage;

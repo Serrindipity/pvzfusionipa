@@ -29,7 +29,7 @@ public class IFVWingman : MonoBehaviour
     public virtual void AnimShoot()
     {
         if (GameAPP.theGameStatus != 0 || board == null || board != Board.Instance
-            || from == null || !hasTarget || shoots == null || GameAPP.bulletPrefab[90] == null)
+            || from == null || !hasTarget || shoots == null || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_puffIronPea] == null)
             return;
 
         int damage = from.attackDamage;
@@ -41,7 +41,7 @@ public class IFVWingman : MonoBehaviour
             if (muzzle == null) continue;
             Vector3 origin = muzzle.position;
             Vector2 aim = (ground + Vector2.up * 0.35f - (Vector2)origin).normalized;
-            GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, targetGrid.y, 90,
+            GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, targetGrid.y, (int)CreateBullet.BulletType.Bullet_puffIronPea,
                 BulletMoveWay.Throw, damage);
             if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
 

@@ -4,6 +4,6 @@ public class GarlicMelon : Melonpult
 {
     protected override int GetBulletType()
     {
-        return 64;
+        return (int)CreateBullet.BulletType.Bullet_garlicMelon;
     }
 }

@@ -42,7 +42,7 @@ namespace GameLevel.RogueShooting
 {
     public class Shooting_正当防卫 : BaseDebuff
     {
-        private const int CurseProjectile = 229;
+        private const int CurseProjectile = (int)BulletType.Bullet_ironPea_curse;
         private const float TriggerInterval = 0.02f;
         private float lastTime;
         public override TravelDebuff BuffType => (TravelDebuff)10018;

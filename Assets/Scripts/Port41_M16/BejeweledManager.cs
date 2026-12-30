@@ -587,7 +587,7 @@ public class BejeweledManager : MonoBehaviour
     {
         if (plant == null || CreateBullet.Instance == null) return;
         Vector3 origin = plant.transform.position;
-        int bulletType = upgraded ? (int)CreateBullet.BulletType.FirePea_yellow : (int)CreateBullet.BulletType.Pea;
+        int bulletType = upgraded ? (int)CreateBullet.BulletType.Bullet_firePea_yellow : (int)CreateBullet.BulletType.Bullet_pea;
         int dmg = plant.attackDamage > 0 ? plant.attackDamage : 20;
         for (int ring = 0; ring < 5; ring++)
         {
@@ -608,7 +608,7 @@ public class BejeweledManager : MonoBehaviour
     {
         if (plant == null || CreateBullet.Instance == null) return;
         Vector3 origin = plant.transform.position;
-        int bulletType = upgraded ? (int)CreateBullet.BulletType.FirePea_yellow : (int)CreateBullet.BulletType.Puff;
+        int bulletType = upgraded ? (int)CreateBullet.BulletType.Bullet_firePea_yellow : (int)CreateBullet.BulletType.Bullet_puff;
         int dmg = plant.attackDamage > 0 ? plant.attackDamage : 20;
         for (int ring = 0; ring < 5; ring++)
         {
@@ -645,7 +645,7 @@ public class BejeweledManager : MonoBehaviour
             {
                 if (zGo == null || !zGo.TryGetComponent<Zombie>(out var z) || z.isMindControlled || !Lawnf.InLandStatus(z.theStatus)) continue;
                 Port41BulletHelper.SpawnLobbedBullet(origin.x, origin.y + 1.5f, z.theZombieRow, z.gameObject,
-                    (int)CreateBullet.BulletType.SmallSun, dmg, 1.5f, 0.7f);
+                    (int)CreateBullet.BulletType.Bullet_smallSun, dmg, 1.5f, 0.7f);
             }
         }
         new BoardAction(board).CreateFreeze(origin, 4f);

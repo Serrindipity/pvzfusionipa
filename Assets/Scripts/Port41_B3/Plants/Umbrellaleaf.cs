@@ -62,7 +62,7 @@ public class Umbrellaleaf : Plant
         {
             Bullet b = Board.Instance.bulletArray[i];
             if (b != null && b.isZombieBullet
-                && !((this is RedEmeraldUmbrella or MelonUmbrella) && b.HitMoveWay != BulletMoveWay.Throw && b.theBulletType != 256)
+                && !((this is RedEmeraldUmbrella or MelonUmbrella) && b.HitMoveWay != BulletMoveWay.Throw && b.theBulletType != (int)CreateBullet.BulletType.Bullet_lostMachine_red)
                 && Mathf.Abs(b.theBulletRow - thePlantRow) <= 1
                 && Vector2.Distance(b.transform.position, transform.position) <= 2.4f)
             {

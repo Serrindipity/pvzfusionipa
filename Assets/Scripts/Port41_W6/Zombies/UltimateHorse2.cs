@@ -40,10 +40,10 @@ public class UltimateHorse2 : Zombie
     }
     public virtual void AnimShoot()
     {
-        if (shoot == null || theStatus != 0 || GameAPP.bulletPrefab[229] == null) return;
+        if (shoot == null || theStatus != 0 || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_ironPea_curse] == null) return;
         Vector3 muzzle = shoot.position;
         float offset = transform.right.x < 0f ? 0.4f : -0.4f;
-        var shot = Port41BulletHelper.SpawnBullet(muzzle.x + offset, muzzle.y, theZombieRow, 229, 0);
+        var shot = Port41BulletHelper.SpawnBullet(muzzle.x + offset, muzzle.y, theZombieRow, (int)CreateBullet.BulletType.Bullet_ironPea_curse, 0);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.Damage = theAttackDamage / 5;
         bullet.isZombieBullet = true;

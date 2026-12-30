@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CattailLour : CattailPlant
 {
-    private const int DefaultBullet = 91;
-    private const int AlternateBullet = 185;
+    private const int DefaultBullet = (int)CreateBullet.BulletType.Bullet_lourCactus;
+    private const int AlternateBullet = (int)CreateBullet.BulletType.Bullet_lourCactus1;
     private const BulletMoveWay TrackMovement = BulletMoveWay.Left;
     private const int FlyShotLimit = 60;
     private const float FlyVolleyInterval = 0.15f;

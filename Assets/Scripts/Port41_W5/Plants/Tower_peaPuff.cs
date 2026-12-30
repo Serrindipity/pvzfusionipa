@@ -31,14 +31,14 @@ public class Tower_peaPuff : TowerPlant
         Vector3 offset = new Vector3(shootLeft ? -0.45f : 0.45f, 0.35f);
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, transform.Find("shoot"), offset);
         bool firePea = upgradeType == TowerUpgradeType.BranchA;
-        int bulletType = firePea ? (GameAPP.bulletPrefab[50] != null ? 50 : 19) : (int)CreateBullet.BulletType.PuffPea;
+        int bulletType = firePea ? (GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_firePea_small] != null ? (int)CreateBullet.BulletType.Bullet_firePea_small : CreateBullet.FirePuffPeaArt) : (int)CreateBullet.BulletType.Bullet_puffPea;
         var projectile = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, bulletType,
             BulletMoveWay.MoveRight, Damage);
         if (projectile == null || !projectile.TryGetComponent<Bullet>(out var bullet)) return;
 
         bullet.Damage = Damage;
         bullet.fromType = (MixData.PlantType)thePlantType;
-        if (firePea && bulletType == 19)
+        if (firePea && bulletType == CreateBullet.FirePuffPeaArt)
         {
             bullet.isHot = true;
             bullet.fireLevel = 1;

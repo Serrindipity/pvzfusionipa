@@ -8,7 +8,7 @@ public class MelonCannon : CobCannon
     private int cannonTargetRow;
     private int shotsRemaining;
 
-    protected virtual int CannonBulletType => 73;
+    protected virtual int CannonBulletType => (int)CreateBullet.BulletType.Bullet_melonCannon;
     protected float ReloadInterval => thePlantAttackInterval > 0f ? thePlantAttackInterval : 35f;
     private bool CanOperate => board != null && board == Board.Instance
         && GameAPP.theGameStatus == 0 && this.IsPlantActive();

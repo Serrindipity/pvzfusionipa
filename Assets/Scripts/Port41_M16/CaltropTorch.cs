@@ -68,7 +68,7 @@ public class CaltropTorch : Plant
         {
             b.torchWood = gameObject;
             if (board != null)
-                board.boardAction.FirePeas(b, this, Mathf.Max(b.theBulletDamage * 2, 40), (int)BulletType.FirePea_orange);
+                board.boardAction.FirePeas(b, this, Mathf.Max(b.theBulletDamage * 2, 40), (int)BulletType.Bullet_firePea_orange);
             count++;
             if (count >= 10) { count = 0; SummonCaltrop(); }
         }

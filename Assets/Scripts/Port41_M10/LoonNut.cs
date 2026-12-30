@@ -130,7 +130,7 @@ public class LoonNut : MonoBehaviour, IDamageMaker
                 for (int i = 0; i < hitNumber; i++)
                 {
                     Vector3 origin = transform.position + Vector3.up * 0.5f;
-                    Port41BulletHelper.SpawnBullet(origin.x, origin.y, currentRow, (int)CreateBullet.BulletType.Squash,
+                    Port41BulletHelper.SpawnBullet(origin.x, origin.y, currentRow, (int)CreateBullet.BulletType.Bullet_squash,
                         0, (int)(100f * damageMultiplier));
                 }
                 GameAPP.PlaySound(Random.Range(72, 74));

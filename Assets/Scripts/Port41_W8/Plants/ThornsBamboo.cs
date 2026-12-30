@@ -58,7 +58,7 @@ public class ThornsBamboo : Bamboo
         for (int angle = 0; angle < 360; angle += 45)
         {
             bool attackPlant = angle >= 135 && angle <= 225;
-            int bulletType = attackPlant ? 101 : 224;
+            int bulletType = attackPlant ? (int)CreateBullet.BulletType.Bullet_snowBall : (int)CreateBullet.BulletType.Bullet_snowBall_black;
             var prefab = GameAPP.bulletPrefab[bulletType];
             if (prefab == null || !prefab.TryGetComponent<Bullet_snowBall>(out _)) continue;
 

@@ -12,7 +12,7 @@ public class ScaredyPotato : ScaredyShroom
     protected override Bullet Shoot1()
     {
         Vector3 muzzle = shoot != null ? shoot.position : transform.position;
-        var go = Port41BulletHelper.SpawnBullet(muzzle.x + .1f, muzzle.y, thePlantRow, 92, 0);
+        var go = Port41BulletHelper.SpawnBullet(muzzle.x + .1f, muzzle.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_puffPotato, 0);
         if (go == null || !go.TryGetComponent<Bullet>(out var shot)) return null;
         bool armed = attributeCountdown <= 0f;
         shot.Damage = armed ? attackDamage : (int)(.1f * attackDamage);

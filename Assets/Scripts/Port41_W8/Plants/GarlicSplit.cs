@@ -21,7 +21,7 @@ public class GarlicSplit : SplitPea
         if (thePlantAttackInterval <= 0f) thePlantAttackInterval = 1.4f;
     }
 
-    private const int GarlicPeaBullet = 177;
+    private const int GarlicPeaBullet = (int)CreateBullet.BulletType.Bullet_pea_garlic;
 
     protected GameObject FirePortBullet(int altOffsetY = 0)
     {

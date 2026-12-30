@@ -1222,7 +1222,7 @@ public partial class Board : MonoBehaviour
 			{
 				Object.Destroy(bullet.fireParticle);
 			}
-			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[25], bullet.transform.position, Quaternion.identity);
+			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_firePea_yellow], bullet.transform.position, Quaternion.identity);
 			bullet.fireParticle.transform.SetParent(bullet.transform);
 			if (fromThreeTorch)
 			{
@@ -1256,7 +1256,7 @@ public partial class Board : MonoBehaviour
 			{
 				Object.Destroy(bullet.fireParticle);
 			}
-			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[26], bullet.transform.position, Quaternion.identity);
+			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_firePea_orange], bullet.transform.position, Quaternion.identity);
 			bullet.fireParticle.transform.SetParent(bullet.transform);
 			if (bullet.isFromThreeTorch)
 			{
@@ -1288,7 +1288,7 @@ public partial class Board : MonoBehaviour
 			{
 				Object.Destroy(bullet.fireParticle);
 			}
-			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[27], bullet.transform.position, Quaternion.identity);
+			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_firePea_red], bullet.transform.position, Quaternion.identity);
 			bullet.fireParticle.transform.SetParent(bullet.transform);
 			if (bullet.isFromThreeTorch)
 			{
@@ -1315,7 +1315,7 @@ public partial class Board : MonoBehaviour
 			{
 				Object.Destroy(bullet.fireParticle);
 			}
-			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[19], bullet.transform.position, Quaternion.identity);
+			bullet.fireParticle = Object.Instantiate(GameAPP.bulletPrefab[CreateBullet.FirePuffPeaArt], bullet.transform.position, Quaternion.identity);
 			bullet.fireParticle.transform.SetParent(bullet.transform);
 			CreateBullet.Instance.SetLayer(bullet.theBulletRow, bullet.fireParticle);
 		}

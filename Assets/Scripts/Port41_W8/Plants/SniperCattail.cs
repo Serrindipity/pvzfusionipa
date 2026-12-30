@@ -60,7 +60,7 @@ public class SniperCattail : CattailPlant
             Vector2 origin = target.Position + Random.insideUnitCircle.normalized * 3f;
             var direction = (target.Position - origin).normalized;
             var obj = Port41BulletHelper.SpawnDirectionalBullet(origin.x, origin.y, target.theZombieRow, direction,
-                253, attackDamage, 14f, true);
+                (int)CreateBullet.BulletType.Bullet_cactus_green, attackDamage, 14f, true);
             if (obj != null && obj.TryGetComponent<Bullet>(out var shot))
             {
                 shot.parentPlant = gameObject;

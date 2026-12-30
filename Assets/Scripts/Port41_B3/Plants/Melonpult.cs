@@ -26,6 +26,6 @@ public class Melonpult : Thrower
 
     protected override int GetBulletType()
     {
-        return 59;
+        return (int)CreateBullet.BulletType.Bullet_melon;
     }
 }

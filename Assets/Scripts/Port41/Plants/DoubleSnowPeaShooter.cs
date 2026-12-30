@@ -28,8 +28,8 @@ public class DoubleSnowPeaShooter : Shooter
         foreach (var p in Lawnf.Get3x3Plants(thePlantColumn, thePlantRow))
         {
             if (p != null && p.thePlantType == (int)MixData.PlantType.IceBean)
-                return (int)((BulletType)97);
+                return (int)((BulletType)(int)BulletType.Bullet_extremeSnowPea);
         }
-        return (int)(BulletType.SnowPea);
+        return (int)(BulletType.Bullet_snowPea);
     }
 }

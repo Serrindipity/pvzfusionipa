@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class JalaSplit : SplitPea
 {
-    private const int ProjectileType = 175;
+    private const int ProjectileType = (int)CreateBullet.BulletType.Bullet_pea_jala;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 

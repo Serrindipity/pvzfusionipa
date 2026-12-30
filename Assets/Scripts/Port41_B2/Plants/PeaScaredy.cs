@@ -28,7 +28,7 @@ public class PeaScaredy : ScaredyShroom
         if (anim != null) anim.SetFloat("ShootSpeed", Mathf.Max(1f, 1f / thePlantAttackInterval));
 
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, shoot, new Vector3(0.4f, 0.4f, 0f));
-        GameObject shot = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Pea, BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_pea, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

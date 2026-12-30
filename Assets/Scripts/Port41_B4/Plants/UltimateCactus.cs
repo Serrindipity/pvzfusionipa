@@ -22,7 +22,7 @@ public class UltimateCactus : Cactus
 
     protected override int GetBulletType()
     {
-        return 100;
+        return (int)CreateBullet.BulletType.Bullet_ultimateCactus;
     }
 
     protected override void Start()

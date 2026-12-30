@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UltimateSpruce : Shooter
 {
-    private const int LeafBulletType = 142;
+    private const int LeafBulletType = (int)CreateBullet.BulletType.Bullet_shulkLeaf_ultimate;
     private const float AttributeInterval = 5f;
     private Transform muzzle;
 

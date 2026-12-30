@@ -87,7 +87,7 @@ public class Hamburger : Shooter
             int fire = Random.Range(0, 4);
             if (fire < 3)
             {
-                type = (int)CreateBullet.BulletType.FirePea_yellow + fire;
+                type = (int)CreateBullet.BulletType.Bullet_firePea_yellow + fire;
                 damage = 20 + 10 * fire;
             }
         }

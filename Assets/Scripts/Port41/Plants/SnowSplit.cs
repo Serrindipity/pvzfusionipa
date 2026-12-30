@@ -16,7 +16,7 @@ public class SnowSplit : SplitPea
             if (p != null && p.thePlantType == (int)MixData.PlantType.IceBean)
                 return (int)(ExtremeSnowPea);
         }
-        return (int)(BulletType.SnowPea);
+        return (int)(BulletType.Bullet_snowPea);
     }
 
     protected override Bullet Shoot1()

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SnowPeaShooter : PeaShooter
 {
-    private const int IceBeanProjectile = 97;
+    private const int IceBeanProjectile = (int)BulletType.Bullet_extremeSnowPea;
 
     protected override GameObject FireShot() => Shoot1()?.gameObject;
 
@@ -14,7 +14,7 @@ public class SnowPeaShooter : PeaShooter
             if (plant != null && plant.thePlantType == (int)MixData.PlantType.IceBean)
                 return (int)((BulletType)IceBeanProjectile);
         }
-        return (int)(BulletType.SnowPea);
+        return (int)(BulletType.Bullet_snowPea);
     }
 
     protected override Bullet Shoot1()

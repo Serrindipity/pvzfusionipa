@@ -76,7 +76,7 @@ public class UltimateGatlingBlover : Shooter
     private bool LaunchCherry(Vector3 origin, int damage)
     {
         GameObject shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow,
-            (int)CreateBullet.BulletType.SuperCherry, 0, damage);
+            (int)CreateBullet.BulletType.Bullet_superCherry, 0, damage);
         if (shot == null || !shot.TryGetComponent(out Bullet projectile)) return false;
         projectile.fromType = (MixData.PlantType)thePlantType;
         return true;

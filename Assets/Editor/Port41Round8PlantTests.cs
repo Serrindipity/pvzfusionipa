@@ -55,7 +55,7 @@ public static class Port41Round8PlantTests
             foreach (var lane in lanes)
                 lane.Observe();
             furnaceSpawnedRecovery |= world.Board.bulletArray.Any(bullet => bullet != null && !bullet.isZombieBullet
-                && bullet.theBulletRow == furnace.thePlantRow && bullet.theBulletType == 137);
+                && bullet.theBulletRow == furnace.thePlantRow && bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_iceBlock_recover);
         }
 
         foreach (var lane in lanes)

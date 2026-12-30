@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class UltimateHelmetGatling : SuperGatling
 {
-    private const int HelmetProjectile = 204;
-    private const int GiantHelmetProjectile = 241;
+    private const int HelmetProjectile = (int)CreateBullet.BulletType.Bullet_helmetPea_black;
+    private const int GiantHelmetProjectile = (int)CreateBullet.BulletType.Bullet_helmetPea_black_big;
 
 
     protected override int GetBulletType() => HelmetProjectile;

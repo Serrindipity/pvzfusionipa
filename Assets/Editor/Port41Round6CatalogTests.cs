@@ -332,7 +332,7 @@ public static class Port41Round6CatalogTests
 		public Bullet AddPea(int row)
 		{
 			var factory = Root.AddComponent<CreateBullet>();
-			var projectile = factory.SetBullet(0f, Mouse.Instance.GetBoxYFromRow(row), row, (int)CreateBullet.BulletType.Pea, 0);
+			var projectile = factory.SetBullet(0f, Mouse.Instance.GetBoxYFromRow(row), row, (int)CreateBullet.BulletType.Bullet_pea, 0);
 			var pea = projectile != null ? projectile.GetComponent<Pea>() : null;
 			Require(pea != null && TestBoard.bulletArray.Contains(pea), "E10 real pea factory did not register its projectile.");
 			// Keep movement fixed so the magnet is the only code that can change its lane.

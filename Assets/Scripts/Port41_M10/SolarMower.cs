@@ -9,7 +9,7 @@ public class SolarMower : Mower
     protected float timer;
     protected float maxTimer = 1.5f;
 
-    protected virtual int ShotType => (int)CreateBullet.BulletType.SmallSun;
+    protected virtual int ShotType => (int)CreateBullet.BulletType.Bullet_smallSun;
     protected virtual bool IsReactorLane(Board lawn)
     {
         if (lawn.mowerArray == null) return true;

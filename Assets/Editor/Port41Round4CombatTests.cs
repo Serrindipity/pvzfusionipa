@@ -219,7 +219,7 @@ internal static class Port41Round4CombatTests
 
     private static Bullet SpawnForUmbrella(Fixture f, bool enemy, int row)
     {
-        var entity = Object.Instantiate(GameAPP.bulletPrefab[60],f.dormant);
+        var entity = Object.Instantiate(GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_winterMelon],f.dormant);
         var bullet = entity.GetComponent<Bullet_winterMelon>();
         entity.transform.position = Vector3.zero;
         bullet.isZombieBullet = enemy;
@@ -234,7 +234,7 @@ internal static class Port41Round4CombatTests
         var shot = melon.AnimShoot();
         Require(shot != null, "Winter Melon must launch a projectile.");
         var lob = shot.GetComponent<Bullet_winterMelon>();
-        Require(lob != null && lob.theBulletType == 60 && lob.theMovingWay == BulletMoveWay.External && lob.zombie == target.gameObject
+        Require(lob != null && lob.theBulletType == (int)CreateBullet.BulletType.Bullet_winterMelon && lob.theMovingWay == BulletMoveWay.External && lob.zombie == target.gameObject
             && lob.parentPlant == melon.gameObject && lob.theBulletDamage > 0
             && shot.GetComponent<Port41LobbedBulletMover>() != null && !shot.GetComponent<Collider2D>().enabled,
             "Real WinterMelon shot must start a targeted arc with its collision temporarily disabled.");

@@ -52,7 +52,7 @@ public class JalaStar : Plant
                 Quaternion rotation = Quaternion.Euler(muzzle.eulerAngles + Vector3.forward * offset);
                 Vector2 direction = rotation * Vector3.right;
                 GameObject shot = Port41BulletHelper.SpawnDirectionalBullet(position.x, position.y, thePlantRow,
-                    direction, 146, shotDamage, 9f);
+                    direction, (int)CreateBullet.BulletType.Bullet_jalaStar, shotDamage, 9f);
                 if (shot == null || !shot.TryGetComponent<Bullet_fireStar>(out var star)) continue;
 
                 star.transform.rotation = rotation;

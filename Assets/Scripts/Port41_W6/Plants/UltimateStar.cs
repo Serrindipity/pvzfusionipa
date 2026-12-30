@@ -34,9 +34,9 @@ public class UltimateStar : StarFruit
 
     protected override int GetBulletType()
     {
-        if (CanUseSynergy(3001, 934)) return 250;
-        if (CanUseSynergy(3003, 955)) return 251;
-        return 49;
+        if (CanUseSynergy(3001, 934)) return (int)CreateBullet.BulletType.Bullet_ultimateStar_solar;
+        if (CanUseSynergy(3003, 955)) return (int)CreateBullet.BulletType.Bullet_ultimateStar_lunar;
+        return (int)CreateBullet.BulletType.Bullet_ultimateStar;
     }
 
     private bool CanUseSynergy(int perk, int companion) =>
@@ -48,7 +48,7 @@ public class UltimateStar : StarFruit
     {
         int tuned = GetBulletDamage();
         var obj = base.SetBullet(origin, direction, bulletType, tuned);
-        if (obj != null && bulletType == 250 && obj.TryGetComponent<Bullet_star>(out var star))
+        if (obj != null && bulletType == (int)CreateBullet.BulletType.Bullet_ultimateStar_solar && obj.TryGetComponent<Bullet_star>(out var star))
             star.BeginLanternShot(direction, false, BulletStatus.Lanternstar_advanced);
         return obj;
     }
@@ -61,7 +61,7 @@ public class UltimateStar : StarFruit
         {
             float ang = i * 45f;
             Vector2 dir = new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad));
-            Port41BulletHelper.SpawnDirectionalBullet(transform.position.x, transform.position.y + 0.35f, thePlantRow, dir, 49, dmg, 8.5f, false);
+            Port41BulletHelper.SpawnDirectionalBullet(transform.position.x, transform.position.y + 0.35f, thePlantRow, dir, (int)CreateBullet.BulletType.Bullet_ultimateStar, dmg, 8.5f, false);
         }
         GameAPP.PlaySound(Random.Range(3, 5), 0.5f, 1f);
     }
@@ -74,7 +74,7 @@ public class UltimateStar : StarFruit
     {
         if (board != null && CreateBullet.Instance != null)
         {
-            var bGo = CreateBullet.Instance.SetBullet(transform.position.x + 0.4f, transform.position.y + 0.3f, thePlantRow, 30, BulletMoveWay.MoveRight);
+            var bGo = CreateBullet.Instance.SetBullet(transform.position.x + 0.4f, transform.position.y + 0.3f, thePlantRow, (int)CreateBullet.BulletType.Bullet_fireKelp, BulletMoveWay.MoveRight);
             if (bGo != null && bGo.TryGetComponent<Bullet>(out var b)) b.theBulletDamage = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
         }
     }

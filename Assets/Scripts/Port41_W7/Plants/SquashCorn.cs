@@ -5,12 +5,12 @@ public class SquashCorn : Cornpult
     public GameObject butter;
     [SerializeField] private int butterP = 4;
 
-    protected override int GetBulletType() => 196;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_kernal_squash;
 
     protected override int GetBulletType2()
     {
         if (butter != null) butter.SetActive(false);
-        return 197;
+        return (int)CreateBullet.BulletType.Bullet_butter_squash;
     }
 
     protected override GameObject FireShot() => Launch(GetBulletType());

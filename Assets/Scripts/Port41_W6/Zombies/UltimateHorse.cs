@@ -98,9 +98,9 @@ public class UltimateHorse : Zombie
 
     public virtual void AnimShoot()
     {
-        if (shoot == null || theStatus == 1 || GameAPP.bulletPrefab[229] == null) return;
+        if (shoot == null || theStatus == 1 || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_ironPea_curse] == null) return;
         Vector3 muzzle = shoot.position;
-        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y - 0.1f, theZombieRow, 229, 0, 80);
+        var shot = Port41BulletHelper.SpawnBullet(muzzle.x, muzzle.y - 0.1f, theZombieRow, (int)CreateBullet.BulletType.Bullet_ironPea_curse, 0, 80);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
         bullet.isZombieBullet = !isMindControlled;
         bullet.StraightSpeed *= 2f;

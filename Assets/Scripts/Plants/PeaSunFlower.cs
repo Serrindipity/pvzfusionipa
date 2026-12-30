@@ -77,7 +77,7 @@ public class PeaSunFlower : Shooter
 		if (board == null || CreateBullet.Instance == null) return null;
 
 		Vector3 position = (transform.Find("Shoot") ?? transform).position;
-		GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow, 8, BulletMoveWay.MoveRight);
+		GameObject shot = CreateBullet.Instance.SetBullet(position.x + 0.1f, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_smallSun, BulletMoveWay.MoveRight);
 		if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
 
 		bullet.Damage = attackDamage;

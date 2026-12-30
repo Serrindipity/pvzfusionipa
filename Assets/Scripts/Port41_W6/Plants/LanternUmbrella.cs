@@ -66,7 +66,7 @@ public class LanternUmbrella : CornUmbrella
                 || Mathf.Abs(incoming.theBulletRow - thePlantRow) > 1
                 || ((Vector2)incoming.transform.position - center).sqrMagnitude > ShieldRadius * ShieldRadius) continue;
 
-            UseEnergy(incoming.theBulletType == (int)CreateBullet.BulletType.SuperCherry ? 1000 : Mathf.Max(1, incoming.Damage));
+            UseEnergy(incoming.theBulletType == (int)CreateBullet.BulletType.Bullet_superCherry ? 1000 : Mathf.Max(1, incoming.Damage));
             base.Block(incoming);
         }
     }

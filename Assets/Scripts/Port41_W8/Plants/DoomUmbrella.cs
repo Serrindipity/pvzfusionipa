@@ -53,7 +53,7 @@ public class DoomUmbrella : CornUmbrella
             {
                 if (z != null && z.theStatus != 1 && !z.isMindControlled && Lawnf.ThrowLandStatus(z.theStatus))
                 {
-                    Port41BulletHelper.SpawnLobbedBullet(transform.position.x, transform.position.y + 0.5f, thePlantRow, z.gameObject, 27, dmg, 1.5f, 0.5f);
+                    Port41BulletHelper.SpawnLobbedBullet(transform.position.x, transform.position.y + 0.5f, thePlantRow, z.gameObject, (int)CreateBullet.BulletType.Bullet_firePea_red, dmg, 1.5f, 0.5f);
                     if (await UniTask.Yield(PlayerLoopTiming.Update, token).SuppressCancellationThrow()) return;
                 }
             }

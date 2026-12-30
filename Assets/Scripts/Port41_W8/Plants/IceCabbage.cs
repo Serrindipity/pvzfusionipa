@@ -64,7 +64,7 @@ public class IceCabbage : Cabbage
         return shot;
     }
 
-    protected override int GetBulletType() => 200;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cabbage_ice;
 
     protected override GameObject FireShot() => FirePortBullet();
 

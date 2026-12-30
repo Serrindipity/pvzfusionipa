@@ -43,7 +43,7 @@ public class LanternCactus : Cactus
             GameAPP.PlaySound(80, 1f, 2f);
             return null;
         }
-        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, light == 1 ? 38 : 106,
+        var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, thePlantRow, light == 1 ? (int)CreateBullet.BulletType.Bullet_lanternCactus_glow : (int)CreateBullet.BulletType.Bullet_lanternCactus_dark,
             airborne ? BulletMoveWay.Fly : BulletMoveWay.MoveRight, attackDamage);
         if (shot != null && shot.TryGetComponent(out Bullet bullet))
         {

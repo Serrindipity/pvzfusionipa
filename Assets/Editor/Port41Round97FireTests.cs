@@ -121,11 +121,11 @@ public static class Port41Round97FireTests
         var airplane = Target(board, row, Lawnf.GetBoxXFromColumn(column) + 4f);
         airplane.theStatus = (int)ZombieStatus.Flying;
         var pellet = puff.AnimShoot()?.GetComponent<Bullet>();
-        Require(pellet != null && pellet.theBulletType == 90 && pellet.Damage == puff.attackDamage,
+        Require(pellet != null && pellet.theBulletType == (int)CreateBullet.BulletType.Bullet_puffIronPea && pellet.Damage == puff.attackDamage,
             "R97 IFV fires an iron puff pea through the primary shoot event.");
         pellet.Die();
         puff.AnimShoot3();
-        var missile = board.GetComponentsInChildren<Bullet>().LastOrDefault(b => b.parentPlant == puff.gameObject && b.theBulletType == 116);
+        var missile = board.GetComponentsInChildren<Bullet>().LastOrDefault(b => b.parentPlant == puff.gameObject && b.theBulletType == (int)CreateBullet.BulletType.Bullet_ironPea_air);
         Require(missile != null && missile.theMovingWay == BulletMoveWay.Track, "R97 IFV launches the tracking air projectile.");
         missile.Die();
         puff.AnimShoot2();
@@ -160,7 +160,7 @@ public static class Port41Round97FireTests
         sea.TakeDamage(99);
         Require(sea.GetAttributeCount() == 4 && sea.thePlantHealth == originalHP - 1, "R97 one charge consumes one point of incoming damage.");
         var shot = sea.AnimShoot()?.GetComponent<Bullet>();
-        Require(shot != null && shot.theBulletType == 182 && shot.parentPlant == sea.gameObject && shot.Damage == sea.attackDamage,
+        Require(shot != null && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_seaShroom && shot.parentPlant == sea.gameObject && shot.Damage == sea.attackDamage,
             "R97 Ultimate Sea-shroom launches its credited type 182 projectile.");
         shot.Die();
         sea.TryUseCard((PlantType)11);
@@ -207,11 +207,11 @@ public static class Port41Round97FireTests
         yield return null;
         starTorch.SetAttributeCount(0);
         Vector3 starPosition = starTorch.GetComponent<Collider2D>().bounds.center;
-        var basicStar = CreateBullet.Instance.SetBullet(starPosition.x, starPosition.y, lane, 41, 0).GetComponent<Bullet>();
+        var basicStar = CreateBullet.Instance.SetBullet(starPosition.x, starPosition.y, lane, (int)CreateBullet.BulletType.Bullet_seaStar, 0).GetComponent<Bullet>();
         basicStar.Damage = 35;
         starTorch.SendMessage("OnTriggerEnter2D", basicStar.GetComponent<Collider2D>(), SendMessageOptions.RequireReceiver);
         Require(board.bulletArray.Any(b => b is Bullet_star { track: true } && b.torchWood == starTorch.gameObject
-            && b.theBulletType == 144 && b.Damage == 70), "R97 Ultimate Star Torch creates the correct homing fire star.");
+            && b.theBulletType == (int)CreateBullet.BulletType.Bullet_fireStar_red && b.Damage == 70), "R97 Ultimate Star Torch creates the correct homing fire star.");
         var jalaStar = board.GetComponentsInChildren<Plant>().SingleOrDefault(p => p.thePlantType == (int)PlantType.JalaStar
             && p.thePlantRow == lane && p.thePlantColumn > column);
         Require(jalaStar != null, "R97 Ultimate Star Torch summons Jala Star after crossing the conversion threshold.");
@@ -255,7 +255,7 @@ public static class Port41Round97FireTests
         var furnace = Place(board, column, lane, PlantType.SuperFurnace);
         yield return null;
         furnace.SendMessage("AnimShoot");
-        Require(board.GetComponentsInChildren<Bullet>().Any(b => b.parentPlant == furnace.gameObject && b.theBulletType == 137),
+        Require(board.GetComponentsInChildren<Bullet>().Any(b => b.parentPlant == furnace.gameObject && b.theBulletType == (int)CreateBullet.BulletType.Bullet_iceBlock_recover),
             "R97 Super Furnace launches its ice recovery projectiles.");
         foreach (var shot in board.GetComponentsInChildren<Bullet>().Where(b => b.parentPlant == furnace.gameObject)) shot.Die();
         furnace.Die((int)DieReason.ByShovel);

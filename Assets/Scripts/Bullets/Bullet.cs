@@ -468,7 +468,7 @@ public partial class Bullet : MonoBehaviour
 		if (plant == null || plant.thePlantHealth <= 0 || destructionRequested || hasHitTarget)
 			return false;
 		if (Board.Instance != null && Board.Instance.isScaredyDream && !isZombieBullet
-			&& (theBulletType == 0 || theBulletType == 9) && plant is Shooter shooter && !plant.isShort)
+			&& (theBulletType == (int)CreateBullet.BulletType.Bullet_pea || theBulletType == (int)CreateBullet.BulletType.Bullet_puff) && plant is Shooter shooter && !plant.isShort)
 		{
 			HitPlantInDream(shooter);
 			return true;
@@ -495,7 +495,7 @@ public partial class Bullet : MonoBehaviour
 		if (plant.isActiveAndEnabled && plant.IsPlantActive()
 			&& plant.TryGetComponent<Animator>(out var animator) && animator.speed != 0f)
 		{
-			if (theBulletType != 256 &&
+			if (theBulletType != (int)CreateBullet.BulletType.Bullet_lostMachine_red &&
 				(plant.thePlantType is (int)MixData.PlantType.RedEmeraldUmbrella or (int)MixData.PlantType.MelonUmbrella))
 			{
 				Rebound(plant);
@@ -809,7 +809,7 @@ public partial class Bullet : MonoBehaviour
 		{
 			return;
 		}
-		int splashDamage = theBulletType == (int)CreateBullet.BulletType.Cherry
+		int splashDamage = theBulletType == (int)CreateBullet.BulletType.Bullet_cherry
 			? num
 			: (int)Mathf.Min(Mathf.Max(1, num / count), num * 0.33f);
 		foreach (Zombie item in zombieToFired)

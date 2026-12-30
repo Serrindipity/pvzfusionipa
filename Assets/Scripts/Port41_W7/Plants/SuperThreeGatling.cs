@@ -100,7 +100,7 @@ public class SuperThreeGatling : ThreePeater
         float x = origin.x + Random.Range(-0.1f, 0.1f);
         float y = origin.y + Random.Range(-0.1f, 0.1f);
         BulletMoveWay movement = adjacent ? BulletMoveWay.MoveRight_threePeater : BulletMoveWay.MoveRight;
-        GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Pea, movement);
+        GameObject shot = CreateBullet.Instance.SetBullet(x, y, row, (int)CreateBullet.BulletType.Bullet_pea, movement);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return;
 
         shot.transform.Rotate(0f, 0f, Random.Range(-15f, 15f));

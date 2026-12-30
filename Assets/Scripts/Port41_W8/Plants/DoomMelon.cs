@@ -46,7 +46,7 @@ public class DoomMelon : Melonpult
         return go;
     }
 
-    protected override int GetBulletType() => 223;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_doomMelon;
 
     protected override GameObject FireShot() => FirePortBullet();
 }

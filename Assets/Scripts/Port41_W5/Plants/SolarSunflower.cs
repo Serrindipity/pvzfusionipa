@@ -53,7 +53,7 @@ public class SolarSunflower : Producer
     private void Launch(Zombie target, int damage)
     {
         Vector3 origin = (transform.Find("Shoot") ?? transform).position;
-        var go = CreateBullet.Instance?.SetBullet(origin.x, origin.y, target.theZombieRow, 184, BulletMoveWay.Cannon);
+        var go = CreateBullet.Instance?.SetBullet(origin.x, origin.y, target.theZombieRow, (int)CreateBullet.BulletType.Bullet_cannon_sun, BulletMoveWay.Cannon);
         if (go == null || !go.TryGetComponent<Bullet_cannon>(out var shell)) return;
         shell.Damage = damage;
         shell.fromType = (MixData.PlantType)thePlantType;

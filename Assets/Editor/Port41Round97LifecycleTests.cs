@@ -93,7 +93,7 @@ public static class Port41Round97LifecycleTests
         yield return null;
         Require(passion.SuperSkill(), "R97 PassionFruit accepts its super skill.");
         yield return Port41Round23StickTouchTests.Wait(() => board.bulletArray.Any(b => b != null &&
-            b.fromType == PlantType.PassionFruit && b.theBulletType == 131 && b.Damage == passion.attackDamage),
+            b.fromType == PlantType.PassionFruit && b.theBulletType == (int)CreateBullet.BulletType.Bullet_passionFruit2 && b.Damage == passion.attackDamage),
             "R97 PassionFruit authored super animation creates its stronger projectile");
         passion.Die((int)DieReason.Hid);
         yield return null;
@@ -159,7 +159,7 @@ public static class Port41Round97LifecycleTests
         var solar = Place<SolarSunflower>(board, col, row, PlantType.SolarSunflower);
         var enemy = board.createZombie.SetZombie(0, row, 0, solar.shadow.transform.position.x + 4f).GetComponent<Zombie>();
         yield return null;
-        Require(solar.SuperSkill() && board.bulletArray.Any(b => b != null && b.theBulletType == 184 &&
+        Require(solar.SuperSkill() && board.bulletArray.Any(b => b != null && b.theBulletType == (int)CreateBullet.BulletType.Bullet_cannon_sun &&
             b.fromType == PlantType.SolarSunflower && b.theBulletRow == enemy.theZombieRow),
             "R97 Solar Sunflower launches a sun cannon at its target.");
         enemy.Die(2);
@@ -172,7 +172,7 @@ public static class Port41Round97LifecycleTests
         ultimateSun.SunAction(ultimateSun.attackDamage);
         Require(ultimateSun.GetAttributeCount() == ultimateSun.attackDamage * 2, "R97 flashing Ultimate Sunflower banks double value.");
         Require(ultimateSun.SuperSkill() && ultimateSun.GetAttributeCount() == 0 && board.bulletArray.Any(b =>
-            b != null && b.theBulletType == 165 && b.fromType == PlantType.UltimateSunflower && b.Damage == ultimateSun.attackDamage * 2),
+            b != null && b.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateSun && b.fromType == PlantType.UltimateSunflower && b.Damage == ultimateSun.attackDamage * 2),
             "R97 release converts stored sun into an ultimate projectile.");
         ultimateSun.Die((int)DieReason.Hid);
         yield return null;
@@ -183,7 +183,7 @@ public static class Port41Round97LifecycleTests
         yield return Port41Round23StickTouchTests.Wait(() => star.GetPlantStatus() == PlantStatus.Raised,
             "R97 Holy Star enters its timed weapon skill");
         star.HitAward(star.starWeapon.transform.position);
-        yield return Port41Round23StickTouchTests.Wait(() => board.bulletArray.Count(b => b != null && b.theBulletType == 249
+        yield return Port41Round23StickTouchTests.Wait(() => board.bulletArray.Count(b => b != null && b.theBulletType == (int)CreateBullet.BulletType.Bullet_star_holy
             && b.fromType == PlantType.UltimateHolyStar) >= 5, "R97 Holy Star hit award releases five stars");
         star.Die((int)DieReason.Hid);
         yield return null;
@@ -219,7 +219,7 @@ public static class Port41Round97LifecycleTests
         yield return Port41Round23StickTouchTests.Wait(() => UltimateWinterCloud.Instance != null, "R97 summon event creates the authored winter cloud");
         Require(winter.GetAttributeCount() == 31 && winter.GetPlantStatus() == PlantStatus.UltimateWinterMelon_starCloud
             && UltimateWinterCloud.Instance.theStatus == PlantStatus.UltimateWinterMelon_starOcean, "R97 cloud snapshots its stage before spending thirty points.");
-        yield return Port41Round23StickTouchTests.Wait(() => board.bulletArray.Any(b => b != null && b.theBulletType == 176 && b.Damage == 300),
+        yield return Port41Round23StickTouchTests.Wait(() => board.bulletArray.Any(b => b != null && b.theBulletType == (int)CreateBullet.BulletType.Bullet_winterMelon_ultimate && b.Damage == 300),
             "R97 winter cloud rains real ice melons");
         Object.Destroy(UltimateWinterCloud.Instance.gameObject);
         winter.Die((int)DieReason.Hid);

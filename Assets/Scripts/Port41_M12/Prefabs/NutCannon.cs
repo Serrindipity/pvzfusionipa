@@ -38,7 +38,7 @@ public class NutCannon : MonoBehaviour
         if (CreateBullet.Instance != null)
         {
             Vector3 p = shoot != null ? shoot.position : transform.position;
-            CreateBullet.Instance.SetBullet(p.x, p.y, 2, (int)BulletType.NormalTrack, BulletMoveWay.MoveRight);
+            CreateBullet.Instance.SetBullet(p.x, p.y, 2, (int)BulletType.Bullet_normalTrack, BulletMoveWay.MoveRight);
         }
         magazine.Enqueue(next);
         GameAPP.PlaySound(3);

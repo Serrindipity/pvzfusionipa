@@ -1,6 +1,6 @@
 public class DoubleCherry : Shooter
 {
-    protected override int GetBulletType() => 1;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_cherry;
 
     protected override void Awake()
     {

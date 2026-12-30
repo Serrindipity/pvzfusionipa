@@ -36,7 +36,7 @@ public class DoomThreePeater : ThreePeater
     private Bullet SpawnDoomPea(Vector3 position, int row, BulletMoveWay moveWay)
     {
         bool large = _volleyCount % 7 == 0;
-        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, large ? 126 : 123, moveWay);
+        GameObject shot = CreateBullet.Instance.SetBullet(position.x, position.y, row, large ? (int)CreateBullet.BulletType.Bullet_doom_big : (int)CreateBullet.BulletType.Bullet_pea_doom, moveWay);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = large ? attackDamage * 3 : attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

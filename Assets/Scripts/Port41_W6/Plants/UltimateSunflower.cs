@@ -50,7 +50,7 @@ public class UltimateSunflower : Producer
         foreach (var hit in Physics2D.OverlapCircleAll(muzzle.position, 2f, LayerMask.GetMask("Bullet")))
         {
             var bullet = hit.GetComponentInParent<Bullet>();
-            if (bullet == null || bullet.isZombieBullet || bullet.theBulletType == 165 || !consumed.Add(bullet)) continue;
+            if (bullet == null || bullet.isZombieBullet || bullet.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateSun || !consumed.Add(bullet)) continue;
             ParticleManager.Instance?.SetParticle(33, bullet.transform.position, bullet.theBulletRow);
             onBullet?.Invoke(bullet);
             bullet.Die();
@@ -80,7 +80,7 @@ public class UltimateSunflower : Producer
     public void Shoot(int damage)
     {
         Vector3 pos = (transform.Find("Shoot") ?? transform).position + new Vector3(Random.Range(-.5f, .5f), Random.Range(-.5f, .5f));
-        var go = CreateBullet.Instance?.SetBullet(pos.x, pos.y, thePlantRow, 165, BulletMoveWay.MoveRight);
+        var go = CreateBullet.Instance?.SetBullet(pos.x, pos.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_ultimateSun, BulletMoveWay.MoveRight);
         if (go != null && go.TryGetComponent<Bullet>(out var bullet))
         {
             bullet.Damage = damage;

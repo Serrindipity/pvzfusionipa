@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 public class Weapon_laser_light : PlayerWeapon
 {
-    protected override int GetBulletType() => 11;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_ironPea;
 
     public Weapon_laser weapon_Laser;
     public Zombie zombie;

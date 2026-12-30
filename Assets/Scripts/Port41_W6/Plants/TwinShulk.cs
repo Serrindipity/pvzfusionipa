@@ -29,10 +29,10 @@ public class TwinShulk : Shulkflower
     private GameObject FireTwinLeaf()
     {
         if (board == null || board != Board.Instance || GameAPP.theGameStatus != 0
-            || GameAPP.bulletPrefab[94] == null) return null;
+            || GameAPP.bulletPrefab[(int)CreateBullet.BulletType.Bullet_shulkLeaf] == null) return null;
 
         Vector3 origin = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.35f, 0f));
-        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, 94,
+        var shot = Port41BulletHelper.SpawnBullet(origin.x, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_shulkLeaf,
             BulletMoveWay.SmoothTrack, attackDamage * 2);
         if (shot == null || !shot.TryGetComponent<Bullet_shulkLeaf>(out var leaf)) return null;
 

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SwordStarfruit : StarFruit
 {
-    private const int SwordBulletId = 51;
+    private const int SwordBulletId = (int)CreateBullet.BulletType.Bullet_sword;
 
     protected override int GetBulletType() => SwordBulletId;
 

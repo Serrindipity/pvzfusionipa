@@ -28,7 +28,7 @@ public class GarlicStar : StarFruit
 
     protected GameObject FirePortBullet(int altOffsetY = 0) => board != null ? FireStarVolley() : null;
 
-    protected override int GetBulletType() => 246;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_star_garlic;
 
     protected override GameObject FireShot() => FirePortBullet();
 

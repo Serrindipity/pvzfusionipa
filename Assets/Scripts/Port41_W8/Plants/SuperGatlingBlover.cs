@@ -18,7 +18,7 @@ public class SuperGatlingBlover : SuperSnowGatling
     private static readonly Dictionary<Plant, SuperGatlingBlover> s_followed = new Dictionary<Plant, SuperGatlingBlover>();
 
 
-    protected override int GetBulletType() => 0;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_pea;
 
     protected override void Awake()
     {

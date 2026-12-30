@@ -14,7 +14,7 @@ public class BloverUmbrella : Plant
         if (shot == null || shot.UmbrellaRedirected) return;
         BlockAnimation();
         shot.UmbrellaRedirected = true;
-        if (shot.theBulletType is 3 or 233)
+        if (shot.theBulletType is (int)CreateBullet.BulletType.Bullet_superCherry or (int)CreateBullet.BulletType.Bullet_jackbox_black)
         {
             EffectManager.SetEffect(this, EffectType.Curse, 1f, 10f);
             TakeDamage(100);

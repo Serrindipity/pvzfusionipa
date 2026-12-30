@@ -12,7 +12,7 @@ public class HypnoCattailGirl_land : HypnoCattailGirl
     {
         if (board == null || GameAPP.theGameStatus != 0) return null;
         var position = muzzle != null ? muzzle.position : transform.position;
-        var obj = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, 228, BulletMoveWay.Track);
+        var obj = CreateBullet.Instance.SetBullet(position.x, position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_magicTrack_hypno, BulletMoveWay.Track);
         if (obj == null || !obj.TryGetComponent<Bullet>(out var bullet)) return null;
         bullet.Damage = attackDamage;
         bullet.fromType = (MixData.PlantType)thePlantType;

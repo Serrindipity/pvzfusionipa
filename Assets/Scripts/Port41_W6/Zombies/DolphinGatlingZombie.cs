@@ -15,7 +15,7 @@ public class DolphinGatlingZombie : PeaDolphinriderZombie
         attributeCountDown = 1.5f;
     }
 
-    protected override int ShotType => (int)CreateBullet.BulletType.SuperCherry;
+    protected override int ShotType => (int)CreateBullet.BulletType.Bullet_superCherry;
     protected override int ShotDamage => 300;
 
     public override void GetBulletType() { AnimShoot(); }

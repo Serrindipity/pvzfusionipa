@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Ulti_cherryGatling : Shooter
 {
-    protected virtual int GetBulletType() => 3;
+    protected virtual int GetBulletType() => (int)CreateBullet.BulletType.Bullet_superCherry;
 
     protected override GameObject FireShot()
     {

@@ -33,7 +33,7 @@ public class IceDoomFume : Shooter
 
         Transform muzzle = transform.Find("Shoot") ?? transform;
         Vector3 origin = muzzle.position;
-        GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, 24, BulletMoveWay.MoveRight);
+        GameObject shot = CreateBullet.Instance.SetBullet(origin.x + 0.1f, origin.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_iceDoom, BulletMoveWay.MoveRight);
         if (shot == null || !shot.TryGetComponent<Bullet>(out var projectile)) return null;
 
         projectile.Damage = attackDamage;

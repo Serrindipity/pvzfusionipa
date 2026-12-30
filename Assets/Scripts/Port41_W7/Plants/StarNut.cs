@@ -21,7 +21,7 @@ public class StarNut : WallNut
         base.Start();
     }
 
-    private const int StarBullet = 39;
+    private const int StarBullet = (int)CreateBullet.BulletType.Bullet_star;
     private const float MinVolleyInterval = 0.1f;
     private static readonly Vector2[] VolleyDirections =
     {
@@ -60,7 +60,7 @@ public class StarNut : WallNut
     {
         if (board == null || _transform == null) return;
         int dmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 40);
-        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, 30, theMovingWay, dmg);
+        GameObject go = Port41BulletHelper.SpawnBullet(_transform.position.x, _transform.position.y, thePlantRow, (int)CreateBullet.BulletType.Bullet_fireKelp, theMovingWay, dmg);
         if (go != null && go.TryGetComponent<Bullet>(out var b))
             b.transform.rotation = _transform.rotation;
     }

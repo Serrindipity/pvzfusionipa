@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class CactusPuff : Shooter
 {
-    private const int CactusBulletType = 37;
+    private const int CactusBulletType = (int)CreateBullet.BulletType.Bullet_cactus;
     private const float TrackSpeed = 6f;
 
     protected override void Start()

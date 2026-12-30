@@ -64,6 +64,6 @@ public class BlackHoleTorch : TorchWood
 
         bullet.torchWood = gameObject;
         int damage = Mathf.RoundToInt(bullet.theBulletDamage * 1.5f);
-        board.boardAction.FirePeas(bullet, this, damage, (int)CreateBullet.BulletType.FirePea_red);
+        board.boardAction.FirePeas(bullet, this, damage, (int)CreateBullet.BulletType.Bullet_firePea_red);
     }
 }

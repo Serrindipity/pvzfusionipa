@@ -21,7 +21,7 @@ public class CactusBlover : Shooter
     {
         if (board == null || GameAPP.theGameStatus != 0) return null;
 
-        const int bulletType = 37;
+        const int bulletType = (int)CreateBullet.BulletType.Bullet_cactus;
         if (GameAPP.bulletPrefab[bulletType] == null) return null;
         Vector3 pos = Port41BulletHelper.GetShootOrigin(transform, null, new Vector3(0.45f, 0.55f, 0f));
         GameObject shot = Port41BulletHelper.SpawnBullet(pos.x, pos.y, thePlantRow, bulletType,

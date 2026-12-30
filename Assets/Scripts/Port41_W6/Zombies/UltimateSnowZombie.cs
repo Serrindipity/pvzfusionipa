@@ -98,7 +98,7 @@ public class UltimateSnowZombie : Zombie
             {
                 if (muzzle == null) continue;
                 var position = muzzle.position;
-                var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, target.thePlantRow, 143, BulletMoveWay.Throw, theAttackDamage);
+                var shot = Port41BulletHelper.SpawnBullet(position.x, position.y, target.thePlantRow, (int)CreateBullet.BulletType.Bullet_iceSword, BulletMoveWay.Throw, theAttackDamage);
                 if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
                 bullet.isZombieBullet = !isMindControlled;
                 bullet.ThrowTo(target, duration: 0.5f);
@@ -175,7 +175,7 @@ public class UltimateSnowZombie : Zombie
                 float targetX = Lawnf.GetBoxXFromColumn(column);
                 float targetY = Mouse.Instance.GetLandY(targetX, row);
                 float y = Mouse.Instance.GetLandY(x, row) + 1f + Random.value;
-                var shot = Port41BulletHelper.SpawnBullet(x + Random.value, y, row, 101, BulletMoveWay.Throw, 50);
+                var shot = Port41BulletHelper.SpawnBullet(x + Random.value, y, row, (int)CreateBullet.BulletType.Bullet_snowBall, BulletMoveWay.Throw, 50);
                 if (shot == null || !shot.TryGetComponent<Bullet>(out var bullet)) continue;
                 bullet.isZombieBullet = true;
                 bullet.ThrowTo(new Vector2(targetX, targetY), duration: Random.Range(1f, 2f));

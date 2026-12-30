@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Tower_waterCan : TowerPlant
 {
-    private const int WaterCanBullet = 164;
+    private const int WaterCanBullet = (int)CreateBullet.BulletType.Bullet_watercan;
 
     public float attackTimer;
     public float attackInterval;

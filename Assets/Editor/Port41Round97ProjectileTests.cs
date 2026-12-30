@@ -22,7 +22,7 @@ public static class Port41Round97ProjectileTests
                 var shells = Object.FindObjectsOfType<Bullet>().Where(b => b.parentPlant == plant.gameObject).ToArray();
                 foreach (var shell in shells)
                 {
-                    Require(shell.theBulletType == 59 && shell.Damage == plant.attackDamage, "Three Melon projectile type and damage.");
+                    Require(shell.theBulletType == (int)CreateBullet.BulletType.Bullet_melon && shell.Damage == plant.attackDamage, "Three Melon projectile type and damage.");
                     visited.Add(shell.theBulletRow);
                 }
                 return shells.Length >= 3 && visited.Count == (row == 0 ? 2 : 3);
@@ -45,7 +45,7 @@ public static class Port41Round97ProjectileTests
         var gatling = Place(board, 1161, 1);
         PlaceTarget(board, 1);
         yield return Wait(() => Object.FindObjectsOfType<Bullet>().Count(b => b.fromType == (MixData.PlantType)1161
-            && b.theBulletType == 0 && b.Damage == gatling.attackDamage) >= 3, "Big Gatling raises and fires its three-pea volley");
+            && b.theBulletType == (int)CreateBullet.BulletType.Bullet_pea && b.Damage == gatling.attackDamage) >= 3, "Big Gatling raises and fires its three-pea volley");
         Cleanup(board);
 
         var ultimate = Place(board, (int)MixData.PlantType.UltimateGatling, 1);
@@ -57,7 +57,7 @@ public static class Port41Round97ProjectileTests
         {
             foreach (var shot in board.bulletArray)
                 if (shot != null && shot.fromType == MixData.PlantType.UltimateGatling
-                    && shot.theBulletType == 3 && shot.Damage == ultimate.attackDamage)
+                    && shot.theBulletType == (int)CreateBullet.BulletType.Bullet_superCherry && shot.Damage == ultimate.attackDamage)
                     volleys.Add(shot.GetInstanceID());
             return volleys.Count >= 4;
         }, "Ultimate Gatling fires four authored explosive projectiles");
@@ -71,7 +71,7 @@ public static class Port41Round97ProjectileTests
         yield return Wait(() => melon.IsScared && melon.ChargeTime >= melon.FullChargeTime, "Melon Scaredy charges while hiding");
         Object.DestroyImmediate(closeTarget.gameObject);
         int fullChargeDamage = Mathf.RoundToInt(melon.attackDamage * (melon.MaxChargeDamage / 80f));
-        yield return Wait(() => board.bulletArray.Any(b => b != null && b.theBulletType == 268
+        yield return Wait(() => board.bulletArray.Any(b => b != null && b.theBulletType == (int)CreateBullet.BulletType.Bullet_scaredyMelon
             && b.theBulletRow == 3 && b.Damage == fullChargeDamage), "Melon Scaredy releases its charged throw into the target lane");
         Cleanup(board);
 
@@ -85,7 +85,7 @@ public static class Port41Round97ProjectileTests
         var fire = typeof(CobCannon).GetMethod("TryAimAndShoot", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         Require((bool)fire.Invoke(cannon, new object[] { (Vector2)aim }), "A loaded Explode Cannon accepts lawn aim.");
         yield return Wait(() => Object.FindObjectsOfType<Bullet>().Any(b => b.parentPlant == cannon.gameObject
-            && b.theBulletType == 166), "Explode Cannon launches its aimed shell from the shoot clip");
+            && b.theBulletType == (int)CreateBullet.BulletType.Bullet_ultimateExplodeCannon), "Explode Cannon launches its aimed shell from the shoot clip");
         Cleanup(board);
         Debug.Log("[R97 PROJECTILES PASS] Adjacent/edge lane volleys, pult identities and impact, Gatling and aimed cannon.");
     }
@@ -217,7 +217,7 @@ public static class Port41Round97ProjectileTests
         star.Shoot();
         Require(board.theSun == 975, "Sun Star spends 25 sun on its volley.");
         yield return Wait(() => Object.FindObjectsOfType<Bullet>().Count(b => b.parentPlant == star.gameObject
-            && b.theBulletType == 39) == 5, "Sun Star releases five stars from its authored clip");
+            && b.theBulletType == (int)CreateBullet.BulletType.Bullet_star) == 5, "Sun Star releases five stars from its authored clip");
         Cleanup(board);
 
         var sunPumpkin = (SunPumpkin)Place(board, 1324, 1);

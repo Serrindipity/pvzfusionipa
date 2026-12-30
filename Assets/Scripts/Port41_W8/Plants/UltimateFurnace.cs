@@ -4,7 +4,7 @@ using UnityEngine;
 public class UltimateFurnace : SuperFurnace
 {
     private const int EssenceCap = 3;
-    private const int RecoveryBullet = 137;
+    private const int RecoveryBullet = (int)CreateBullet.BulletType.Bullet_iceBlock_recover;
     private const float AttributeInterval = 3f;
 
     public GameObject es1;

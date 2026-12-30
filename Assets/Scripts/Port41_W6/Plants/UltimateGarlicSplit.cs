@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UltimateGarlicSplit : Shooter
 {
-    protected override int GetBulletType() => 210;
+    protected override int GetBulletType() => (int)CreateBullet.BulletType.Bullet_shadow_poison;
 
     protected override void Awake()
     {

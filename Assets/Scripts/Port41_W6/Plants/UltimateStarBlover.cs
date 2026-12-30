@@ -23,7 +23,7 @@ public class UltimateStarBlover : StarBlover
         starTypes.Clear();
         foreach (Bullet_star captured in starBullets)
             if (captured != null && starTypes.Add(captured.theBulletType))
-                bonus += captured.theBulletType == 199 ? 0.4f : 0.1f;
+                bonus += captured.theBulletType == (int)CreateBullet.BulletType.Bullet_star_ifv ? 0.4f : 0.1f;
         accTimer = 1.5f / (1f + bonus);
         star.Damage = (int)(star.Damage * (multiplier + bonus));
     }

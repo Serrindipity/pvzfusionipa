@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class SuperChomper : Chomper
 {
-    private int shootType = (int)CreateBullet.BulletType.ZombieBlock1;
+    private int shootType = (int)CreateBullet.BulletType.Bullet_zombieBlock;
     private float healthDecayTimer;
 
     private GameObject face1;
@@ -142,7 +142,7 @@ public class SuperChomper : Chomper
         {
             target.TakeSourcedDamage(DamageType.NormalAll, (int)(damage * 2.5f), source);
             Recover(damage * 2);
-            shootType = (int)CreateBullet.BulletType.ZombieBlock3;
+            shootType = (int)CreateBullet.BulletType.Bullet_zombieBlock3;
         }
         else
         {
@@ -157,8 +157,8 @@ public class SuperChomper : Chomper
                 target.TakeSourcedDamage(DamageType.NormalAll, damage, source);
                 Recover(damage);
             }
-            shootType = Random.Range((int)CreateBullet.BulletType.ZombieBlock1,
-                (int)CreateBullet.BulletType.ZombieBlock3);
+            shootType = Random.Range((int)CreateBullet.BulletType.Bullet_zombieBlock,
+                (int)CreateBullet.BulletType.Bullet_zombieBlock3);
         }
         GameAPP.PlaySound(49);
         zombie = null;
