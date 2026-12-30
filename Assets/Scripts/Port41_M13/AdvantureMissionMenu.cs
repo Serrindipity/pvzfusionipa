@@ -55,11 +55,8 @@ public class AdvantureMissionMenu : BaseMenu
     public AdvantureMissionMenu()
     {
     }
-    protected override void Awake()
-    {
-        base.Awake();
-        InitText();
-    }
+    // Not Awake: the scroll view has no width until the menu is in place.
+    private void Start() => InitText();
     private void InitText()
     {
         if (sampleText == null || contant == null) return;
@@ -108,9 +105,7 @@ public class AdvantureMissionMenu : BaseMenu
                 rows.Add(row.gameObject);
             }
         }
-        LayoutRebuilder.ForceRebuildLayoutImmediate(grid);
-        float height = LayoutUtility.GetPreferredHeight(grid) * Mathf.Abs(grid.localScale.y);
-        contant.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(0f, -grid.anchoredPosition.y) + height);
+        MenuScrollLayout.FitGrid(grid, contant, rows.Count, new Vector2(0f, 10f));
     }
     public void SwitchAward(AdvantureAwardButton award)
     {

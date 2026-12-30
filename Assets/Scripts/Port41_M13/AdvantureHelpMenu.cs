@@ -54,11 +54,8 @@ public class AdvantureHelpMenu : BaseMenu
     public AdvantureHelpMenu()
     {
     }
-    protected override void Awake()
-    {
-        base.Awake();
-        InitText();
-    }
+    // Not Awake: the scroll view has no width until the menu is in place.
+    private void Start() => InitText();
     private void InitText()
     {
         if (sampleText == null || contant == null) return;
@@ -66,34 +63,36 @@ public class AdvantureHelpMenu : BaseMenu
         for (int i = contant.childCount - 1; i >= 0; i--)
         {
             var ch = contant.GetChild(i);
-            if (ch != null && ch != sampleText.transform)
+            // Destroy disables at once, and a copy of a disabled label draws nothing,
+            // so the holder of the sample has to stay.
+            if (ch != null && !sampleText.transform.IsChildOf(ch))
                 Destroy(ch.gameObject);
         }
 
         var lines = new List<string>
         {
-            "<b>星辉冒险玩法说明</b>",
-            "1. 每个章节包含主线关与支线关，完成关卡可获得星辉点数。",
-            "2. 在天赋界面花费星辉点数可激活永久强化天赋。",
-            "3. 完成关卡挑战任务可在成就奖励页面切换解锁特殊奖励。"
+            "<b>How Star Adventure works</b>",
+            "1. Each chapter has main and side levels. Clearing a level earns star points.",
+            "2. Spend star points on the talent screen for permanent upgrades.",
+            "3. Completing a level's challenge lets you switch to its special reward on the achievements page."
         };
         for (int lv = 1; lv <= 6; lv++)
         {
             var prob = ZombieLevelDictionary.GetZombieLevelProbabilitySmart(lv);
             if (prob != null && prob.Count > 0)
             {
-                string summary = string.Join("、", prob.Select(kv => $"阶数{kv.Key}:{kv.Value}%"));
-                lines.Add($"难度 {lv} 出怪阶数概率：{summary}");
+                string summary = string.Join(", ", prob.Select(kv => $"tier {kv.Key}: {kv.Value}%"));
+                lines.Add($"Difficulty {lv} zombie tiers: {summary}");
             }
         }
-        float totalH = 0f;
+        var rows = new List<RectTransform>();
         foreach (var line in lines)
         {
             var item = Instantiate(sampleText, contant, false);
             item.gameObject.SetActive(true);
             item.text = line;
-            totalH += 44f;
+            rows.Add(item.rectTransform);
         }
-        contant.sizeDelta = new Vector2(contant.sizeDelta.x, Mathf.Max(contant.sizeDelta.y, totalH + 20f));
+        MenuScrollLayout.Stack(contant, rows, 16f);
     }
 }

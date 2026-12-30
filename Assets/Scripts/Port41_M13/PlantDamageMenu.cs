@@ -73,7 +73,7 @@ private void InitCards()
         }
         var sorted = damageReporter.ReportDic.OrderByDescending(kv => kv.Value).ToList();
         if (sorted.Count == 0) ShowEmptyNotice();
-        FitCardGrid(parent as RectTransform, sorted.Count);
+        MenuScrollLayout.FitGrid(parent as RectTransform, cardContent, sorted.Count, new Vector2(30f, 20f));
         long maxDmg = Math.Max(1L, sorted.Count > 0 ? sorted[0].Value : 1L);
         for (int i = 0; i < sorted.Count; i++)
         {
@@ -94,27 +94,6 @@ private void InitCards()
             if (slider != null) slider.value = (float)((double)kv.Value / maxDmg);
         }
     }
-// The prefab's grid is 100 wide and placed for a far wider screen, which put every card
-    // outside the visible list. Stretch it across the list and size the scroll area to fit.
-    private void FitCardGrid(RectTransform grid, int count)
-    {
-        if (grid == null || cardContent == null || !grid.TryGetComponent<GridLayoutGroup>(out var layout)) return;
-        grid.anchorMin = new Vector2(0f, 1f);
-        grid.anchorMax = Vector2.one;
-        grid.pivot = new Vector2(0.5f, 1f);
-        grid.anchoredPosition = new Vector2(0f, -10f);
-        layout.constraint = GridLayoutGroup.Constraint.Flexible;
-        layout.childAlignment = TextAnchor.UpperCenter;
-        layout.spacing = new Vector2(30f, 20f);
-        Canvas.ForceUpdateCanvases();
-        int columns = Mathf.Max(1, Mathf.FloorToInt((cardContent.rect.width - 20f + layout.spacing.x)
-            / (layout.cellSize.x + layout.spacing.x)));
-        int rows = Mathf.CeilToInt(count / (float)columns);
-        float height = rows * (layout.cellSize.y + layout.spacing.y) + 20f;
-        grid.sizeDelta = new Vector2(-20f, height);
-        cardContent.sizeDelta = new Vector2(cardContent.sizeDelta.x, height);
-    }
-
     private void ShowEmptyNotice()
     {
         var existing = GetComponentInChildren<TextMeshProUGUI>(true);

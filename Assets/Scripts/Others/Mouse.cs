@@ -1382,6 +1382,41 @@ public partial class Mouse : MonoBehaviour
 			aimingMarker = Instantiate(marker, WorldPointerPosition, Quaternion.identity, transform);
 	}
 
+	/// <summary>What the next tap on the lawn will do with the thing in hand, or null.</summary>
+	internal string ArmedAction
+	{
+		get
+		{
+			if (aimingCobCannon != null) return "fire the Cob Cannon";
+			if (aimingPlant != null) return $"aim {PlantName(aimingPlant.thePlantType)}";
+			if (theItemOnMouse == null) return null;
+			if (theItemOnMouse.CompareTag("Preview"))
+			{
+				if (theZombieOnGlove != null) return "move the zombie here";
+				if (thePlantOnGlove != null) return $"move {PlantName(thePlantTypeOnMouse)} here";
+				return thePlantTypeOnMouse >= 0 && theIZECardOnMouse == null
+					? $"plant {PlantName(thePlantTypeOnMouse)}" : "place the zombie";
+			}
+			if (theItemOnMouse.TryGetComponent<ShovelMgr>(out _)) return "dig up a plant";
+			if (theItemOnMouse.TryGetComponent<GloveMgr>(out _)) return "pick up with the glove";
+			if (theItemOnMouse.TryGetComponent<Hammer>(out _)) return "swing the hammer";
+			if (theItemOnMouse.TryGetComponent<Wheel>(out _)) return "use the wheelbarrow";
+			if (theItemOnMouse.name.StartsWith("Fertili") || theItemOnMouse.name.StartsWith("Ferili"))
+				return "use fertilizer";
+			if (string.Equals(theItemOnMouse.name, "bean", System.StringComparison.OrdinalIgnoreCase))
+				return "power up a plant";
+			return theItemOnMouse.TryGetComponent<Bucket>(out _) ? "give an item to a plant" : "use the held item";
+		}
+	}
+
+	private static string PlantName(int type) => EnglishLocalizationManager.Translate(AlmanacMgr.GetPlantName(type));
+
+	internal void CancelArmed()
+	{
+		if (theItemOnMouse != null) PutDownItem();
+		ClearPlantTarget();
+	}
+
 	private void ClearPlantTarget()
 	{
 		aimingCobCannon = null;

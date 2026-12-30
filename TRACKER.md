@@ -54,6 +54,17 @@ Possible rough edges to look for:
 - The Exit button does nothing: iOS apps do not quit themselves.
 - The custom level and event editors still have right-click-only actions.
 
+## Second round of 2026-12-29 (not yet played on the phone)
+
+- Mecha Gargantuar only nibbled on contact. It now crushes plants as the original does.
+- A frame and a "Next tap: ... [Cancel]" banner show while a tool, seed or cannon is in hand.
+- Help was blank and the missions and synergy lists were built from the same off-screen holder.
+  `MenuScrollLayout` places rows for these and for Statistics.
+- The bug report no longer goes to the clipboard. Errors and screens are written to
+  `Documents/bug-reports/session.log`; `../pullreports.sh` copies them off the phone over Wi-Fi.
+- Garden: hidden until 5-9 is beaten, as in the original.
+- Note icon on x-9 levels: there is no note text or note screen in this build or in the original.
+
 ## Zombie preview cause
 
 Lineup copies left the Animator's root motion off, so it moved each zombie back to the spot it was

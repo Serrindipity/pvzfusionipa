@@ -95,12 +95,24 @@ public class IronGargantuar : Zombie
         Lawnf.ZombieExplode(transform.position, 2f, 300, false, false);
     }
 
-    protected virtual void OnTriggerEnter2D(Collider2D collision)
+    // It rolls over plants as the vehicles do; it does not stop to eat them.
+    public override bool CanAttack(IDamageable target) => false;
+
+    protected override Plant CrashEntity(Collider2D collision, bool inWater = false, float knockBack = 1f)
+        => CrashLandVehicle(collision, knockBack, () => { });
+
+    protected override void OnTriggerStay2D(Collider2D collision)
     {
-        if (collision != null && collision.TryGetComponent<Plant>(out var p) && p.thePlantRow == theZombieRow)
-        {
-            p.FlashOnce();
-            p.TakeDamage(Random.Range(80, 120));
-        }
+        if (board == null || GameAPP.theGameStatus != 0 || theStatus == 1 || beforeDying || collision == null) return;
+        CrashEntity(collision);
+    }
+
+    // The vehicle rule passes over spike plants; the original has this one stamp on them.
+    protected override void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (isMindControlled || collision == null || !collision.TryGetComponent<Plant>(out var plant)
+            || plant.thePlantRow != theZombieRow || !TypeMgr.IsCaltrop(plant.thePlantType)) return;
+        plant.FlashOnce();
+        plant.TakeDamage(150);
     }
 }

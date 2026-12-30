@@ -9,13 +9,17 @@ using UnityEngine.SceneManagement;
 
 // Collects what is needed to reproduce a bug: where the player is, what is on the lawn and
 // what went wrong recently. Opened from the pause menu, or with a three-finger tap anywhere.
-// The report and a screenshot go to Documents/bug-reports, and the text to the clipboard.
+// The report and a screenshot go to Documents/bug-reports. Errors and screens visited are also
+// written to session.log there as they happen, so they can be pulled from the phone without that.
 public sealed class BugReport : MonoBehaviour
 {
     private const int KeptErrors = 40;
     private const int KeptScreens = 30;
+    private const long LogLimit = 512 * 1024;
 
     private static BugReport instance;
+    private static string sessionLog;
+    private static string lastError;
     private static readonly Queue<string> errors = new Queue<string>();
     private static readonly Queue<string> screens = new Queue<string>();
 
@@ -29,16 +33,56 @@ public sealed class BugReport : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Install()
     {
+        StartSessionLog();
         Application.logMessageReceived += Record;
         var host = new GameObject(nameof(BugReport));
         DontDestroyOnLoad(host);
         instance = host.AddComponent<BugReport>();
     }
 
+    private static string Folder => Path.Combine(Application.persistentDataPath, "bug-reports");
+
+    // The launch before this one is kept, for a crash that is only looked at after reopening.
+    private static void StartSessionLog()
+    {
+        try
+        {
+            Directory.CreateDirectory(Folder);
+            sessionLog = Path.Combine(Folder, "session.log");
+            string previous = Path.Combine(Folder, "previous-session.log");
+            if (File.Exists(sessionLog))
+            {
+                File.Delete(previous);
+                File.Move(sessionLog, previous);
+            }
+            File.WriteAllText(sessionLog, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} version {Application.version}, build {Application.buildGUID}\n");
+        }
+        catch (IOException) { sessionLog = null; }
+        catch (UnauthorizedAccessException) { sessionLog = null; }
+    }
+
+    private static void Append(string entry)
+    {
+        if (sessionLog == null) return;
+        try
+        {
+            File.AppendAllText(sessionLog, entry + "\n");
+            if (new FileInfo(sessionLog).Length > LogLimit) sessionLog = null;
+        }
+        // Logging the failure would come straight back here.
+        catch (IOException) { sessionLog = null; }
+        catch (UnauthorizedAccessException) { sessionLog = null; }
+    }
+
     private static void Record(string message, string stack, LogType type)
     {
         if (type == LogType.Log || type == LogType.Warning) return;
-        Keep(errors, $"{Clock()} {type}: {message}\n{stack}".TrimEnd(), KeptErrors);
+        string entry = $"{Clock()} {type}: {message}\n{stack}".TrimEnd();
+        Keep(errors, entry, KeptErrors);
+        // An error thrown every frame is written once.
+        if (message == lastError) return;
+        lastError = message;
+        Append(entry);
     }
 
     private static void Keep(Queue<string> queue, string entry, int limit)
@@ -65,6 +109,7 @@ public sealed class BugReport : MonoBehaviour
         if (screen == lastScreen) return;
         lastScreen = screen;
         Keep(screens, $"{Clock()} {screen}", KeptScreens);
+        Append($"{Clock()} screen: {screen}");
     }
 
     public static void Capture()
@@ -80,14 +125,12 @@ public sealed class BugReport : MonoBehaviour
         string result;
         try
         {
-            string folder = Path.Combine(Application.persistentDataPath, "bug-reports");
-            Directory.CreateDirectory(folder);
-            string name = Path.Combine(folder, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            Directory.CreateDirectory(Folder);
+            string name = Path.Combine(Folder, DateTime.Now.ToString("yyyyMMdd-HHmmss"));
             string report = Describe();
             File.WriteAllText(name + ".txt", report);
             File.WriteAllBytes(name + ".png", picture.EncodeToPNG());
-            GUIUtility.systemCopyBuffer = report;
-            result = "Bug report saved and copied";
+            result = "Bug report saved";
         }
         catch (Exception error)
         {

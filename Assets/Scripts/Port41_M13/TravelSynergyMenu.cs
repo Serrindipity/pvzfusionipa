@@ -82,7 +82,6 @@ public class TravelSynergyMenu : BaseMenu
         sampleNode.gameObject.SetActive(false);
 
         var types = mgr.GetAllSynergyTypes();
-        float totalH = 0f;
         float rowH = Mathf.Max(60f, nodeBaseHeight);
         for (int i = 0; i < types.Count; i++)
         {
@@ -93,11 +92,8 @@ public class TravelSynergyMenu : BaseMenu
             node.plantTypes_all = mgr.GetAllPlantsBySynergy(st);
             node.plantTypes_unlocked = mgr.GetPlantsBySynergy(st);
             node.InitNode();
-            if (node.transform is RectTransform nrt)
-                nrt.anchoredPosition = new Vector2(nrt.anchoredPosition.x, -totalH);
             nodes.Add(node);
-            totalH += rowH;
         }
-        contant.sizeDelta = new Vector2(contant.sizeDelta.x, Mathf.Max(contant.sizeDelta.y, totalH));
+        MenuScrollLayout.Stack(contant, nodes.ConvertAll(n => (RectTransform)n.transform), 10f, rowH);
     }
 }
