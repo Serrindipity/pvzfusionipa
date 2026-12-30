@@ -114,6 +114,7 @@ public void Die()
 private void DisableInfo()
         {
             if (info != null) info.SetActive(false);
+            RaiseAboveNeighbours(false);
         }
 public void EnableInfo()
         {
@@ -122,6 +123,7 @@ public void EnableInfo()
             {
                 PlaceInfo();
                 info.SetActive(true);
+                RaiseAboveNeighbours(true);
             }
             UpdateInfo();
         }
@@ -287,6 +289,27 @@ private void UpdateInfo()
         }
 
         private Vector3? infoHome;
+        private int? restingOrder;
+
+        /// <summary>
+        /// The popup is drawn inside its pot's sorting group, so the whole group has to come forward
+        /// for the popup to show over neighbouring pots and plants.
+        /// </summary>
+        private void RaiseAboveNeighbours(bool raised)
+        {
+            const int PopupOrder = 50;
+            if (sortingGroup == null) return;
+            if (raised)
+            {
+                restingOrder ??= sortingGroup.sortingOrder;
+                sortingGroup.sortingOrder = PopupOrder;
+            }
+            else if (restingOrder.HasValue)
+            {
+                sortingGroup.sortingOrder = restingOrder.Value;
+                restingOrder = null;
+            }
+        }
 
         internal bool CanReceiveCare(GardenToolType tool) =>
             data != null && !preview && !onWheelBarrow && data.needTool == tool && CurrentTime >= data.nextTime;

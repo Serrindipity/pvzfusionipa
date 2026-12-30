@@ -548,6 +548,12 @@ internal static class ResourceCatalog
 		GameAPP.coinPrefab.RegisterPath((int)ItemType.SmallSun, "items/sun/SmallSun");
 		GameAPP.coinPrefab.RegisterPath((int)ItemType.BlueSun, "items/sun/BlueSun");
 		GameAPP.coinPrefab.RegisterPath((int)ItemType.SmallBlueSun, "items/sun/SmallBlueSun");
+		// Money drops. Unregistered ones fell back to the garden's lotus coin art, a different currency.
+		GameAPP.coinPrefab.RegisterPath((int)ItemType.SilverCoin, "items/money/Silver");
+		GameAPP.coinPrefab.RegisterPath((int)ItemType.SmallSilverCoin, "items/money/Silver");
+		GameAPP.coinPrefab.RegisterPath((int)ItemType.GoldCoin, "items/money/Gold");
+		GameAPP.coinPrefab.RegisterPath((int)ItemType.SmallGoldCoin, "items/money/Gold");
+		GameAPP.coinPrefab.RegisterPath((int)ItemType.DiamondCoin, "items/money/Diamond");
 	}
 
 	private static void RegisterMusic()

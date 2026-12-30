@@ -161,3 +161,16 @@ Fixed
 
 Open
 - Hover Garden has no way in. Seed bag paging is not tested in play.
+
+## Sixth round of 2026-12-29: coins, tooltips, Odyssey English, doom shots
+
+Fixed
+- Garden tooltips drew under neighbouring pots.
+- Silver and gold coin art was never registered, so lawn drops showed the Endoflame Coin.
+- The Endoflame Coin was only banked if tapped before leaving the garden.
+- Doom mushroom shots showed the "BOOM" splat: the texture pack matched names ignoring case.
+- Odyssey mode (mostly Odyssey: Evolved) had no English: odyssey_strings.json and odyssey_regexs.json.
+
+Open
+- Odyssey English is checked on the route and first shop screens only.
+- ConfrimBtn's sale and buy path mixes the two wallets; nothing sets its plant, so it looks unused.

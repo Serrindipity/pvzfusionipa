@@ -99,7 +99,8 @@ public class CreateItem : MonoBehaviour
         GameObject prefab = GameAPP.coinPrefab[(int)theItemType] ?? Resources.Load<GameObject>("garden/GardenCoin");
         if (prefab == null) return null;
         GameObject go = Object.Instantiate(prefab, new Vector3(position.x, position.y, 0f), Quaternion.identity, parent);
-        go.transform.localScale = Vector3.one * scale;
+        // 0.6 is the usual size; keep each coin's authored proportions around it.
+        go.transform.localScale = prefab.transform.localScale * (scale / 0.6f);
         if (!go.TryGetComponent<MoneyInGarden>(out MoneyInGarden mig))
             mig = go.AddComponent<MoneyInGarden>();
         mig.theCoinType = theItemType;

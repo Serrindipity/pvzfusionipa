@@ -264,23 +264,34 @@ private void MouseToolUpdate()
 
         private void DropLotusCoin(Vector3 position)
         {
+            // Banked at once: the coin on screen is only for show, so leaving early loses nothing.
+            if (Data != null)
+            {
+                Data.coinCount++;
+                Data.Save("lotusCoin");
+            }
             var prefab = Resources.Load<GameObject>("garden/GardenCoin");
             if (prefab == null || session == null || session.WorldRoot == null) return;
             var coin = Instantiate(prefab, position + Vector3.up * 0.4f, Quaternion.identity, session.WorldRoot.transform);
             if (!coin.TryGetComponent<DroppedItem>(out var pickup)) pickup = coin.AddComponent<DroppedItem>();
             if (!coin.TryGetComponent<Collider2D>(out _)) coin.AddComponent<CircleCollider2D>().isTrigger = true;
             pickup.landY = position.y;
-            pickup.onClick = item =>
+            pickup.onClick = CollectLotusCoin;
+            float age = 0f;
+            pickup.onUpdate = item =>
             {
-                item.onClick = null;
-                if (Data != null)
-                {
-                    Data.coinCount++;
-                    Data.Save("lotusCoin");
-                }
-                GameAPP.PlaySound(SoundType.Coin);
-                item.Die();
+                age += Time.deltaTime;
+                if (age > 2f) CollectLotusCoin(item);
             };
+        }
+
+        private void CollectLotusCoin(DroppedItem item)
+        {
+            item.onClick = null;
+            item.onUpdate = null;
+            GameAPP.PlaySound(SoundType.Coin);
+            if (coinTarget != null) item.MoveAndDie(coinTarget, 12f);
+            else item.Die();
         }
 
         internal void HandleWorldClick(Vector2 world)
