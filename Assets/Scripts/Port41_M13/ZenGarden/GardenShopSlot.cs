@@ -87,7 +87,12 @@ private void Start()
                     Item.SuperFertilizer => Resources.Load<Sprite>("garden/gardensprites/goodsicon/SuperFertilizer"),
                     _ => null
                 };
-                if (s != null) UIExtend.SetIcon(icon, s);
+                if (s != null)
+                {
+                    // The slot already sizes its icon; the sprite only has to keep its shape inside it.
+                    icon.sprite = s;
+                    icon.preserveAspect = true;
+                }
             }
             var data = GardenUI.Data;
             int owned = data?.inventory?.items?.Where(x => x != null && x.itemType == shopItem.itemType).Sum(x => x.countPerBuy) ?? 0;

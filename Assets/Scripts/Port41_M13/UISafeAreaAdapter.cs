@@ -471,6 +471,8 @@ public sealed class UISafeAreaAdapter : MonoBehaviour, ICanvasRaycastFilter
 
     private void FitInteractiveGeometry(RectTransform parent, Vector2 min, Vector2 max, float minFit = 0f)
     {
+        // A menu that has only just opened still has its layout groups' controls piled on one spot.
+        Canvas.ForceUpdateCanvases();
         if (!TryGetBounds(out Rect authored, true)) return;
         float padding = GetComponent<GameLevel.RogueShooting.AlmanacShootingMenu>() != null ||
             GetComponent<GameLevel.Abyss.AbyssStorageMenu>() != null ? 24f : 3f;

@@ -25,6 +25,9 @@ public sealed class BoardViewportController : MonoBehaviour
 
     private const float StandardBattleCenterX = 1f;
     private const float SpecialBoardMinimumHalfHeight = 5.4f;
+    // The share of the screen's height under the seed bar, and how far above its lane a zombie's head reaches.
+    private const float SeedBarScreenShare = 0.15f;
+    private const float TopLaneHeadroom = 1f;
 
     private Camera view;
     private Board board;
@@ -179,6 +182,17 @@ public sealed class BoardViewportController : MonoBehaviour
             new Vector2(centerX - travel, centerX + travel), worldWidth);
     }
 
+    /// <summary>
+    /// How far the camera rises so the top lane clears the seed bar, stopping before the bottom
+    /// lane would leave the screen.
+    /// </summary>
+    public static float SeedBarClearance(Rect lawn, float halfHeight)
+    {
+        float wanted = lawn.yMax + TopLaneHeadroom + SeedBarScreenShare * 2f * halfHeight - halfHeight;
+        float spare = lawn.yMin + halfHeight;
+        return Mathf.Max(0f, Mathf.Min(wanted, spare));
+    }
+
     public static float ClampCenterX(float x, Layout layout, bool dragging)
     {
         float bounded = Mathf.Clamp(x, layout.HorizontalLimits.x, layout.HorizontalLimits.y);
@@ -253,7 +267,8 @@ public sealed class BoardViewportController : MonoBehaviour
         var nextLayout = rhythmStage
             ? new Layout(7f, -1f, new Vector2(6f, 6f), 14f * pixels.width / Mathf.Max(1f, pixels.height))
             : letterbox && fitsLawnArtwork
-            ? new Layout(battleHalfHeight, 0f, Vector2.one * StandardBattleCenterX,
+            ? new Layout(battleHalfHeight,
+                SeedBarClearance(board.SceneLayout.Bounds, battleHalfHeight), Vector2.one * StandardBattleCenterX,
                 2f * battleHalfHeight * IOSDisplayAdapter.TargetAspect)
             : ComputeLayout(bounds, pixels, safe, horizontalPan, letterbox ? SpecialBoardMinimumHalfHeight : 5f);
         if (captureCount > 0 && (lastPixelRect != pixels || lastSafeArea != safeArea || lastLetterbox != letterbox

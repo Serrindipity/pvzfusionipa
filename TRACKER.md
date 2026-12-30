@@ -151,3 +151,13 @@ Open
 - Hover Garden has no way in; the original's entry point is not yet identified.
 - The garden buttons shift outward the first time a tool or prompt is used (`UISafeAreaAdapter` settles late), and long labels clip there.
 - Seed bag paging is not tested in play.
+
+## Fifth round of 2026-12-29: garden round trips and the top lane
+
+Fixed
+- Garden HUD changed size after returning from a shop or prompt: controls were measured before their layout ran (`UISafeAreaAdapter`).
+- Tool Shop icons were a few pixels wide; an empty pot appeared in an empty garden; the magnifier popup was Chinese and hidden on the top row; button labels were cut off.
+- The top lane slid under the seed bar: the battle camera now rises by the room left under the bottom lane.
+
+Open
+- Hover Garden has no way in. Seed bag paging is not tested in play.

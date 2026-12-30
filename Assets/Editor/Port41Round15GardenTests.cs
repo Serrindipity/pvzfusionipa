@@ -189,8 +189,8 @@ public static class Port41Round15GardenTests
             Require(hoverSession != null && hoverSession.ViewCamera.IsConfigured,
                 "E18 actual hover garden configures its interactive camera.");
             Require(hover.Owner?.Run != null && UIModalInput.CanReceive(hover), "E18 hover save loads and its HUD receives input.");
-            Require(hoverSession.WorldRoot.GetComponentsInChildren<SpriteRenderer>().Any(renderer =>
-                renderer.name == "Garden saved plant preview" && renderer.sprite != null),
+            Require(hoverSession.WorldRoot.GetComponentsInChildren<Transform>().Any(node =>
+                node.name == "Garden saved plant preview" && node.GetComponentsInChildren<SpriteRenderer>().Any(view => view.sprite != null)),
                 "E18 saved hover plant loads its actual registered sprite at the authored pot.");
             Object.DestroyImmediate(hover.gameObject);
             yield return null;

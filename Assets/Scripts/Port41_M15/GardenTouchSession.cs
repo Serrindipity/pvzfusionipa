@@ -359,11 +359,6 @@ public sealed class GardenTouchSession : MonoBehaviour
             var marker = positions.Find($"Line{plant.thePlantRow}/Pos{plant.thePlantColumn}");
             if (marker != null) SpawnPot(marker.position, "garden/GardenPot", plant);
         }
-        if (pots.Count == 0)
-        {
-            var marker = positions.Find("Line1/Pos3");
-            if (marker != null) SpawnPot(marker.position, "garden/GardenPot");
-        }
     }
 
     /// <summary>Shows plants for sale in place of the garden's own.</summary>
@@ -401,13 +396,13 @@ public sealed class GardenTouchSession : MonoBehaviour
         var root = Instantiate(prefab, position, Quaternion.identity, WorldRoot.transform);
         pots.Add(new PotView { root = root, hoverPot = hoverPot });
         plantType ??= plant?.thePlantType;
-        if (plantType.HasValue) AddPlantPreview(root, plantType.Value);
+        var shown = plantType.HasValue ? AddPlantPreview(root, plantType.Value) : null;
         if (plant != null && owner is GardenUI ui)
         {
             if (!root.TryGetComponent<GardenPlant>(out var component)) component = root.AddComponent<GardenPlant>();
             component.data = plant;
             component.preview = forSale;
-            component.plantAxis = root.transform.Find(PlantPreviewName);
+            component.plantAxis = shown;
             ui.gardenPlants.Add(component);
         }
     }
@@ -416,17 +411,18 @@ public sealed class GardenTouchSession : MonoBehaviour
     private const float SoilHeight = 0.5f;
 
     /// <summary>Stands the whole animated plant in the pot, scaling about its feet.</summary>
-    private static void AddPlantPreview(GameObject pot, MixData.PlantType plantType)
+    private static Transform AddPlantPreview(GameObject pot, MixData.PlantType plantType)
     {
-        if (pot.transform.Find(PlantPreviewName) != null) return;
+        // Pots that mark where their soil is use that mark; the others get the default height.
+        var axis = pot.transform.Find("PlantAxis");
         var soil = new GameObject(PlantPreviewName).transform;
-        soil.SetParent(pot.transform, false);
-        soil.localPosition = new Vector3(0f, SoilHeight, -0.02f);
+        soil.SetParent(axis != null ? axis : pot.transform, false);
+        soil.localPosition = new Vector3(0f, axis != null ? 0f : SoilHeight, -0.02f);
         var view = CreatePlant.SetPlantInAlmamac(soil.position, (int)plantType);
         if (view == null)
         {
             Destroy(soil.gameObject);
-            return;
+            return null;
         }
         view.transform.SetParent(soil, true);
         var shadow = view.transform.Find("Shadow");
@@ -439,6 +435,7 @@ public sealed class GardenTouchSession : MonoBehaviour
             group.sortingLayerID = renderer.sortingLayerID;
             group.sortingOrder = renderer.sortingOrder + 1;
         }
+        return soil;
     }
 
     private void BuildFeedback()

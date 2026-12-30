@@ -118,7 +118,11 @@ private void DisableInfo()
 public void EnableInfo()
         {
             infoShowTime = 2.5f;
-            if (info != null) info.SetActive(true);
+            if (info != null)
+            {
+                PlaceInfo();
+                info.SetActive(true);
+            }
             UpdateInfo();
         }
 public void Fertized(GardenToolType tool) => Fertized(tool, null);
@@ -272,6 +276,17 @@ private void UpdateInfo()
             onApplied?.Invoke();
             GardenUI.Data?.Save("water");
         }
+
+        /// <summary>The popup sits above its pot, except on the top row, where the tool bar would cover it.</summary>
+        private void PlaceInfo()
+        {
+            const float TopRowDrop = 3f;
+            infoHome ??= info.transform.localPosition;
+            float drop = data != null && data.thePlantRow == 0 ? TopRowDrop : 0f;
+            info.transform.localPosition = infoHome.Value + Vector3.down * drop;
+        }
+
+        private Vector3? infoHome;
 
         internal bool CanReceiveCare(GardenToolType tool) =>
             data != null && !preview && !onWheelBarrow && data.needTool == tool && CurrentTime >= data.nextTime;
