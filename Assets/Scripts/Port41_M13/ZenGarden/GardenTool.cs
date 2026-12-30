@@ -62,6 +62,9 @@ namespace ZenGarden
         internal virtual bool CanUseOn(GardenPlant plant)
         {
             if (plant == null || plant.data == null) return false;
+            // Plants for sale can only be looked at or wheeled away, which buys them.
+            if (manager != null && manager.inStore)
+                return type is GardenToolType.WheelBarrow or GardenToolType.Magnifier;
             return type switch
             {
                 GardenToolType.Glove or GardenToolType.WheelBarrow or GardenToolType.Magnifier or GardenToolType.MoneySign => true,
@@ -157,6 +160,12 @@ public virtual void Use(GardenPlant plant, Vector2 position = default)
             if (!CanUseOn(plant))
             {
                 PutDown();
+                return;
+            }
+            if (type == GardenToolType.WheelBarrow && manager != null && manager.inStore)
+            {
+                PutDown();
+                manager.ConfirmPurchase(plant);
                 return;
             }
             if (type == GardenToolType.MoneySign)

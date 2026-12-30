@@ -55,9 +55,12 @@ public class GardenMoney : MonoBehaviour
     public GardenMoney()
     {
     }
+    private bool inZenGarden;
+
     private void Awake()
     {
         Instance = this;
+        inZenGarden = GetComponentInParent<GardenUI>(true) != null;
     }
     private void OnDestroy()
     {
@@ -66,6 +69,6 @@ public class GardenMoney : MonoBehaviour
     private void Update()
     {
         if (textMesh != null)
-            textMesh.text = TreasureData.treasureMoney.ToString();
+            textMesh.text = (inZenGarden ? EvolutionEconomy.GetMoney() : TreasureData.treasureMoney).ToString();
     }
 }

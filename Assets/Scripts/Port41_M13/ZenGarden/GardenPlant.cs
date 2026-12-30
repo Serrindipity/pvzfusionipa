@@ -229,7 +229,7 @@ private void Start()
             GetComponentsInChildren(true, spriteRenderers);
             RefreshGrowthGlow();
             UpdateInfo();
-            GardenUpdate();
+            if (!preview) GardenUpdate();
         }
 private void TimeUpdate()
         {

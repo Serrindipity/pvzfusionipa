@@ -135,5 +135,19 @@ Fixed
 - Star Threepeater threw when firing (muzzle path). Pause button null reference. Two untranslated messages.
 
 Open
-- Zen Garden: no plant shop, no way to obtain plants, money counter reads the wrong wallet, plants drawn as one sprite, Hover Garden unreachable.
+- Zen Garden (fixed in the fourth round below except the Hover Garden).
 - Challenge menu tile labels overflow.
+
+## Fourth round of 2026-12-29: Zen Garden
+
+Fixed
+- Plant shop, as in the original: 32 plants for sale, 10000 coins each with the Wheelbarrow, placed in the first free pot; refresh and return.
+- The money counter showed the big garden's wallet. Info opened Garden Defense instead of the help text.
+- Potted plants were one sprite; they are now the whole animated plant.
+- Seed bag page buttons pointed at the wrong component.
+- Missing English strings; whole-message translation patterns now run before phrase patterns.
+
+Open
+- Hover Garden has no way in; the original's entry point is not yet identified.
+- The garden buttons shift outward the first time a tool or prompt is used (`UISafeAreaAdapter` settles late), and long labels clip there.
+- Seed bag paging is not tested in play.

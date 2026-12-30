@@ -48,7 +48,7 @@ using ItemGainEffect = TravelRogueManager.ItemGainEffect;
 
 namespace ZenGarden
 {
-    public class GardenUI : BaseMenu
+    public partial class GardenUI : BaseMenu
     {
         private GardenPlant draggingPlant;
         private GardenPlant hoveredPlant;
@@ -74,7 +74,6 @@ namespace ZenGarden
         public TextMeshProUGUI coinText;
         public Transform coinTarget;
         public int coinCount;
-        private readonly HashSet<PlantType> StorePlants = new HashSet<PlantType>();
 
         public static GardenUnifiedData Data => Instance?.session?.ZenProgress ?? GardenData.GetData();
 
@@ -107,21 +106,13 @@ public void ChangeScene()
         }
         public void EnterPage(int page)
         {
+            if (inStore) return;
             var data = session?.ZenProgress;
             if (data == null) return;
             session.CancelInput();
             currentPage = Mathf.Clamp(page, 0, Mathf.Max(0, data.totalPages - 1));
             if (currentPageText != null) currentPageText.text = $"{currentPage + 1} / {Mathf.Max(1, data.totalPages)}";
             session.SetZenPage(currentPage);
-        }
-                                        public void EnterStore()
-        {
-            if (toolOnMouse != null || plantOnGlove != null || plantOnWheel != null) return;
-            if (PushPrefab(Resources.Load<GameObject>("ui/prefabs/GardenStoreMenu")) == null) return;
-            inStore = true;
-            if (storeButton != null) storeButton.SetActive(false);
-            if (exitStoreButton != null) exitStoreButton.SetActive(true);
-            GameAPP.PlaySound(19);
         }
         private Vector2 ActivePointerScreen()
         {
@@ -164,22 +155,7 @@ private void GetCurrentBox()
                 }
             }
         }
-private List<PlantType> GetStorePlants()
-        {
-            var result = new List<PlantType>();
-            foreach (PlantType pt in Enum.GetValues(typeof(PlantType)))
-            {
-                if ((int)pt >= 0 && !TypeMgr.IsPot(pt) && Lawnf.IsBasicPlant((int)pt))
-                    result.Add(pt);
-            }
-            if (result.Count == 0)
-            {
-                result.Add(PlantType.Peashooter);
-                result.Add(PlantType.SunFlower);
-            }
-            return result;
-        }
-        public void Help() => PushMenuUp("GardenProtectionMenu");
+        public void Help() => InGameText.Instance?.ShowText("使用手套可以融合植物，但只能融合长大以后的植物\n快捷键123456等为对应左上角的道具", 10f, -400f);
         private void LeftClickWithNothing(Vector2 world)
         {
             var hits = Physics2D.RaycastAll(world, Vector2.zero);
@@ -341,11 +317,6 @@ private void MouseToolUpdate()
                 RightClick();
         }
 
-        public override void OnBackEnter()
-        {
-            if (inStore) ExitStore();
-        }
-
         protected override void OnDestroy()
         {
             CancelCarriedPlant();
@@ -389,15 +360,6 @@ public override void PushMenuUp(string name)
                 return;
             }
             base.PushMenuUp(name);
-        }
-public void RefreshStore()
-        {
-            var pool = GetStorePlants();
-            StorePlants.Clear();
-            int want = Mathf.Min(3, pool.Count);
-            for (int i = 0; i < want && pool.Count > 0; i++)
-                StorePlants.Add(pool.GetRandomAndRemove());
-            InGameText.Instance?.ShowText("花园商店已刷新", 2.5f, -400f);
         }
 private void RightClick()
         {
@@ -474,12 +436,5 @@ private void Update()
             LightPlant();
         }
 
-                        public void ExitStore()
-        {
-            inStore = false;
-            if (exitStoreButton != null) exitStoreButton.SetActive(false);
-            if (storeButton != null) storeButton.SetActive(true);
-            if (refreshStoreButton != null) refreshStoreButton.SetActive(false);
-        }
 }
 }

@@ -519,5 +519,6 @@
   "^相似度 ([^\\s]+) · 强度 ([^\\s]+)$": "Similarity {0} · Strength {1}",
   "^相似度 ([^\\s]+)\\n([^\\s]+)$": "Similarity {0}\n{1}",
   "^已选：([^\\s]+) · 相似度 ([^\\s]+)$": "Selected: {0} · Similarity {1}",
-  "^来源：([\\s\\S]+)$": "Source: {0}"
+  "^来源：([\\s\\S]+)$": "Source: {0}",
+  "^购买成功，植物已放在第(\\d+)页的第(\\d+)行(\\d+)列格子中$": "Purchased! The plant is on page {0}, row {1}, column {2}."
 }

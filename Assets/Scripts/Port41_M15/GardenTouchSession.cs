@@ -350,14 +350,7 @@ public sealed class GardenTouchSession : MonoBehaviour
     {
         if (zenData == null || WorldRoot == null) return;
         zenPage = Mathf.Clamp(page, 0, Mathf.Max(0, zenData.totalPages - 1));
-        foreach (var pot in pots)
-        {
-            if (pot.root == null) continue;
-            pot.root.SetActive(false);
-            Destroy(pot.root);
-        }
-        pots.Clear();
-        if (owner is GardenUI ui) ui.gardenPlants.Clear();
+        ClearPots();
         var positions = WorldRoot.transform.Find("Position");
         if (positions == null) return;
         foreach (var plant in zenData.allPlants)
@@ -373,8 +366,35 @@ public sealed class GardenTouchSession : MonoBehaviour
         }
     }
 
+    /// <summary>Shows plants for sale in place of the garden's own.</summary>
+    public void ShowShopStock(IEnumerable<GardenPlantData> stock)
+    {
+        if (WorldRoot == null) return;
+        ClearPots();
+        var positions = WorldRoot.transform.Find("Position");
+        if (positions == null) return;
+        foreach (var plant in stock)
+        {
+            var marker = positions.Find($"Line{plant.thePlantRow}/Pos{plant.thePlantColumn}");
+            if (marker != null) SpawnPot(marker.position, "garden/GardenPot", plant, forSale: true);
+        }
+    }
+
+    private void ClearPots()
+    {
+        CancelInput();
+        foreach (var pot in pots)
+        {
+            if (pot.root == null) continue;
+            pot.root.SetActive(false);
+            Destroy(pot.root);
+        }
+        pots.Clear();
+        if (owner is GardenUI ui) ui.gardenPlants.Clear();
+    }
+
     private void SpawnPot(Vector2 position, string path, GardenPlantData plant = null, HoverGardenPotData hoverPot = null,
-        MixData.PlantType? plantType = null)
+        MixData.PlantType? plantType = null, bool forSale = false)
     {
         var prefab = Resources.Load<GameObject>(path);
         if (prefab == null) return;
@@ -386,36 +406,39 @@ public sealed class GardenTouchSession : MonoBehaviour
         {
             if (!root.TryGetComponent<GardenPlant>(out var component)) component = root.AddComponent<GardenPlant>();
             component.data = plant;
-            component.plantAxis = root.transform.Find("Garden saved plant preview");
+            component.preview = forSale;
+            component.plantAxis = root.transform.Find(PlantPreviewName);
             ui.gardenPlants.Add(component);
         }
     }
 
+    private const string PlantPreviewName = "Garden saved plant preview";
+    private const float SoilHeight = 0.5f;
+
+    /// <summary>Stands the whole animated plant in the pot, scaling about its feet.</summary>
     private static void AddPlantPreview(GameObject pot, MixData.PlantType plantType)
     {
-        var prefab = GameAPP.prePlantPrefab[(int)plantType] ?? GameAPP.plantPrefab[(int)plantType];
-        if (prefab == null || pot.transform.Find("Garden saved plant preview") != null) return;
-        Sprite portrait = null;
-        foreach (var view in prefab.GetComponentsInChildren<SpriteRenderer>(true))
+        if (pot.transform.Find(PlantPreviewName) != null) return;
+        var soil = new GameObject(PlantPreviewName).transform;
+        soil.SetParent(pot.transform, false);
+        soil.localPosition = new Vector3(0f, SoilHeight, -0.02f);
+        var view = CreatePlant.SetPlantInAlmamac(soil.position, (int)plantType);
+        if (view == null)
         {
-            if (view.sprite == null || view.name.Equals("Shadow", StringComparison.OrdinalIgnoreCase)) continue;
-            portrait = view.sprite;
-            break;
+            Destroy(soil.gameObject);
+            return;
         }
-        if (portrait == null) return;
-        var target = new GameObject("Garden saved plant preview", typeof(SpriteRenderer));
-        target.transform.SetParent(pot.transform, false);
-        var renderer = target.GetComponent<SpriteRenderer>();
-        renderer.sprite = portrait;
-        foreach (var view in pot.GetComponentsInChildren<SpriteRenderer>())
+        view.transform.SetParent(soil, true);
+        var shadow = view.transform.Find("Shadow");
+        if (shadow != null) shadow.gameObject.SetActive(false);
+
+        var group = soil.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        foreach (var renderer in pot.GetComponentsInChildren<SpriteRenderer>())
         {
-            if (view == renderer || view.sortingOrder < renderer.sortingOrder) continue;
-            renderer.sortingLayerID = view.sortingLayerID;
-            renderer.sortingOrder = view.sortingOrder + 1;
+            if (renderer.transform.IsChildOf(soil) || renderer.sortingOrder < group.sortingOrder) continue;
+            group.sortingLayerID = renderer.sortingLayerID;
+            group.sortingOrder = renderer.sortingOrder + 1;
         }
-        var size = portrait.bounds.size;
-        target.transform.localScale = Vector3.one * (1f / Mathf.Max(0.1f, size.x, size.y));
-        target.transform.localPosition = new Vector3(0, 0.5f, -0.02f);
     }
 
     private void BuildFeedback()

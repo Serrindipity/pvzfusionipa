@@ -108,20 +108,27 @@ namespace ZenGarden
         }
         public bool TryAddPlantData(out GardenPlantData data, Nullable<PlantType> wishType = null, Nullable<int> wishPage = null)
         {
-            int p = Mathf.Clamp(wishPage ?? 0, 0, Mathf.Max(0, GardenData.MaxPageCount - 1));
-            var existing = GetPlants(p);
-            for (int r = 0; r < GardenData.PageRow; r++)
+            var type = wishType ?? (PlantType)0;
+            int wished = Mathf.Clamp(wishPage ?? 0, 0, GardenData.MaxPageCount - 1);
+            if (TryAddToPage(wished, type, out data)) return true;
+            for (int page = 0; page < GardenData.MaxPageCount; page++)
+                if (page != wished && TryAddToPage(page, type, out data)) return true;
+            return false;
+        }
+
+        private bool TryAddToPage(int page, PlantType type, out GardenPlantData data)
+        {
+            var existing = GetPlants(page);
+            for (int row = 0; row < GardenData.PageRow; row++)
             {
-                for (int c = 0; c < GardenData.PageColumn; c++)
+                for (int column = 0; column < GardenData.PageColumn; column++)
                 {
-                    if (!existing.Exists(e => e.thePlantColumn == c && e.thePlantRow == r))
-                    {
-                        data = CreatePlantData(wishType ?? (PlantType)0, c, r, p);
-                        return true;
-                    }
+                    if (existing.Exists(e => e.thePlantColumn == column && e.thePlantRow == row)) continue;
+                    data = CreatePlantData(type, column, row, page);
+                    return true;
                 }
             }
-            data = default;
+            data = null;
             return false;
         }
     }

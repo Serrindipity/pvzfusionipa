@@ -846,8 +846,8 @@ MonoBehaviour:
   clickEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114642988549198181}
-        m_TargetAssemblyTypeName: Page, Assembly-CSharp
+      - m_Target: {fileID: 114977153420339851}
+        m_TargetAssemblyTypeName: GardenBagMenu, Assembly-CSharp
         m_MethodName: NextPage
         m_Mode: 1
         m_Arguments:
@@ -1596,8 +1596,8 @@ MonoBehaviour:
   clickEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 114642988549198181}
-        m_TargetAssemblyTypeName: Page, Assembly-CSharp
+      - m_Target: {fileID: 114977153420339851}
+        m_TargetAssemblyTypeName: GardenBagMenu, Assembly-CSharp
         m_MethodName: LastPage
         m_Mode: 1
         m_Arguments:

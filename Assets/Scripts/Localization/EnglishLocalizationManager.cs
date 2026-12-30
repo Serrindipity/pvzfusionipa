@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -533,7 +534,16 @@ public static class EnglishLocalizationManager
             }
             AddRegexRule(pattern, kv.Value);
         }
+
+        // A rule for a whole message goes first, or a rule for a phrase inside it
+        // (such as the page number) rewrites the message so the whole one never matches.
+        var ordered = regexRules.OrderByDescending(rule => IsWholeMessage(rule.Pattern.ToString())).ToList();
+        regexRules.Clear();
+        regexRules.AddRange(ordered);
     }
+
+    private static bool IsWholeMessage(string pattern) =>
+        pattern.StartsWith("^", StringComparison.Ordinal) && pattern.EndsWith("$", StringComparison.Ordinal);
 
     private static void AddRegexRule(string pattern, string replacement)
     {
