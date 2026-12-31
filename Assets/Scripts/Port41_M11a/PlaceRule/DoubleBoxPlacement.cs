@@ -49,7 +49,7 @@ namespace PlaceRule
                 return null;
             }
 
-            bool waterPlant = PlaceManager.IsWaterPlantCompat(plantType);
+            bool waterPlant = TypeMgr.IsWaterPlant(plantType);
             Plant[] result = new Plant[2];
             if (!CheckGrid(left, neededType, plantType, waterPlant, out result[0]))
             {

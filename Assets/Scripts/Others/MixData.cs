@@ -910,8 +910,7 @@ public partial class MixData
 	public static void UpdateRandomMix()
 	{
 		var candidates = GameAPP.plantPrefab.GetRegisteredIds();
-		candidates.RemoveAll(id => TypeMgr.IsWaterPlant(id) || TypeMgr.IsLily(id)
-			|| CreatePlant.ExtraWaterPlantIds.Contains(id));
+		candidates.RemoveAll(id => TypeMgr.IsWaterPlant(id) || TypeMgr.IsLily(id));
 		randomRecipes.Clear();
 		if (candidates.Count == 0)
 			return;

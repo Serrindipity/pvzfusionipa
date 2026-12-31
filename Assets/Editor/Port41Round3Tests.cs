@@ -12,7 +12,7 @@ internal static class Port41Round3Tests
 	private const int Main = 70102;
 	private const int Pumpkin = 70103;
 	private const int Fly = 70104;
-	private const int Aquatic = 70105;
+	private const int Aquatic = (int)MixData.PlantType.SeaShroom;
 	private const int Result = 70106;
 	private const int HighZombie = 70149;
 
@@ -26,7 +26,6 @@ internal static class Port41Round3Tests
 		var originalRandom = UnityEngine.Random.state;
 		int originalType = GameAPP.theBoardType, originalLevel = GameAPP.theBoardLevel;
 		int previousRecipe = MixData.data[Main, Pumpkin];
-		bool wasWater = CreatePlant.ExtraWaterPlantIds.Contains(Aquatic);
 		var root = new GameObject("E7 inactive test board");
 		root.SetActive(false);
 		var cleanup = new List<Action>();
@@ -67,8 +66,6 @@ internal static class Port41Round3Tests
 		finally
 		{
 			MixData.data[Main, Pumpkin] = previousRecipe;
-			if (wasWater) CreatePlant.ExtraWaterPlantIds.Add(Aquatic);
-			else CreatePlant.ExtraWaterPlantIds.Remove(Aquatic);
 			for (int i = cleanup.Count - 1; i >= 0; i--) cleanup[i]();
 			Object.DestroyImmediate(root);
 			GameAPP.theBoardType = originalType;
@@ -137,10 +134,7 @@ internal static class Port41Round3Tests
 	{
 		const int col = 0, row = 0;
 		board.boxType[col, row] = 1;
-		CreatePlant.ExtraWaterPlantIds.Remove(Aquatic);
-		Require(!factory.IsWaterPlant(Aquatic) && !factory.CheckBox(col,row,Aquatic), "Unregistered water plant requires support.");
-		CreatePlant.ExtraWaterPlantIds.Add(Aquatic);
-		Require(factory.IsWaterPlant(Aquatic) && factory.CheckBox(col,row,Aquatic), "Dynamic aquatic registration permits bare water.");
+		Require(factory.IsWaterPlant(Aquatic) && factory.CheckBox(col,row,Aquatic), "A water plant may be planted on bare water.");
 		Require(!factory.CheckBox(1,row,Aquatic), "Aquatic plant cannot be planted on plain ground.");
 		Require(factory.CheckBox(col,row,12) && !factory.CheckBox(col,row,6), "Lily may occupy water; small puff requires support.");
 		var lily = NewChild(board.transform, "Synthetic lily").AddComponent<Plant>();

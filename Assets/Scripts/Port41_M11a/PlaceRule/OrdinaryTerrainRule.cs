@@ -8,7 +8,7 @@ namespace PlaceRule
             switch (grid.boxType)
             {
                 case BoxType.Grass:
-                    return !PlaceManager.IsWaterPlantCompat(plantType);
+                    return !TypeMgr.IsWaterPlant(plantType);
                 case BoxType.Water:
                     return !IsHardLand(plantType);
                 case BoxType.Dirt:

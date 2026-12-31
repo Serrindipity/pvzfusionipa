@@ -16,10 +16,9 @@ internal static class Port41Round4PlacementTests
 			MixData.InitMixData();
 		}
 
-		// Re-register from the shipped manifests; the test itself never adds a water ID.
-		CreatePlant.ExtraWaterPlantIds.Remove(19);
+		// Re-register from the shipped manifests.
 		Port41ContentBootstrap.ForceRegisterInEditorOrTests();
-		Require(CreatePlant.ExtraWaterPlantIds.Contains(19), "Batch 3 must register SeaShroom's water ID.");
+		Require(TypeMgr.IsWaterPlant(19), "SeaShroom is a water plant.");
 
 		var previousBoard = Board.Instance;
 		var previousBoardObject = GameAPP.board;

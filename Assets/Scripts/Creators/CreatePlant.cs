@@ -10,8 +10,6 @@ public partial class CreatePlant : MonoBehaviour
 
 	public static CreatePlant Instance;
 
-	public static readonly HashSet<int> ExtraWaterPlantIds = new HashSet<int>();
-
 	private void Awake()
 	{
 		board = GetComponent<Board>();
@@ -274,7 +272,7 @@ public partial class CreatePlant : MonoBehaviour
 		return seedType != (int)PlantType.UltimatePresentKelp || grid.boxType != BoxType.Dirt;
 	}
 
-	public bool IsWaterPlant(int theSeedType) => PlaceManager.IsWaterPlantCompat(theSeedType);
+	public bool IsWaterPlant(int theSeedType) => TypeMgr.IsWaterPlant(theSeedType);
 
 	public bool OnHardLand(int theSeedType)
 	{

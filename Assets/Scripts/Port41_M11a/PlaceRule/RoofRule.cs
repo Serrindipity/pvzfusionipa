@@ -6,7 +6,7 @@ namespace PlaceRule
         {
             if (grid == null) return false;
             if (grid.boxType != BoxType.Roof) return true;
-            if (TypeMgr.IsCaltrop(plantType) || PlaceManager.IsWaterPlantCompat(plantType))
+            if (TypeMgr.IsCaltrop(plantType) || TypeMgr.IsWaterPlant(plantType))
             {
                 return false;
             }

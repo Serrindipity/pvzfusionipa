@@ -72,7 +72,7 @@ public partial class CreatePlant : MonoBehaviour
                 reason = "不能在水上融合！";
             else if (grid.boxType == BoxType.Roof && TypeMgr.IsCaltrop(seed) && !TypeMgr.IsPot(seed))
                 reason = "不能在这里融合！";
-            else if (grid.boxType != BoxType.Water && PlaceRule.PlaceManager.IsWaterPlantCompat(seed))
+            else if (grid.boxType != BoxType.Water && TypeMgr.IsWaterPlant(seed))
                 reason = "不能在陆地上融合！";
             else if ((board.isTowerDefense || board.boardTag.isTowerDefence)
                 && grid.boxType is BoxType.Dirt or BoxType.Dirt_water

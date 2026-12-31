@@ -208,9 +208,9 @@ public static class Port41Batch1Tests
 
             foreach (int waterId in new[] { 19, 1076, 1077, 1078, 1083, 1086, 1101 })
             {
-                if (!CreatePlant.ExtraWaterPlantIds.Contains(waterId))
+                if (!TypeMgr.IsWaterPlant(waterId))
                 {
-                    failures.Add($"CreatePlant.ExtraWaterPlantIds missing {waterId}");
+                    failures.Add($"{waterId} should be a water plant");
                 }
             }
             foreach (int flyZombieId in new[] { 25, 26, 29 })

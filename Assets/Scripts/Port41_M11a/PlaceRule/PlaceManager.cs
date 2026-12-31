@@ -187,9 +187,6 @@ namespace PlaceRule
             return list;
         }
 
-        internal static bool IsWaterPlantCompat(int plantType)
-            => TypeMgr.IsWaterPlant(plantType) || CreatePlant.ExtraWaterPlantIds.Contains(plantType);
-
         internal static bool IsPuffCompat(int plantType)
             => TypeMgr.IsPuff(plantType);
 

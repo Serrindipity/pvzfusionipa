@@ -33,7 +33,6 @@ public class Port41PlantManifestEntry
     public bool isPumpkin;
     public bool isPot;
     public bool isFly;
-    public bool isWater;
     public bool isShort;
 }
 
@@ -539,13 +538,6 @@ public static class Port41ContentBootstrap
     {
         HashSet<int> existing = new HashSet<int>(GameAPP.plantPrefab.GetRegisteredIds());
         HashSet<int> existingPre = new HashSet<int>(GameAPP.prePlantPrefab.GetRegisteredIds());
-        ICollection<int> extraWaterIds = null;
-        FieldInfo waterField = typeof(CreatePlant).GetField("ExtraWaterPlantIds", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-        if (waterField != null)
-        {
-            extraWaterIds = waterField.GetValue(null) as ICollection<int>;
-        }
-
         foreach (Port41PlantManifestEntry entry in s_manifest.plants)
         {
             int id = entry.seedType;
@@ -562,10 +554,6 @@ public static class Port41ContentBootstrap
             {
                 GameAPP.prePlantPrefab.RegisterPath(id, entry.previewResPath);
                 existingPre.Add(id);
-            }
-            if (entry.isWater && extraWaterIds != null && !extraWaterIds.Contains(id))
-            {
-                extraWaterIds.Add(id);
             }
         }
         ApplyManifestPlantData();
