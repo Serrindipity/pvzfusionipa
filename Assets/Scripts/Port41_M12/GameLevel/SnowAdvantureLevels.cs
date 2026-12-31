@@ -29,7 +29,7 @@ namespace GameLevel
             }
         }
         public override int MaxWave => LevelNumber <= 2 ? 10 : LevelNumber <= 4 ? 20 : LevelNumber <= 6 ? 30 : 40;
-        public override SceneType SceneType => LevelNumber >= 7 ? SceneType.Snow_6 : SceneType.Snow;
+        public override SceneType SceneType => SceneType.Snow;
         public override string Name => $"雪原：第{LevelNumber}关";
 
         protected SnowAdvantureLevelData() { }

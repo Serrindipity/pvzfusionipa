@@ -174,3 +174,10 @@ Fixed
 Open
 - Odyssey English is checked on the route and first shop screens only.
 - ConfrimBtn's sale and buy path mixes the two wallets; nothing sets its plant, so it looks unused.
+
+## Seventh round: snow levels and snow plants
+
+- Fixed: Ultimate Ice-shroom never attacked (its timer was never started). Ice Bean on a Snow Pea now makes the Magic Snow Pea; nothing else in the port could. Ultimate Tall-nut now heals on its 15 s timer (1500, read from the original). Snow adventure levels 7-9 use the five-row board the original gives them. None of this has been played by hand.
+- Checked: the nine snow adventure lineups match the original. The board is ice, not water.
+- Open: other plants whose timer the original starts and the port never does: the split peas and shooters (CherrySplit, SnowSplit, DoubleSnow, GarlicSplit, HypnoSplit, JalaPeashooter, JalaSplit), GoldMagnet, HypnoNut, Prismflower, SunMagnetShroom, SuperSeaShroom, UltimateCornFume, and several whose AttributeEvent is a placeholder heal (PotatoPuff, Pudding, PuffPumpkin, SeaNut, SmallUmbrella, ZombieEndoFlame, DoomPumpkin). Most attack through their own timers; each needs comparing with the original.
+- Open: snowflakes are drawn over the black bars beside the board.

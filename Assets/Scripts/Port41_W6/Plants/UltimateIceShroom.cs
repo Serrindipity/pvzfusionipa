@@ -24,6 +24,7 @@ public class UltimateIceShroom : Plant
         base.Start();
         EvolutionSnowSystem.RegisterSnowImmunePlant(this);
         Invoke(nameof(AnimExplode), 0.75f);
+        SetAttributeCountdown(1f);
     }
 
     public virtual void AnimExplode() { { if (board != null) { int _portDmg = Port41ContentBootstrap.GetPlantAttackDamage(this, 1800); AoeDamage.MidBomb(transform.position, 2.5f, zombieLayer, thePlantRow, _portDmg, thePlantType); ParticleManager.Instance?.SetParticle(11, transform.position, Mathf.Clamp(thePlantRow, 0, 11)); GameAPP.PlaySound(40, 0.5f, 1f); } } }
@@ -39,6 +40,7 @@ public class UltimateIceShroom : Plant
                 target = z; break;
             }
         }
+        if (target != null && anim != null) anim.SetTrigger("shoot");
         if (spark != null && target != null)
         {
             spark.SetActive(true);

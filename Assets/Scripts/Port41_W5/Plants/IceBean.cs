@@ -20,16 +20,21 @@ public class IceBean : Plant
     {
         base.Start();
         EvolutionSnowSystem.RegisterSnowImmunePlant(this);
+        SetAttributeCountdown(1f);
     }
 
+    // Planted on a Snow Pea, the bean turns it into a Magic Snow Pea, as in the original.
     public override void AttributeEvent()
     {
         if (board == null || GameAPP.theGameStatus != 0) return;
-        attributeCountdown = 8f;
-        if (ParticleManager.Instance != null) ParticleManager.Instance.SetParticle(11, transform.position, thePlantRow);
-        foreach (var p in Lawnf.Get3x3Plants(thePlantColumn, thePlantRow))
+        foreach (var plant in Lawnf.Get1x1Plants(thePlantColumn, thePlantRow))
         {
-            if (p != null && p.thePlantHealth < p.thePlantMaxHealth) p.Recover(40);
+            if (plant == null || plant.thePlantType != (int)MixData.PlantType.SnowPeaShooter) continue;
+            int column = thePlantColumn, row = thePlantRow;
+            plant.Die(2);
+            Die(2);
+            CreatePlant.Instance.SetPlant(column, row, (int)MixData.PlantType.MagicSnowPea, isFreeSet: true);
+            return;
         }
     }
 }

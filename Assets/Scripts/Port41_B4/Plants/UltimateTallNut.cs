@@ -9,6 +9,12 @@ public class UltimateTallNut : TallNutFootball
         isNut = true;
     }
 
+    protected override void Start()
+    {
+        base.Start();
+        SetAttributeCountdown(15f);
+    }
+
     protected override void ReplaceSprite()
     {
         if (transform.childCount < 3) return;
@@ -52,7 +58,8 @@ public class UltimateTallNut : TallNutFootball
 
     public override void AttributeEvent()
     {
-        Recover(500);
+        attributeCountdown = Lawnf.TravelAdvanced(0x2EF8) ? 10f : 15f;
+        Recover(1500);
     }
 
     public override void Crashed()
