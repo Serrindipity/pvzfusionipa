@@ -204,7 +204,7 @@ public void GrowUp() => GrowUp(null);
                 if (prefab != null)
                 {
                     Bubble = Instantiate(prefab, transform, false);
-                    Bubble.transform.localPosition += Vector3.up * 0.8f;
+                    PlaceBubble(Bubble.transform);
                 }
             }
             if (Bubble != null) Bubble.SetActive(true);
@@ -277,6 +277,23 @@ private void UpdateInfo()
             SpawnCoinReward(ItemType.SilverCoin);
             onApplied?.Invoke();
             GardenUI.Data?.Save("water");
+        }
+
+        /// <summary>
+        /// The need bubble goes above and beside the plant, at its own size rather than the shrunken pot's,
+        /// and in front of the plant.
+        /// </summary>
+        private void PlaceBubble(Transform bubble)
+        {
+            const float Size = 1.35f;
+            Vector3 potScale = transform.lossyScale;
+            bubble.localScale = new Vector3(Size / potScale.x, Size / potScale.y, 1f);
+            bubble.position = transform.position + new Vector3(0.42f, 1.02f, -0.05f);
+            var group = bubble.gameObject.AddComponent<SortingGroup>();
+            var plantGroup = plantAxis != null ? plantAxis.GetComponent<SortingGroup>() : null;
+            if (plantGroup == null) return;
+            group.sortingLayerID = plantGroup.sortingLayerID;
+            group.sortingOrder = plantGroup.sortingOrder + 1;
         }
 
         /// <summary>The popup sits above its pot, except on the top row, where the tool bar would cover it.</summary>

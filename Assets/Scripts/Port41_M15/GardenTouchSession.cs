@@ -407,6 +407,40 @@ public sealed class GardenTouchSession : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Plant art is drawn around many different pivots and sizes, so stand what is actually visible on the soil,
+    /// and shrink the ones that would spill over their pot or into the neighbouring one.
+    /// </summary>
+    private static void FitInPot(GameObject pot, Transform soil, Transform view)
+    {
+        const float MaxWidth = 0.85f, MaxHeight = 0.8f; // both as a share of the pot's width
+        var rim = pot.transform.Find("Pot_top");
+        if (rim == null || !rim.TryGetComponent<SpriteRenderer>(out var rimRenderer)) return;
+        if (!TryGetDrawnBounds(view, out var bounds)) return;
+        float potWidth = rimRenderer.bounds.size.x;
+        float fit = Mathf.Min(1f, potWidth * MaxWidth / bounds.size.x, potWidth * MaxHeight / bounds.size.y);
+        view.position = soil.position + (view.position - soil.position) * fit;
+        view.localScale *= fit;
+        if (!TryGetDrawnBounds(view, out bounds)) return;
+        view.position += new Vector3(soil.position.x - bounds.center.x, soil.position.y - bounds.min.y, 0f);
+    }
+
+    private static bool TryGetDrawnBounds(Transform root, out Bounds bounds)
+    {
+        bounds = default;
+        bool any = false;
+        foreach (var renderer in root.GetComponentsInChildren<Renderer>())
+        {
+            if (!renderer.enabled || renderer is ParticleSystemRenderer) continue;
+            if (renderer is SpriteRenderer sprite && (sprite.sprite == null || sprite.color.a <= 0f)) continue;
+            if (renderer.bounds.size.x <= 0f || renderer.bounds.size.y <= 0f) continue;
+            if (any) bounds.Encapsulate(renderer.bounds);
+            else bounds = renderer.bounds;
+            any = true;
+        }
+        return any;
+    }
+
     private const string PlantPreviewName = "Garden saved plant preview";
     private const float SoilHeight = 0.5f;
 
@@ -427,6 +461,8 @@ public sealed class GardenTouchSession : MonoBehaviour
         view.transform.SetParent(soil, true);
         var shadow = view.transform.Find("Shadow");
         if (shadow != null) shadow.gameObject.SetActive(false);
+
+        FitInPot(pot, soil, view.transform);
 
         var group = soil.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
         foreach (var renderer in pot.GetComponentsInChildren<SpriteRenderer>())

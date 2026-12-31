@@ -253,10 +253,15 @@ public class InGameUIMgr : MonoBehaviour
 
 	private void PreviewLawn()
 	{
-		if (GameAPP.theGameStatus == 3 && !previewingLawn) StartCoroutine(PreviewLawnBriefly());
+		if (GameAPP.theGameStatus == 3 && !previewingLawn) StartCoroutine(PreviewLawnUntilTapped());
 	}
 
-	private IEnumerator PreviewLawnBriefly()
+	/// <summary>Still choosing seeds, even if the pause menu is on top.</summary>
+	private static bool StillChoosingSeeds =>
+		GameAPP.theGameStatus == (int)GameAPP.GameStatus.Selecting || GameAPP.theGameStatus == (int)GameAPP.GameStatus.Pause;
+
+	/// <summary>Shows the whole lawn until the player taps, as the original does.</summary>
+	private IEnumerator PreviewLawnUntilTapped()
 	{
 		previewingLawn = true;
 		Bottom.SetActive(false);
@@ -266,35 +271,28 @@ public class InGameUIMgr : MonoBehaviour
 			? new Vector3(frame.x, frame.y, savedPos.z)
 			: new Vector3(0f, savedPos.y, savedPos.z);
 
-		if (cam != null && Vector3.Distance(savedPos, lawnPos) > 0.05f)
-		{
-			float t = 0f;
-			while (t < 0.35f && GameAPP.theGameStatus == 3)
-			{
-				t += Time.unscaledDeltaTime;
-				cam.transform.position = Vector3.Lerp(savedPos, lawnPos, Mathf.SmoothStep(0f, 1f, t / 0.35f));
-				yield return null;
-			}
-			if (GameAPP.theGameStatus == 3) cam.transform.position = lawnPos;
-		}
+		yield return PanCamera(cam, lawnPos);
+		InGameText.Instance?.ShowText("点击任意位置返回", 3f);
+		// A tap only counts while nothing is on top of the lawn.
+		while (StillChoosingSeeds && !(GameAPP.theGameStatus == 3 && Input.GetMouseButtonDown(0)))
+			yield return null;
+		yield return PanCamera(cam, savedPos);
 
-		yield return new WaitForSecondsRealtime(2f);
-
-		if (cam != null && GameAPP.theGameStatus == 3 && Vector3.Distance(cam.transform.position, savedPos) > 0.05f)
-		{
-			float t = 0f;
-			Vector3 from = cam.transform.position;
-			while (t < 0.35f && GameAPP.theGameStatus == 3)
-			{
-				t += Time.unscaledDeltaTime;
-				cam.transform.position = Vector3.Lerp(from, savedPos, Mathf.SmoothStep(0f, 1f, t / 0.35f));
-				yield return null;
-			}
-			if (GameAPP.theGameStatus == 3) cam.transform.position = savedPos;
-		}
-
-		if (GameAPP.theGameStatus == 3) Bottom.SetActive(true);
+		if (StillChoosingSeeds) Bottom.SetActive(true);
 		previewingLawn = false;
+	}
+
+	private static IEnumerator PanCamera(Camera cam, Vector3 target)
+	{
+		const float Duration = 0.35f;
+		if (cam == null) yield break;
+		Vector3 from = cam.transform.position;
+		for (float t = 0f; t < Duration && StillChoosingSeeds; t += Time.unscaledDeltaTime)
+		{
+			cam.transform.position = Vector3.Lerp(from, target, Mathf.SmoothStep(0f, 1f, t / Duration));
+			yield return null;
+		}
+		if (StillChoosingSeeds) cam.transform.position = target;
 	}
 
 	private static void HideToolHotkeyLabels(params GameObject[] banks)
