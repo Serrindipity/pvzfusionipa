@@ -289,7 +289,7 @@ private void UpdateInfo()
             Vector3 potScale = transform.lossyScale;
             bubble.localScale = new Vector3(Size / potScale.x, Size / potScale.y, 1f);
             bubble.position = transform.position + new Vector3(0.42f, 1.02f, -0.05f);
-            var group = bubble.gameObject.AddComponent<SortingGroup>();
+            if (!bubble.TryGetComponent<SortingGroup>(out var group)) group = bubble.gameObject.AddComponent<SortingGroup>();
             var plantGroup = plantAxis != null ? plantAxis.GetComponent<SortingGroup>() : null;
             if (plantGroup == null) return;
             group.sortingLayerID = plantGroup.sortingLayerID;

@@ -159,33 +159,25 @@ private void GetCurrentBox()
         private void LeftClickWithNothing(Vector2 world)
         {
             var hits = Physics2D.RaycastAll(world, Vector2.zero);
-            GardenPlant plant = null;
             for (int i = 0; i < hits.Length; i++)
             {
                 var col = hits[i].collider;
-                if (col == null) continue;
-                if (col.TryGetComponent<DroppedItem>(out var dropped) && dropped.onClick != null)
+                if (col != null && col.TryGetComponent<DroppedItem>(out var dropped) && dropped.onClick != null)
                 {
                     dropped.OnPointerDown(null);
                     return;
                 }
-                if (plant == null && col.TryGetComponent<GardenPlant>(out var hitPlant))
-                    plant = hitPlant;
             }
+            var plant = session != null ? session.PlantAt(world) : null;
             if (plant != null) plant.EnableInfo();
         }
         private void LeftClickWithSomething(Vector2 world)
         {
             var hits = Physics2D.RaycastAll(world, Vector2.zero);
-            GardenPlant hitPlant = null;
+            var hitPlant = session != null ? session.PlantAt(world) : null;
             GardenBox hitBox = null;
-            for (int i = 0; i < hits.Length; i++)
-            {
-                var col = hits[i].collider;
-                if (col == null) continue;
-                if (hitPlant == null) col.TryGetComponent(out hitPlant);
-                if (hitBox == null) col.TryGetComponent(out hitBox);
-            }
+            for (int i = 0; i < hits.Length && hitBox == null; i++)
+                if (hits[i].collider != null) hits[i].collider.TryGetComponent(out hitBox);
             if (toolOnMouse != null)
             {
                 if (hitPlant != null) toolOnMouse.Use(hitPlant, world);
@@ -212,12 +204,7 @@ private void LightPlant()
         {
             if (Camera.main == null) return;
             Vector2 world = Camera.main.ScreenToWorldPoint(ActivePointerScreen());
-            var hits = Physics2D.RaycastAll(world, Vector2.zero);
-            GardenPlant found = null;
-            for (int i = 0; i < hits.Length; i++)
-            {
-                if (hits[i].collider != null && hits[i].collider.TryGetComponent<GardenPlant>(out found)) break;
-            }
+            var found = session != null ? session.PlantAt(world) : null;
             if (hoveredPlant != null && hoveredPlant != found)
                 hoveredPlant.SetBrightness(1f);
             hoveredPlant = found;

@@ -478,7 +478,7 @@ public sealed class GardenTouchSession : MonoBehaviour
     {
         feedback = EvolutionCardPanel.MakeRect("Garden tool feedback", transform);
         feedback.anchorMin = feedback.anchorMax = Vector2.zero;
-        feedback.sizeDelta = new Vector2(220, 50);
+        feedback.sizeDelta = new Vector2(460, 50); // wide enough for the longest message
         feedbackText = EvolutionCardPanel.MakeText(feedback, "", 26, Color.white, TextAlignmentOptions.Center);
         feedbackText.raycastTarget = false;
         feedback.gameObject.SetActive(false);
@@ -587,7 +587,12 @@ public sealed class GardenTouchSession : MonoBehaviour
     {
         if (!CanInteract() || toolPointer.HasValue || ViewCamera.FingerCount > 0 || ViewCamera.SuppressesPlantTap) return false;
         if (action == GardenTouchTool.Inventory && (item == null ? bagCard == null : item.Tool == null && item.PlantCard == null)) return false;
-        if (action == GardenTouchTool.Zen && (nativeTool == null || !nativeTool.IsAvailable)) return false;
+        if (action == GardenTouchTool.Zen && (nativeTool == null || !nativeTool.IsAvailable))
+        {
+            // An empty stock slot has to say why it does nothing.
+            if (nativeTool is GardenItem) ShowFeedback("数量不足，请到道具商店购买", screen);
+            return false;
+        }
         reselectingTool = toolSelected && tool == action && hoverItem == item && zenTool == nativeTool;
         toolSelected = false;
         toolPointer = id;
@@ -603,7 +608,7 @@ public sealed class GardenTouchSession : MonoBehaviour
                 ? "超级肥料" : ZenToolName(nativeTool.type)
             : ToolName(action);
         feedback.gameObject.SetActive(true);
-        PositionHud(feedback, screen + new Vector2(0f, 45f));
+        PositionFeedback(screen);
         return true;
     }
 
@@ -611,7 +616,7 @@ public sealed class GardenTouchSession : MonoBehaviour
     {
         if (toolPointer != id) return;
         if (!CanInteract() || IsTouchCanceled(id)) { CancelInput(); return; }
-        PositionHud(feedback, screen + new Vector2(0f, 45f));
+        PositionFeedback(screen);
         Vector2 point = default;
         int radius = RetinaPointerInput.TapRadius;
         bool hasWorld = (screen - toolStart).sqrMagnitude >= radius * radius && TryGetWorld(screen, out point);
@@ -654,9 +659,7 @@ public sealed class GardenTouchSession : MonoBehaviour
         LastDropApplied = applied;
         if (canDrop && CanInteract())
         {
-            feedbackText.text = applied ? "已应用" : "此处不可用";
-            feedback.gameObject.SetActive(true);
-            feedbackUntil = Time.unscaledTime + 0.85f;
+            ShowFeedback(applied ? "已应用" : "此处不可用");
         }
         return applied;
     }
@@ -737,19 +740,45 @@ public sealed class GardenTouchSession : MonoBehaviour
         return null;
     }
 
+    /// <summary>The garden plant under a point, by the same rule the tools use.</summary>
+    public GardenPlant PlantAt(Vector2 point)
+    {
+        var pot = PotAt(point);
+        return pot != null && pot.root.TryGetComponent<GardenPlant>(out var plant) ? plant : null;
+    }
+
+    /// <summary>
+    /// The pot whose pot, plant or bubble is drawn under the point, the front row winning where they overlap.
+    /// A near miss goes to the closest pot.
+    /// </summary>
     private PotView PotAt(Vector2 point)
     {
-        PotView closest = null;
-        float bestDistance = TargetRadius * TargetRadius;
+        PotView front = null, near = null;
+        float nearest = TargetRadius * TargetRadius;
         foreach (var pot in pots)
         {
-            if (pot.root == null) continue;
-            float distance = (point - (Vector2)pot.root.transform.position).sqrMagnitude;
-            if (distance > bestDistance) continue;
-            bestDistance = distance;
-            closest = pot;
+            if (pot.root == null || !pot.root.activeInHierarchy) continue;
+            Vector3 position = pot.root.transform.position;
+            if (IsDrawnAt(pot.root.transform, point)
+                && (front == null || position.y < front.root.transform.position.y)) front = pot;
+            float distance = (point - (Vector2)position).sqrMagnitude;
+            if (distance <= nearest) { nearest = distance; near = pot; }
         }
-        return closest;
+        return front ?? near;
+    }
+
+    private static bool IsDrawnAt(Transform pot, Vector2 point)
+    {
+        const float Margin = 0.08f; // a fingertip is not exact
+        foreach (Transform part in pot)
+        {
+            // The popup, glow and shadow are decoration, not something to aim at.
+            if (part.name is "info" or "Info" or "Glow" or "Shadow" or "Particle System") continue;
+            if (!TryGetDrawnBounds(part, out var bounds)) continue;
+            if (point.x >= bounds.min.x - Margin && point.x <= bounds.max.x + Margin
+                && point.y >= bounds.min.y - Margin && point.y <= bounds.max.y + Margin) return true;
+        }
+        return false;
     }
 
     private bool CanDropAt(Vector2 point, GardenEquipment equipment)
@@ -906,6 +935,26 @@ public sealed class GardenTouchSession : MonoBehaviour
         return true;
     }
 
+    /// <summary>A short message that clears itself, at the given point or wherever the label already is.</summary>
+    private void ShowFeedback(string message, Vector2? at = null)
+    {
+        feedbackText.text = message;
+        feedback.gameObject.SetActive(true);
+        feedbackUntil = Time.unscaledTime + (at.HasValue ? 2f : 0.85f);
+        if (at.HasValue) PositionFeedback(at.Value);
+    }
+
+    /// <summary>Beside the finger and fully on screen: the tools sit on the screen's edges.</summary>
+    private void PositionFeedback(Vector2 screen)
+    {
+        float offset = Screen.height * 0.09f;
+        PositionHud(feedback, screen + new Vector2(0f, screen.y > Screen.height * 0.7f ? -offset : offset));
+        if (!(feedback.parent is RectTransform parent)) return;
+        Vector2 half = feedback.sizeDelta * 0.5f, size = parent.rect.size, position = feedback.anchoredPosition;
+        feedback.anchoredPosition = new Vector2(Mathf.Clamp(position.x, half.x, Mathf.Max(half.x, size.x - half.x)),
+            Mathf.Clamp(position.y, half.y, Mathf.Max(half.y, size.y - half.y)));
+    }
+
     private void PositionHud(RectTransform target, Vector2 screen)
     {
         if (!(target.parent is RectTransform parent)) return;
@@ -1004,17 +1053,13 @@ public sealed class GardenTouchSession : MonoBehaviour
         {
             if (ui.plantOnGlove != null)
             {
-                foreach (var hit in Physics2D.RaycastAll(world, Vector2.zero))
+                var target = PlantAt(world);
+                if (target != null && target != ui.plantOnGlove && target.data != null && ui.plantOnGlove.data != null
+                    && (target.data.growStage < 2 || ui.plantOnGlove.data.growStage < 2))
                 {
-                    if (hit.collider == null || !hit.collider.TryGetComponent<GardenPlant>(out var target)) continue;
-                    if (target != ui.plantOnGlove && target.data != null && ui.plantOnGlove.data != null
-                        && (target.data.growStage < 2 || ui.plantOnGlove.data.growStage < 2))
-                    {
-                        InGameText.Instance?.ShowText("两株植物都成熟后才能融合", 2.5f, -400f);
-                        ui.CancelCarriedPlant();
-                        return;
-                    }
-                    break;
+                    InGameText.Instance?.ShowText("两株植物都成熟后才能融合", 2.5f, -400f);
+                    ui.CancelCarriedPlant();
+                    return;
                 }
             }
             ui.HandleWorldClick(world);
